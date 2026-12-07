@@ -3,23 +3,6 @@ import type { Idioma } from "@/i18n/config";
 const LOCALES: Record<Idioma, string> = { es: "es-PE", en: "en-US" };
 export const locale = (idioma: Idioma) => LOCALES[idioma];
 
-/** Partes de una fecha en la zona del lugar, para el bloque de fecha de una experiencia: "mié", "9", "dic", "9:00 a. m.". */
-export function partesFecha(iso: string, zona: string, idioma: Idioma): { diaSemana: string; dia: string; mes: string; hora: string } {
-  const fecha = new Date(iso);
-  const parte = (opciones: Intl.DateTimeFormatOptions) => new Intl.DateTimeFormat(locale(idioma), { ...opciones, timeZone: zona }).format(fecha).replace(".", "").toLocaleLowerCase(locale(idioma));
-  return {
-    diaSemana: parte({ weekday: "short" }),
-    dia: parte({ day: "numeric" }),
-    mes: parte({ month: "short" }),
-    hora: new Intl.DateTimeFormat(locale(idioma), { hour: "numeric", minute: "2-digit", timeZone: zona }).format(fecha),
-  };
-}
-
-/** "3812 m": la altitud de un lugar, sin separador de miles (así se lee en los carteles de Puno). */
-export function altitud(metros: number, idioma: Idioma): string {
-  return `${new Intl.NumberFormat(locale(idioma), { maximumFractionDigits: 0, useGrouping: false }).format(metros)} m`;
-}
-
 /** "dom, 20 dic., 5:00 p. m." en la zona del lugar (la de la experiencia, no la del navegador). */
 export function fechaHora(iso: string, zona: string, idioma: Idioma): string {
   return new Intl.DateTimeFormat(locale(idioma), {

@@ -13,6 +13,7 @@
     "buscarPorFecha": "Buscar por fecha o lugar",
     "publicacion": {
       "verificado": "Anfitrión verificado",
+      "nuevo": "Nuevo",
       "resenas": "{n} reseñas",
       "agotada": "Sin cupos",
       "unCupo": "Queda 1 cupo",
@@ -21,24 +22,21 @@
       "van": "Ya van {n} personas",
       "seElPrimero": "Sé la primera persona en unirte",
       "quieroIr": "Quiero ir",
-      "verDetalle": "Ver detalle",
-      "con": "con"
+      "verDetalle": "Ver detalle"
     },
     "lateral": {
+      "verPerfil": "Ver tu perfil",
       "bienvenidaTitulo": "Conoce cada lugar con quien lo vive.",
       "bienvenidaTexto": "Únete a experiencias con anfitriones locales verificados de Puno.",
       "crearCuenta": "Crear cuenta",
       "ingresar": "Ingresar",
       "anfitriones": "Anfitriones para conocer",
+      "ver": "Ver",
       "anfitrionTitulo": "¿Conoces tu tierra como nadie?",
       "anfitrionTexto": "Verificamos tu identidad y publicas tus propias experiencias.",
       "anfitrionBoton": "Quiero ser anfitrión",
-      "pie": "turismomach · Puno, Perú · Fotos de lugares: Wikimedia Commons",
-      "lugares": "Lugares del lago",
-      "verTodos": "Ver todos"
-    },
-    "encabezado": "Próximas experiencias",
-    "bajada": "Con anfitriones verificados de Puno, ordenadas por fecha."
+      "pie": "turismomach · Puno, Perú · Fotos de lugares: Wikimedia Commons"
+    }
   },
   "comun": {
     "cargando": "Cargando…",

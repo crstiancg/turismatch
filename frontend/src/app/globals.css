@@ -10,7 +10,6 @@
 @theme {
   --font-sans: var(--font-instrument-sans);
   --font-mono: var(--font-geist-mono);
-  --font-serif: var(--font-instrument-serif);
 
   --color-lago-50: #eef1fe;
   --color-lago-100: #dce2fe;
@@ -40,12 +39,11 @@
 
 @media (prefers-color-scheme: dark) {
   :root {
-    /* Noche del altiplano: negro con un fondo de azul, no el negro neutro de las redes de siempre. */
-    --fondo: #0a0d14;
-    --superficie: #131824;
+    --fondo: #0a0b0e;
+    --superficie: #15171c;
     --tinta: #eef0f4;
     --tinta-suave: #959ba8;
-    --linea: #212839;
+    --linea: #24272e;
   }
 }
 

@@ -72,4 +72,5 @@ Anfitrión (`oferta:publicar`; solo las propias):
 - 2026-12-07: orden estable en las búsquedas (inicio + id); arreglo de publicaciones repetidas en el feed
 - 2026-12-07: el precio sale de las publicaciones y las tarjetas; queda solo en el detalle
 - 2026-12-07: la publicación del feed pasa a ser un plan con fecha (bloque de fecha, título serif, foto 3:2, datos en mono) para no parecer Instagram
-- 2026-12-07: el feed se arma como agenda por días (encabezado por día y filas con foto a la izquierda); la fila se reutiliza en el detalle del lugar con la fecha incluida
+- 2026-12-07: se probó el feed como agenda por días y se descartó
+- 2026-12-07: el usuario rechazó también la versión editorial; la publicación vuelve a la original (anfitrión arriba, foto vertical 4:5)

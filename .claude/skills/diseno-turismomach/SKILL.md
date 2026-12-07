@@ -42,10 +42,8 @@ Para la dirección creativa general, usa también la skill `frontend-design` del
 - Antes de agregar un color, comprueba si uno existente cumple la función. La paleta se mantiene corta.
 
 ## Tipografía
-- Tres voces, cada una con su trabajo:
-  - **Instrument Serif** (`font-serif`) para los titulares de contenido: el título de una experiencia, el encabezado del inicio, el día en el bloque de fecha, la bienvenida. Es lo que le da voz editorial de revista de viaje. No va en botones, menús ni formularios.
-  - **Instrument Sans** para todo lo demás: interfaz, texto, nombres.
-  - **Geist Mono** (`font-mono`) para los datos: hora, duración, cupos, altitud ("3812 m"), día de la semana y mes del bloque de fecha.
+- **Instrument Sans** para todo (interfaz, titulares, texto). Geist Mono solo para datos técnicos del admin (auditoría).
+- **Sin serif editorial**: se probó Instrument Serif para titulares y monoespaciada para datos en el feed, y al usuario le pareció horrible. No volver a proponerla.
 - Escala: titulares grandes y de peso medio (`text-5xl`–`text-7xl`, `tracking-tight`); cuerpo `text-base`/`text-lg`; líneas de menos de 80 caracteres; `text-balance` en titulares y `text-pretty` en párrafos.
 - Sin mayúsculas sostenidas en etiquetas, y sin resaltar una sola palabra del titular con otro color o cursiva.
 
@@ -57,7 +55,7 @@ Para la dirección creativa general, usa también la skill `frontend-design` del
 
 ## Evitar (delatan un diseño genérico)
 - Interfaces hechas de tarjetas idénticas con la misma sombra, y **cualquier degradado** (también como anillo de historias o para oscurecer fotos).
-- **Parecer Instagram** (lo dijo el usuario: "lo veo y digo esto es Instagram"): nada de historias en círculos con anillo, foto vertical 4:5 con el avatar encima, "Ver tu perfil" arriba de la columna derecha ni "sugerencias" con un "Ver" azul. Las experiencias se cuentan como **planes con fecha** (bloque de fecha, título serif, con quién y dónde, foto horizontal 3:2, datos en mono) y los lugares, con su **altitud**.
+- **Rediseños grandes cuando se pide un ajuste.** Al usuario le gustan las publicaciones tipo red social (anfitrión arriba, foto vertical grande, historias de lugares). Cuando dijo "parece Instagram", se probaron una dirección editorial (bloque de fecha, serif, foto 3:2) y una agenda por días: las dos le parecieron horribles y se volvió al feed original. Si pide que algo "cambie un poco", proponer cambios pequeños y mostrarlos antes de rehacer la pantalla.
 - Contenido angosto en el centro de una pantalla ancha: en escritorio, la barra lateral y la columna derecha ocupan el espacio.
 - Etiquetas en MAYÚSCULAS espaciadas sobre cada título; numeración 01/02/03 si el contenido no es una secuencia real.
 - Uniones con punto medio ("A · B · C") como adorno: úsalas solo si separan datos de verdad, y con moderación.

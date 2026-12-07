@@ -13,6 +13,7 @@
     "buscarPorFecha": "Search by date or place",
     "publicacion": {
       "verificado": "Verified host",
+      "nuevo": "New",
       "resenas": "{n} reviews",
       "agotada": "Full",
       "unCupo": "1 spot left",
@@ -21,24 +22,21 @@
       "van": "{n} people are going",
       "seElPrimero": "Be the first to join",
       "quieroIr": "I want to go",
-      "verDetalle": "See details",
-      "con": "with"
+      "verDetalle": "See details"
     },
     "lateral": {
+      "verPerfil": "View your profile",
       "bienvenidaTitulo": "Experience each place with the people who live there.",
       "bienvenidaTexto": "Join experiences with verified local hosts in Puno.",
       "crearCuenta": "Sign up",
       "ingresar": "Sign in",
       "anfitriones": "Hosts to meet",
+      "ver": "View",
       "anfitrionTitulo": "Know your land like no one else?",
       "anfitrionTexto": "We verify your identity and you publish your own experiences.",
       "anfitrionBoton": "Become a host",
-      "pie": "turismomach · Puno, Peru · Place photos: Wikimedia Commons",
-      "lugares": "Places around the lake",
-      "verTodos": "See all"
-    },
-    "encabezado": "Upcoming experiences",
-    "bajada": "With verified hosts from Puno, sorted by date."
+      "pie": "turismomach · Puno, Peru · Place photos: Wikimedia Commons"
+    }
   },
   "comun": {
     "cargando": "Loading…",

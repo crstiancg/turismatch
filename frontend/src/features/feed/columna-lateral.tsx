@@ -5,14 +5,13 @@ import { useRuta } from "@/components/app/contexto";
 import { Avatar } from "@/components/ui/avatar";
 import { botonVariantes } from "@/components/ui/boton";
 import { useAnfitriones } from "@/features/anfitriones/use-anfitriones";
-import { ListaLugares } from "./lugares-del-lago";
 import type { Diccionario } from "@/i18n/diccionarios";
 import { tieneRol, useSesion } from "@/lib/sesion/almacen";
 import { cn } from "@/lib/utils";
 
 type Textos = Diccionario["feed"]["lateral"];
 
-/** Columna derecha del inicio en escritorio: los lugares (con su altitud), a quién conocer y cómo sumarte. */
+/** Columna derecha del inicio en escritorio: quién eres, a quién conocer y cómo sumarte. */
 export function ColumnaLateral({ textos }: { textos: Textos }) {
   const ruta = useRuta();
   const { estado, cuenta } = useSesion();
@@ -20,9 +19,17 @@ export function ColumnaLateral({ textos }: { textos: Textos }) {
 
   return (
     <div className="flex flex-col gap-10">
-      {estado === "anonimo" && (
+      {estado === "autenticado" && cuenta ? (
+        <Link href={ruta("/perfil")} className="-m-2 flex items-center gap-3 rounded-2xl p-2 hover:bg-superficie">
+          <Avatar nombre={cuenta.nombre} fotoUrl={cuenta.fotoUrl} tamano="md" />
+          <span className="min-w-0">
+            <span className="block truncate text-sm font-semibold">{cuenta.nombre}</span>
+            <span className="block truncate text-xs text-tinta-suave">{textos.verPerfil}</span>
+          </span>
+        </Link>
+      ) : estado === "anonimo" ? (
         <section>
-          <h2 className="font-serif text-[1.75rem] leading-[1.1] text-balance">{textos.bienvenidaTitulo}</h2>
+          <h2 className="text-2xl leading-tight font-semibold tracking-tight text-balance">{textos.bienvenidaTitulo}</h2>
           <p className="mt-2 text-sm text-pretty text-tinta-suave">{textos.bienvenidaTexto}</p>
           <div className="mt-5 flex gap-2">
             <Link href={ruta("/registro")} className={botonVariantes({ tamano: "sm", variante: "tinta" })}>
@@ -33,9 +40,7 @@ export function ColumnaLateral({ textos }: { textos: Textos }) {
             </Link>
           </div>
         </section>
-      )}
-
-      <ListaLugares titulo={textos.lugares} verTodos={textos.verTodos} />
+      ) : null}
 
       <section aria-labelledby="lateral-anfitriones">
         <div className="mb-3 flex items-baseline justify-between">
@@ -43,15 +48,16 @@ export function ColumnaLateral({ textos }: { textos: Textos }) {
             {textos.anfitriones}
           </h2>
         </div>
-        <ul className="flex flex-col gap-0.5">
+        <ul className="flex flex-col gap-4">
           {(anfitriones.data?.content ?? []).slice(0, 6).map((a) => (
             <li key={a.id}>
-              <Link href={ruta(`/anfitriones/${a.id}`)} className="group -mx-2 flex items-center gap-3 rounded-xl px-2 py-1.5 hover:bg-tinta/[0.04]">
+              <Link href={ruta(`/anfitriones/${a.id}`)} className="group flex items-center gap-3">
                 <Avatar nombre={a.nombre} fotoUrl={a.fotoUrl} tamano="sm" />
                 <span className="min-w-0 flex-1">
-                  <span className="block truncate text-sm font-medium">{a.nombre}</span>
+                  <span className="block truncate text-sm font-medium group-hover:underline">{a.nombre}</span>
                   <span className="block truncate text-xs text-tinta-suave">{a.especialidades.slice(0, 2).join(" · ") || a.idiomas.join(", ")}</span>
                 </span>
+                <span className="text-xs font-semibold text-lago-500 dark:text-lago-400">{textos.ver}</span>
               </Link>
             </li>
           ))}

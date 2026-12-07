@@ -1,0 +1,52 @@
+# Desarrollo 100 % local, sin Docker: PostgreSQL instalado en la máquina y archivos en disco.
+# Los secretos de tu máquina (contraseña de la base, etc.) van en backend/config/application-dev.yml,
+# que está en .gitignore y Spring carga con prioridad sobre este archivo.
+spring:
+  datasource:
+    url: jdbc:postgresql://${DB_HOST:localhost}:${DB_PORT:5432}/${DB_NAME:turismomach}
+    username: ${DB_USERNAME:postgres}
+    password: ${DB_PASSWORD:}
+    hikari:
+      maximum-pool-size: 20
+      # Empezar con pocas conexiones: con el mínimo igual al máximo, el arranque espera a abrir las 20.
+      minimum-idle: 2
+      connection-timeout: 30000
+      # Un préstamo de más de 20 s en desarrollo es un fallo: sale en el log con quién la retiene.
+      leak-detection-threshold: 20000
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    show-sql: false
+
+app:
+  identidad:
+    # El secreto JWT y el ADMIN inicial van en backend/config/application-dev.yml (fuera de Git).
+    cookie-segura: false
+    frontend-url: http://localhost:3000
+  demo:
+    # Datos de demostración (módulo demo, solo perfil dev): fotos de lugares, personas, experiencias,
+    # chats y reseñas. Las cuentas *@demo.turismomach.local usan la contraseña del ADMIN inicial.
+    activo: ${APP_DEMO_ACTIVO:true}
+    carpeta: ${APP_DEMO_CARPETA:./datos-demo}
+  correo:
+    # `log`: los correos (p. ej. el enlace para restablecer la contraseña) salen en la consola.
+    proveedor: log
+  cors:
+    allowed-origins: ${APP_CORS_ORIGINS:http://localhost:3000}
+  almacenamiento:
+    # `local`: carpeta del disco servida en /archivos (el frontend la reescribe igual que /api).
+    # Para probar con S3/MinIO: ALMACENAMIENTO_TIPO=s3 y las variables S3_* de .env.example.
+    tipo: ${ALMACENAMIENTO_TIPO:local}
+    ruta-local: ${ALMACENAMIENTO_RUTA_LOCAL:./almacenamiento-local}
+    url-publica: ${ALMACENAMIENTO_URL_PUBLICA:/archivos}
+    endpoint: ${S3_ENDPOINT:}
+    region: ${S3_REGION:us-east-1}
+    access-key: ${S3_ACCESS_KEY:}
+    secret-key: ${S3_SECRET_KEY:}
+    path-style: ${S3_PATH_STYLE:true}
+    bucket-publico: ${S3_BUCKET_PUBLICO:turismomach-publico}
+    bucket-privado: ${S3_BUCKET_PRIVADO:turismomach-privado}
+
+logging:
+  level:
+    pe.turismomach: DEBUG

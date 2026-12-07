@@ -1,0 +1,28 @@
+target/
+logs/
+# Archivos subidos en desarrollo (almacenamiento local)
+almacenamiento-local/
+HELP.md
+.mvn/wrapper/maven-wrapper.jar
+
+# Variables de entorno (contienen secretos)
+.env
+.env.*
+!.env.example
+
+# Config externa local de Spring (overrides por desarrollador)
+/config/
+
+### IDEs ###
+.idea
+*.iws
+*.iml
+*.ipr
+.vscode/
+.apt_generated
+.classpath
+.factorypath
+.project
+.settings
+.springBeans
+.sts4-cache

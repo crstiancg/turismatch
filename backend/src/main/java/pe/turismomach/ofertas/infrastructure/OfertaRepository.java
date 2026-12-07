@@ -1,0 +1,39 @@
+package pe.turismomach.ofertas.infrastructure;
+
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.JpaSpecificationExecutor;
+import org.springframework.data.jpa.repository.Modifying;
+import org.springframework.data.jpa.repository.Query;
+import pe.turismomach.ofertas.domain.EstadoOferta;
+import pe.turismomach.ofertas.domain.Oferta;
+
+import java.time.Instant;
+import java.util.UUID;
+
+public interface OfertaRepository extends JpaRepository<Oferta, UUID>, JpaSpecificationExecutor<Oferta> {
+
+    Page<Oferta> findByAnfitrionId(UUID anfitrionId, Pageable pageable);
+
+    long countByEstadoAndInicioAfter(EstadoOferta estado, Instant ahora);
+
+    /**
+     * Reserva atómica: la condición y el incremento van en el mismo UPDATE, así dos solicitudes
+     * simultáneas nunca sobrepasan los cupos. Sube la versión para que una edición concurrente falle.
+     */
+    @Modifying(clearAutomatically = true, flushAutomatically = true)
+    @Query("""
+            update Oferta o set o.cuposReservados = o.cuposReservados + :personas, o.version = o.version + 1
+            where o.id = :id and o.estado = pe.turismomach.ofertas.domain.EstadoOferta.PUBLICADA
+              and o.inicio > :ahora and o.cuposReservados + :personas <= o.cuposTotales""")
+    int reservar(UUID id, int personas, Instant ahora);
+
+    @Modifying(clearAutomatically = true, flushAutomatically = true)
+    @Query("""
+            update Oferta o set o.cuposReservados = case when o.cuposReservados < :personas then 0
+                                                         else o.cuposReservados - :personas end,
+                                o.version = o.version + 1
+            where o.id = :id""")
+    int liberar(UUID id, int personas);
+}

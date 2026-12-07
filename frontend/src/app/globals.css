@@ -1,0 +1,77 @@
+@import "tailwindcss";
+
+/*
+ * Tokens de diseño de turismomach: moderno y serio, sin degradados.
+ * - Base monocroma: tinta casi negra sobre blanco (o al revés en modo oscuro).
+ * - lago: azul ultramar del Titicaca, para acciones, enlaces, foco y lo activo.
+ * - acento: cochinilla, el rojo de los tejidos andinos. Escaso: contadores, avisos y detalles.
+ * Úsalos por nombre (bg-lago-500, text-tinta-suave…), nunca con colores sueltos.
+ */
+@theme {
+  --font-sans: var(--font-instrument-sans);
+  --font-mono: var(--font-geist-mono);
+  --font-serif: var(--font-instrument-serif);
+
+  --color-lago-50: #eef1fe;
+  --color-lago-100: #dce2fe;
+  --color-lago-400: #8196ff;
+  --color-lago-500: #2b45d9;
+  --color-lago-600: #2236b3;
+  --color-lago-700: #1a2a8a;
+
+  --color-acento-100: #fce7ef;
+  --color-acento-500: #c21a55;
+  --color-acento-600: #9c1244;
+
+  --color-exito: #127a55;
+  --color-error: #d12b1f;
+}
+
+/* Colores que cambian con el modo claro/oscuro. */
+:root {
+  /* Barras de desplazamiento y controles nativos en el modo del sistema (sin esto, blancos en oscuro). */
+  color-scheme: light dark;
+  --fondo: #ffffff;
+  --superficie: #f4f5f7;
+  --tinta: #0b0d12;
+  --tinta-suave: #5b606b;
+  --linea: #e6e7eb;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    /* Noche del altiplano: negro con un fondo de azul, no el negro neutro de las redes de siempre. */
+    --fondo: #0a0d14;
+    --superficie: #131824;
+    --tinta: #eef0f4;
+    --tinta-suave: #959ba8;
+    --linea: #212839;
+  }
+}
+
+@theme inline {
+  --color-fondo: var(--fondo);
+  --color-superficie: var(--superficie);
+  --color-tinta: var(--tinta);
+  --color-tinta-suave: var(--tinta-suave);
+  --color-linea: var(--linea);
+}
+
+body {
+  background: var(--fondo);
+  color: var(--tinta);
+}
+
+/* Etiqueta dentro de los popups del mapa (MapLibre crea ese DOM fuera de React). */
+.maplibre-etiqueta {
+  padding: 0.25rem 0.5rem;
+  font: 500 0.875rem/1.3 var(--font-sans);
+  color: var(--color-lago-600);
+  cursor: pointer;
+}
+.maplibre-etiqueta:hover {
+  text-decoration: underline;
+}
+.maplibregl-popup-content {
+  border-radius: 0.75rem;
+}

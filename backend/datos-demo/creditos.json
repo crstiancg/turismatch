@@ -1,0 +1,246 @@
+{
+  "aramu-muru": [
+    {
+      "archivo": "aramu-muru-1.jpg",
+      "autor": "Carlo Brescia",
+      "licencia": "CC BY-SA 4.0",
+      "fuente": "https://commons.wikimedia.org/wiki/File:Visita_a_Aramu_Muru_02.jpg"
+    },
+    {
+      "archivo": "aramu-muru-2.jpg",
+      "autor": "Carlo Brescia",
+      "licencia": "CC BY-SA 4.0",
+      "fuente": "https://commons.wikimedia.org/wiki/File:Visita_a_Aramu_Muru_05.jpg"
+    },
+    {
+      "archivo": "aramu-muru-3.jpg",
+      "autor": "Carlo Brescia",
+      "licencia": "CC BY-SA 4.0",
+      "fuente": "https://commons.wikimedia.org/wiki/File:Visita_a_Aramu_Muru_06.jpg"
+    }
+  ],
+  "buque-museo-yavari": [
+    {
+      "archivo": "buque-museo-yavari-1.jpg",
+      "autor": "Nils Öberg",
+      "licencia": "CC0",
+      "fuente": "https://commons.wikimedia.org/wiki/File:Ship_MN_Yavari_1862,_in_Lake_Titicaca,_Puno,_Peru,_2010_a.jpg"
+    },
+    {
+      "archivo": "buque-museo-yavari-2.jpg",
+      "autor": "Nils Öberg",
+      "licencia": "CC0",
+      "fuente": "https://commons.wikimedia.org/wiki/File:Ship_deck_at_MN_Yavari,_in_Lake_Titicaca,_Puno,_Peru,_2010_b.jpg"
+    }
+  ],
+  "catedral-de-puno": [
+    {
+      "archivo": "catedral-de-puno-1.jpg",
+      "autor": "Jordan Israel",
+      "licencia": "CC BY-SA 4.0",
+      "fuente": "https://commons.wikimedia.org/wiki/File:Catedral_Ciudad_de_Puno.jpg"
+    },
+    {
+      "archivo": "catedral-de-puno-2.jpg",
+      "autor": "Jordan Israel",
+      "licencia": "CC BY-SA 4.0",
+      "fuente": "https://commons.wikimedia.org/wiki/File:Catedral_Puno.jpg"
+    },
+    {
+      "archivo": "catedral-de-puno-3.jpg",
+      "autor": "Paulo JC Nogueira",
+      "licencia": "CC BY-SA 3.0",
+      "fuente": "https://commons.wikimedia.org/wiki/File:Catedral_de_Puno,_Peru_-_panoramio.jpg"
+    }
+  ],
+  "chullpas-de-cutimbo": [
+    {
+      "archivo": "chullpas-de-cutimbo-1.jpg",
+      "autor": "BrunoLocatelli",
+      "licencia": "CC BY-SA 4.0",
+      "fuente": "https://commons.wikimedia.org/wiki/File:Chullpas_of_Cutimbo_in_Peru.jpg"
+    },
+    {
+      "archivo": "chullpas-de-cutimbo-2.jpg",
+      "autor": "TeshTesh",
+      "licencia": "CC BY-SA 4.0",
+      "fuente": "https://commons.wikimedia.org/wiki/File:Chullpas_pre_Incan_burial_towers_Peru,_near_Lake_Titicaca.jpg"
+    }
+  ],
+  "chullpas-de-sillustani": [
+    {
+      "archivo": "chullpas-de-sillustani-1.jpg",
+      "autor": "Diego Delso",
+      "licencia": "CC BY-SA 4.0",
+      "fuente": "https://commons.wikimedia.org/wiki/File:Sillustani,_Per%C3%BA,_2015-08-01,_DD_108-112.JPG"
+    },
+    {
+      "archivo": "chullpas-de-sillustani-2.jpg",
+      "autor": "Diego Delso",
+      "licencia": "CC BY-SA 4.0",
+      "fuente": "https://commons.wikimedia.org/wiki/File:Sillustani,_Per%C3%BA,_2015-08-01,_DD_84.JPG"
+    }
+  ],
+  "isla-amantani": [
+    {
+      "archivo": "isla-amantani-3.jpg",
+      "autor": "Autor desconocido",
+      "licencia": "Public domain",
+      "fuente": "https://commons.wikimedia.org/wiki/File:Intikawan_Amantani.jpg"
+    },
+    {
+      "archivo": "isla-amantani-1.jpg",
+      "autor": "Abelchristian111",
+      "licencia": "CC BY 4.0",
+      "fuente": "https://commons.wikimedia.org/wiki/File:Atardecer_en_el_Apu_Pachatata,_2023.jpg"
+    },
+    {
+      "archivo": "isla-amantani-2.jpg",
+      "autor": "Olivier Issaly from Paris, France",
+      "licencia": "CC BY-SA 2.0",
+      "fuente": "https://commons.wikimedia.org/wiki/File:Isla_Amantani_(4463616802).jpg"
+    }
+  ],
+  "isla-taquile": [
+    {
+      "archivo": "isla-taquile-2.jpg",
+      "autor": "Unukorno",
+      "licencia": "CC BY 3.0",
+      "fuente": "https://commons.wikimedia.org/wiki/File:Peru_Isla_Taquile.jpg"
+    },
+    {
+      "archivo": "isla-taquile-1.jpg",
+      "autor": "Ingo Mehling",
+      "licencia": "CC BY-SA 4.0",
+      "fuente": "https://commons.wikimedia.org/wiki/File:Taquile_from_Amantani.jpg"
+    },
+    {
+      "archivo": "isla-taquile-3.jpg",
+      "autor": "Maurice Chédel",
+      "licencia": "Public domain",
+      "fuente": "https://commons.wikimedia.org/wiki/File:Taquile_Terrasses.JPG"
+    }
+  ],
+  "islas-flotantes-de-los-uros": [
+    {
+      "archivo": "islas-flotantes-de-los-uros-1.jpg",
+      "autor": "Diego Delso",
+      "licencia": "CC BY-SA 4.0",
+      "fuente": "https://commons.wikimedia.org/wiki/File:Islas_flotantes_de_los_Uros,_Lago_Titicaca,_Per%C3%BA,_2015-08-01,_DD_25.JPG"
+    },
+    {
+      "archivo": "islas-flotantes-de-los-uros-2.jpg",
+      "autor": "Diego Delso",
+      "licencia": "CC BY-SA 4.0",
+      "fuente": "https://commons.wikimedia.org/wiki/File:Islas_flotantes_de_los_Uros,_Lago_Titicaca,_Per%C3%BA,_2015-08-01,_DD_44-48_PAN.jpg"
+    },
+    {
+      "archivo": "islas-flotantes-de-los-uros-3.jpg",
+      "autor": "Diego Delso",
+      "licencia": "CC BY-SA 4.0",
+      "fuente": "https://commons.wikimedia.org/wiki/File:Islas_flotantes_de_los_Uros,_Lago_Titicaca,_Per%C3%BA,_2015-08-01,_DD_21.JPG"
+    }
+  ],
+  "juli-la-pequena-roma-de-america": [
+    {
+      "archivo": "juli-la-pequena-roma-de-america-1.jpg",
+      "autor": "Alvaro Acosta",
+      "licencia": "CC BY-SA 3.0",
+      "fuente": "https://commons.wikimedia.org/wiki/File:Iglesia_Asuncion_Juli,_Puno,_Peru.jpg"
+    },
+    {
+      "archivo": "juli-la-pequena-roma-de-america-2.jpg",
+      "autor": "No machine-readable author provided. Alfredobi assumed (based on copyright claim",
+      "licencia": "Public domain",
+      "fuente": "https://commons.wikimedia.org/wiki/File:Juli._Nuestra_Se%C3%B1ora_de_la_Asunci%C3%B3n.jpg"
+    }
+  ],
+  "lampa-la-ciudad-rosada": [
+    {
+      "archivo": "lampa-la-ciudad-rosada-2.jpg",
+      "autor": "H.dav.are",
+      "licencia": "CC BY-SA 4.0",
+      "fuente": "https://commons.wikimedia.org/wiki/File:Street_of_Lampa_city_in_Puno,_Peru.jpg"
+    },
+    {
+      "archivo": "lampa-la-ciudad-rosada-3.jpg",
+      "autor": "Luis Bruno Calderón Boada",
+      "licencia": "CC BY-SA 4.0",
+      "fuente": "https://commons.wikimedia.org/wiki/File:Vista_lateral_de_la_iglesia_de_la_Inmaculada_Concepci%C3%B3n_de_Lampa_(Puno).jpg"
+    },
+    {
+      "archivo": "lampa-la-ciudad-rosada-1.jpg",
+      "autor": "Chihuanco",
+      "licencia": "CC BY 3.0",
+      "fuente": "https://commons.wikimedia.org/wiki/File:Lampa_Puno.jpg"
+    }
+  ],
+  "llachon": [
+    {
+      "archivo": "llachon-1.jpg",
+      "autor": "Miro Denck",
+      "licencia": "CC BY-SA 4.0",
+      "fuente": "https://commons.wikimedia.org/wiki/File:Lake_Titicaca_near_Capachica,_Peru.jpg"
+    },
+    {
+      "archivo": "llachon-2.jpg",
+      "autor": "magicmonkey",
+      "licencia": "CC BY 2.0",
+      "fuente": "https://commons.wikimedia.org/wiki/File:Luquina_en_la_Peninsula_de_Capachica_en_Puno.jpg"
+    },
+    {
+      "archivo": "llachon-3.jpg",
+      "autor": "BillieQP",
+      "licencia": "CC BY-SA 4.0",
+      "fuente": "https://commons.wikimedia.org/wiki/File:Vista_de_ccotos.jpg"
+    }
+  ],
+  "mirador-huajsapata": [
+    {
+      "archivo": "mirador-huajsapata-1.jpg",
+      "autor": "Ordzonhyd Rudyard Tarco Palomino",
+      "licencia": "CC BY 4.0",
+      "fuente": "https://commons.wikimedia.org/wiki/File:Cerrito_Huajsapata,_Puno_18.jpg"
+    },
+    {
+      "archivo": "mirador-huajsapata-2.jpg",
+      "autor": "Ordzonhyd Rudyard Tarco Palomino",
+      "licencia": "CC BY 4.0",
+      "fuente": "https://commons.wikimedia.org/wiki/File:Cerrito_Huajsapata,_Puno_12.jpg"
+    },
+    {
+      "archivo": "mirador-huajsapata-3.jpg",
+      "autor": "Ordzonhyd Rudyard Tarco Palomino",
+      "licencia": "CC BY 4.0",
+      "fuente": "https://commons.wikimedia.org/wiki/File:Cerrito_Huajsapata,_Puno_06.jpg"
+    }
+  ],
+  "mirador-kuntur-wasi": [
+    {
+      "archivo": "mirador-kuntur-wasi-1.jpg",
+      "autor": "Omar Vega Ramos",
+      "licencia": "CC BY-SA 4.0",
+      "fuente": "https://commons.wikimedia.org/wiki/File:Vista_de_la_ciudad_de_Puno_y_el_lago_Titicaca_11.jpg"
+    },
+    {
+      "archivo": "mirador-kuntur-wasi-2.jpg",
+      "autor": "Omar Vega Ramos",
+      "licencia": "CC BY-SA 4.0",
+      "fuente": "https://commons.wikimedia.org/wiki/File:Vista_de_la_ciudad_de_Puno_y_el_lago_Titicaca_07.jpg"
+    }
+  ],
+  "templo-de-la-fertilidad-inca-uyo": [
+    {
+      "archivo": "templo-de-la-fertilidad-inca-uyo-1.jpg",
+      "autor": "AgainErick",
+      "licencia": "CC BY-SA 4.0",
+      "fuente": "https://commons.wikimedia.org/wiki/File:Inka_uyu_-_main_temple.jpg"
+    },
+    {
+      "archivo": "templo-de-la-fertilidad-inca-uyo-2.jpg",
+      "autor": "AgainErick",
+      "licencia": "CC BY-SA 4.0",
+      "fuente": "https://commons.wikimedia.org/wiki/File:Inka_uyu_-_main_building_entrance.jpg"
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+# Solo para tests (classpath:/config/): valores que en local vienen de backend/config/application-dev.yml
+# y en CI no existen. El archivo local, si está, tiene prioridad.
+app:
+  identidad:
+    # Clave de prueba, no sirve fuera de los tests.
+    jwt-secret: dGVzdHMtdHVyaXNtb21hY2gtY2xhdmUtZGUtcHJ1ZWJhLXNvbG8tcGFyYS10ZXN0cw==

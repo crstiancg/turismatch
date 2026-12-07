@@ -1,0 +1,18 @@
+# Obsidian: estado local de cada persona
+vault/.obsidian/workspace*.json
+vault/.obsidian/cache
+vault/.trash/
+
+# Claude Code: preferencias locales de cada persona (settings.json y skills/ sí se versionan)
+.claude/settings.local.json
+
+# Entorno
+.env
+.env.*
+!.env.example
+
+# SO / editores
+.DS_Store
+Thumbs.db
+.idea/
+*.iml

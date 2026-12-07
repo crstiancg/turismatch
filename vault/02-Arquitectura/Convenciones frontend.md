@@ -1,0 +1,87 @@
+---
+tags: [arquitectura, frontend]
+estado: aceptada
+---
+# Convenciones frontend
+
+> [!important] Next.js 16.5 cambió mucho
+> Antes de escribir código de Next, consultar la documentación incluida en `frontend/node_modules/next/dist/docs/`. Por ejemplo, `middleware.ts` ahora se llama `proxy.ts`, y con Cache Components los datos dinámicos van dentro de `<Suspense>`.
+
+## Estructura
+```
+frontend/src/
+├── proxy.ts                 redirige / → /es o /en según el navegador
+├── app/
+│   ├── globals.css          tokens de diseño (@theme)
+│   └── [lang]/              TODA página vive aquí. layout.tsx: html, body, providers, tiempo real
+│       ├── (app)/           la app de viajeros y anfitriones, con su marco (barra lateral / pestañas)
+│       └── admin/           el panel admin: otra aplicación, con su propio marco (ADR-0009)
+├── i18n/
+│   ├── config.ts            IDIOMAS, elegirIdioma()
+│   ├── diccionarios.ts      obtenerDiccionario(), idiomaActual() (solo servidor)
+│   └── diccionarios/        es.json (referencia) · en.json (mismas claves)
+├── lib/
+│   ├── api/cliente.ts       `api` (openapi-fetch) con sesión y renovación ante 401
+│   ├── api/errores.ts       datos(), confirmar(), ErrorApi, mensajeDeError()
+│   ├── api/multipart.ts     formulario(): cuerpo multipart para openapi-fetch
+│   ├── api/esquema.d.ts     GENERADO (npm run api:generar), no se edita
+│   ├── sesion/almacen.ts    sesión en memoria (zustand)
+│   ├── formato.ts           fechas en la zona del lugar, precios en PEN, interpolar()
+│   ├── formularios.ts       errores del backend por campo, destinoSeguro()
+│   ├── imagen.ts            reducirImagen() antes de subir (máx. 2000 px, sin EXIF)
+│   ├── use-*.ts             hooks genéricos (filtros en la URL, ubicación, retardo, parámetro de ruta)
+│   └── utils.ts             cn()
+├── components/
+│   ├── providers.tsx        TanStack Query, sonner, ciclo de sesión
+│   ├── app/                 piezas de la app: contexto (idioma, textos comunes, rutas), Protegido, navegación
+│   ├── mapa/                MapLibre (carga dinámica)
+│   └── ui/                  primitivas sin dominio: Boton, Campo, Dialogo, Estados, Pestanas…
+└── features/<modulo>/       componentes y hooks por módulo del backend
+```
+
+## Patrón de página
+Cada `page.tsx` es un Server Component que obtiene el diccionario, define la metadata y renderiza el componente de su feature **dentro de `<Suspense>`**:
+
+```tsx
+export default async function Pagina() {
+  const t = await obtenerDiccionario();
+  return (
+    <Suspense fallback={<Cargando texto={t.comun.cargando} />}>
+      <MisPlanes textos={t.solicitudes.planes} />
+    </Suspense>
+  );
+}
+```
+
+- Con Cache Components, un Client Component que lee la URL (`useParams`, `useSearchParams`, `usePathname`) o la hora (`new Date()`) **tiene que estar dentro de `<Suspense>`**, o el build falla.
+- Los parámetros de ruta dinámicos se leen en el cliente con `useParametro("id")` (`lib/use-parametro.ts`).
+- El idioma sale de `next/root-params` (`idiomaActual()`), no de props.
+- **Dónde va una página nueva**: en `app/[lang]/(app)/` si es para viajeros o anfitriones; en `app/[lang]/admin/` si es del equipo. El grupo `(app)` no cambia las URL.
+- **Un layout siempre renderiza `{children}`.** Next 16 valida la navegación instantánea de cada segmento, y un layout que oculta sus hijos lo impide. Por eso las páginas de `/admin` se protegen una por una con `SoloAdmin` (`features/admin/solo-admin.tsx`), no desde el layout.
+
+## Reglas
+- **Llamadas a la API**: siempre con `api` y rutas relativas `/api/...`. `next.config.ts` las reescribe al backend (`BACKEND_URL`): el navegador no necesita CORS y la cookie del refresh es de primera parte. La única excepción es el WebSocket, que va directo al backend (`NEXT_PUBLIC_WS_URL`).
+- Respuestas: `datos(r)` desempaca el `ApiResponse` o lanza `ErrorApi` (con los errores por campo); `confirmar(r)` para las que no traen datos. En la interfaz, `mensajeDeError(e, generico)` muestra el mensaje del backend solo si es un 4xx.
+- **Tipos de la API**: nunca a mano; se regeneran tras cambiar el backend.
+- **Textos**: nada escrito directo en los componentes; todo en `diccionarios/*.json`. El Server Component pasa a cada componente solo la sección que usa (`t.solicitudes.planes`). Los textos comunes y las rutas con idioma salen del contexto: `useComun()`, `useRuta()`, `useIdioma()`.
+- **Datos en el cliente**: TanStack Query con claves por módulo. Las claves de datos **públicos** empiezan con `"publico"` (`["publico", "lugares", …]`): al cerrar sesión se conservan y todo lo demás se borra de la caché.
+- **Sesión**: el access token vive en memoria (zustand); el refresh, en la cookie httpOnly `tm_refresh`. `Protegido` (con `rol` opcional) envía a `/ingresar?volver=…`.
+- **Tiempo real**: una sola conexión STOMP por pestaña (`features/tiempo-real/`). Los mensajes que llegan se validan con zod antes de tocar la caché.
+- **Formularios**: react-hook-form + zod con los mismos límites que el backend; `mostrarErrorDeEnvio` pone los errores del backend en cada campo. **Avisos**: sonner. **Estado global**: zustand, solo lo que no viene de la API.
+- **Fechas**: se muestran en la zona horaria del lugar (la de su ciudad), no en la del navegador.
+- **Imágenes**: `next/image`; las subidas se reducen antes en el navegador (`reducirImagen`).
+- **Estilos**: Tailwind con los tokens (`bg-lago-500`, `text-tinta-suave`, `border-linea`…). Nunca colores hex sueltos. `cn()` para combinar clases; variantes con `cva` (`botonVariantes`).
+- **Tests**: Vitest (`*.test.ts(x)` junto al archivo). Playwright para los flujos completos en el paso 8.
+
+## Diseño
+- **Red social con voz propia, no un clon de Instagram**: el inicio es una agenda de "Próximas experiencias" agrupada por día (`agruparPorDia`: encabezado serif fijo "Hoy" / "Mañana" / fecha y debajo filas `Publicacion` con foto a la izquierda, hora en mono, título serif, con quién y dónde, cupos); fuera de la agenda la fila lleva la fecha en su línea mono (`conFecha`); los lugares van con su altitud en la columna derecha (`ListaLugares`) y, en el celular, en una tira de fichas (`TiraLugares`), ambos en `features/feed/lugares-del-lago.tsx`. `/lugares` es un mosaico de fotos y los detalles abren con la foto a todo lo ancho. `Publicacion` también se usa en el detalle del lugar.
+- Navegación (`components/app/navegacion.tsx`): en escritorio, **barra lateral izquierda** (`BarraLateral`) como Instagram o Threads en la web; en el celular, `CabeceraMovil` arriba (buscar, avisos, mensajes) y `PestanasMovil` abajo (Inicio · Lugares · Crear · Planes · Perfil). Al admin se le muestra un enlace "Panel admin".
+- Mensajes en escritorio, como en LinkedIn (`features/chat/mensajes-acoplados.tsx`): desde 1600 px, columna fija a la derecha (espejo de la barra izquierda, sin tapar nada); más angosto, una ventana abajo a la derecha. En el celular, los mensajes son una pantalla.
+- Utilidades del navegador: `lib/use-media.ts` (consultas de medios) y `lib/use-preferencia.ts` (sí/no recordado en `localStorage`, solo preferencias de interfaz).
+- El precio de una experiencia solo aparece en su detalle, no en los listados ni en el feed.
+- Admin (`features/admin/navegacion-admin.tsx`): `BarraAdmin` (escritorio) y `CabeceraAdmin` (celular), con la marca y la etiqueta "Admin", explicación corta por sección, contadores de pendientes y salida a la app.
+- **Pocas tarjetas y ningún degradado**: separar con espacio y líneas; el texto va debajo de las fotos, no encima.
+- Sin foto de perfil, `Avatar` da a cada persona un tono propio de la paleta según su nombre.
+- Antes de entregar una pantalla, revisarla con capturas reales y datos demo ([[demo]]), en el celular y en escritorio.
+- Ver la skill `diseno-turismomach`: mucho espacio, tipografía grande, el lugar como protagonista, modo oscuro automático.
+- Identidad: base monocroma (`tinta` sobre `fondo`), azul ultramar `lago-*` para la acción principal y cochinilla `acento-*`, muy escaso, para contadores y pendientes. Tipografía: Instrument Serif para titulares de contenido, Instrument Sans para la interfaz y Geist Mono para datos (hora, duración, cupos, altitud); fechas con `partesFecha` y altitud con `altitud` (`lib/formato.ts`). Modo oscuro "noche del altiplano" (negro azulado). Logotipo: la chakana (`components/app/marca.tsx`).

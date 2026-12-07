@@ -1,0 +1,120 @@
+{
+  "anfitriones": [
+    {
+      "usuario": "rosa", "nombre": "Rosa Quispe Huatta", "ciudad": "Isla Taquile",
+      "bio": "Tejedora de Taquile. Vivo con mi familia frente al lago y me encanta enseñar lo que mis abuelos me enseñaron.",
+      "presentacion": "Soy tejedora en Taquile desde niña. En mi casa recibimos a viajeros para compartir el almuerzo, el tejido y la vida de la isla. Te cuento qué significa cada chumpi y cómo se elige la pareja por el gorro.",
+      "idiomas": "es,qu,en", "especialidades": "Textiles,Cocina andina,Vida en comunidad",
+      "lugares": ["isla-taquile", "isla-amantani"],
+      "ofertas": [
+        { "lugar": "isla-taquile", "titulo": "Un día tejiendo con mi familia en Taquile", "descripcion": "Te recibo en el muelle y subimos juntos hasta mi casa. Aprendes a hilar con pushka, conoces los telares y almorzamos trucha y sopa de quinua con mi familia. Por la tarde caminamos a la plaza para ver la feria de tejidos.", "duracionMin": 420, "cupos": 6, "precio": 90, "punto": "Muelle principal de Taquile", "idiomas": "es,qu,en", "hora": 9 },
+        { "lugar": "isla-taquile", "titulo": "Atardecer en los arcos de piedra", "descripcion": "Caminata suave por los senderos de piedra hasta el mirador de Mulla Pata. Llevamos mate de muña y te cuento las leyendas del lago mientras se pone el sol.", "duracionMin": 150, "cupos": 8, "precio": 35, "punto": "Plaza de Taquile, frente a la cooperativa", "idiomas": "es,qu", "hora": 16 },
+        { "lugar": "isla-amantani", "titulo": "Noche en Amantaní con una familia anfitriona", "descripcion": "Cruzamos juntos a Amantaní, donde vive mi hermana. Cenamos en su casa, subimos a Pachatata y, si hay fiesta, te prestamos la ropa para bailar.", "duracionMin": 1440, "cupos": 4, "precio": 140, "punto": "Puerto de Puno, muelle de lanchas comunitarias", "idiomas": "es,qu", "hora": 8 }
+      ]
+    },
+    {
+      "usuario": "juan", "nombre": "Juan Mamani Suaña", "ciudad": "Islas de los Uros",
+      "bio": "Nací en una isla de totora. Pesco, construyo balsas y llevo visitantes por los canales del lago.",
+      "presentacion": "Mi familia vive en la isla Kantati de los Uros. Te muestro cómo renovamos la totora, cómo se pesca y cómo es vivir sobre el agua. Nada de shows: es mi casa.",
+      "idiomas": "es,ay", "especialidades": "Pesca artesanal,Balsas de totora,Aves del lago",
+      "lugares": ["islas-flotantes-de-los-uros"],
+      "ofertas": [
+        { "lugar": "islas-flotantes-de-los-uros", "titulo": "Amanecer en balsa de totora por los Uros", "descripcion": "Salimos antes del sol en mi balsa de totora. Vemos las aves del lago, revisamos las redes y desayunamos en la isla con mi familia.", "duracionMin": 180, "cupos": 5, "precio": 60, "punto": "Puerto de Puno, muelle 3", "idiomas": "es,ay", "hora": 5 },
+        { "lugar": "islas-flotantes-de-los-uros", "titulo": "Construye un pedazo de isla con nosotros", "descripcion": "Cortamos totora, armamos un bloque de raíces y renovamos el piso de la isla. Trabajo de verdad, con almuerzo de pescado frito al final.", "duracionMin": 300, "cupos": 6, "precio": 75, "punto": "Puerto de Puno, muelle 3", "idiomas": "es", "hora": 9 }
+      ]
+    },
+    {
+      "usuario": "valentin", "nombre": "Valentín Huanca Yucra", "ciudad": "Isla Amantaní",
+      "bio": "Agricultor y músico en Amantaní. Toco charango en las fiestas de la isla.",
+      "presentacion": "Cultivo papa, oca y habas en las terrazas de Amantaní, como mis padres. Te llevo por la chacra, cocinamos en fogón y por la noche tocamos música.",
+      "idiomas": "es,qu", "especialidades": "Agricultura en terrazas,Música andina",
+      "lugares": ["isla-amantani", "isla-taquile"],
+      "ofertas": [
+        { "lugar": "isla-amantani", "titulo": "Cosecha en las terrazas y pachamanca", "descripcion": "Trabajamos un rato en la chacra según la temporada y preparamos una pachamanca con lo que sacamos de la tierra.", "duracionMin": 360, "cupos": 8, "precio": 80, "punto": "Muelle de Amantaní, sector Occosuyo", "idiomas": "es,qu", "hora": 9 },
+        { "lugar": "isla-amantani", "titulo": "Subida a Pachatata con música al atardecer", "descripcion": "Subimos al templo de Pachatata, el más alto de la isla, y esperamos el atardecer con charango y chocolate caliente.", "duracionMin": 180, "cupos": 10, "precio": 30, "punto": "Plaza de Amantaní", "idiomas": "es,qu", "hora": 15 }
+      ]
+    },
+    {
+      "usuario": "lucia", "nombre": "Lucía Condori Pari", "ciudad": "Llachón",
+      "bio": "Tengo un hospedaje familiar en Llachón y remo en kayak desde que tenía 15 años.",
+      "presentacion": "Vivo en la península de Capachica. Recibo viajeros en mi casa y los llevo en kayak por las bahías más tranquilas del Titicaca.",
+      "idiomas": "es,qu,en", "especialidades": "Kayak,Turismo rural,Plantas medicinales",
+      "lugares": ["llachon"],
+      "ofertas": [
+        { "lugar": "llachon", "titulo": "Kayak por la bahía de Llachón", "descripcion": "Remamos por la costa de Capachica hasta una playa escondida. No necesitas experiencia: te enseño en la orilla. Incluye chaleco y snack.", "duracionMin": 210, "cupos": 6, "precio": 70, "punto": "Playa de Llachón, frente al hospedaje Lucía", "idiomas": "es,en", "hora": 9 },
+        { "lugar": "llachon", "titulo": "Caminata de plantas medicinales en Capachica", "descripcion": "Recorremos los cerros de la península reconociendo muña, chachacoma y otras plantas. Terminamos con una infusión en mi casa.", "duracionMin": 150, "cupos": 8, "precio": 0, "punto": "Plaza de Llachón", "idiomas": "es,qu", "hora": 10 }
+      ]
+    },
+    {
+      "usuario": "marco", "nombre": "Marco Ccama Flores", "ciudad": "Puno",
+      "bio": "Arqueólogo de la UNA Puno. Me apasionan las chullpas y la historia del altiplano.",
+      "presentacion": "Estudié arqueología en Puno y trabajo en Sillustani y Cutimbo. Te explico qué eran las chullpas, quiénes las construyeron y qué sigue siendo un misterio.",
+      "idiomas": "es,en", "especialidades": "Arqueología,Historia colla,Fotografía",
+      "lugares": ["chullpas-de-sillustani", "chullpas-de-cutimbo", "aramu-muru"],
+      "ofertas": [
+        { "lugar": "chullpas-de-sillustani", "titulo": "Sillustani al atardecer con un arqueólogo", "descripcion": "Recorremos las torres funerarias collas e incas mientras el sol baja sobre la laguna Umayo. Te muestro cómo se construían y por qué miran al este.", "duracionMin": 180, "cupos": 10, "precio": 55, "punto": "Plaza de Armas de Puno, frente a la Catedral", "idiomas": "es,en", "hora": 14 },
+        { "lugar": "chullpas-de-cutimbo", "titulo": "Pinturas rupestres de Cutimbo", "descripcion": "Subimos a la meseta volcánica de Cutimbo para ver las chullpas y las pinturas rupestres de sus laderas, lejos de los grupos grandes.", "duracionMin": 240, "cupos": 6, "precio": 65, "punto": "Terminal terrestre de Puno", "idiomas": "es,en", "hora": 8 },
+        { "lugar": "aramu-muru", "titulo": "La puerta de Aramu Muru y el bosque de piedras", "descripcion": "Visitamos la puerta tallada en la roca y caminamos por Hayu Marka. Hablamos de la arqueología y también de las leyendas que la rodean.", "duracionMin": 300, "cupos": 8, "precio": 70, "punto": "Plaza de Armas de Juli", "idiomas": "es", "hora": 9 }
+      ]
+    },
+    {
+      "usuario": "elena", "nombre": "Elena Apaza Mamani", "ciudad": "Puno",
+      "bio": "Cocinera y danzante de la Candelaria. Conozco cada rincón de mi ciudad.",
+      "presentacion": "Nací en el barrio Huajsapata. Te llevo por el mercado, los miradores y las calles donde se ensaya la Candelaria, y cocinamos juntos.",
+      "idiomas": "es,en", "especialidades": "Gastronomía puneña,Candelaria,Mercados",
+      "lugares": ["catedral-de-puno", "mirador-huajsapata", "mirador-kuntur-wasi", "buque-museo-yavari"],
+      "ofertas": [
+        { "lugar": "mirador-huajsapata", "titulo": "Mercado, miradores y almuerzo puneño", "descripcion": "Compramos en el mercado Unión y Dignidad, subimos al Huajsapata a ver la bahía y cocinamos chairo y queso frito en mi casa.", "duracionMin": 300, "cupos": 6, "precio": 85, "punto": "Mercado Unión y Dignidad, puerta principal", "idiomas": "es,en", "hora": 9 },
+        { "lugar": "catedral-de-puno", "titulo": "Puno de noche: Catedral, calle Lima y ensayos de Candelaria", "descripcion": "Caminamos por el centro iluminado, entramos a la Catedral y terminamos en un ensayo de morenada, si la temporada acompaña.", "duracionMin": 150, "cupos": 12, "precio": 25, "punto": "Atrio de la Catedral de Puno", "idiomas": "es,en", "hora": 18 },
+        { "lugar": "mirador-kuntur-wasi", "titulo": "Subida al Kuntur Wasi para ver todo el lago", "descripcion": "Subimos los 600 escalones hasta el cóndor de Puno, sin apuro y con paradas. Arriba, la vista de la ciudad y el Titicaca.", "duracionMin": 120, "cupos": 10, "precio": 20, "punto": "Parque Pino", "idiomas": "es", "hora": 7 },
+        { "lugar": "buque-museo-yavari", "titulo": "Historias del Yavari, el barco que llegó en mula", "descripcion": "Visitamos el barco más antiguo del lago y te cuento cómo cruzó los Andes en piezas. Después, café en el muelle.", "duracionMin": 120, "cupos": 8, "precio": 30, "punto": "Ingreso al muelle del hotel Sonesta", "idiomas": "es,en", "hora": 10 }
+      ]
+    },
+    {
+      "usuario": "teodoro", "nombre": "Teodoro Ticona Choque", "ciudad": "Chucuito",
+      "bio": "Profesor jubilado de Chucuito. Cuento historias del lago a quien quiera escucharlas.",
+      "presentacion": "Enseñé historia 30 años en Chucuito y Juli. Hoy llevo a los viajeros por los templos coloniales y por el Inca Uyo.",
+      "idiomas": "es,ay", "especialidades": "Historia colonial,Arquitectura religiosa",
+      "lugares": ["templo-de-la-fertilidad-inca-uyo", "juli-la-pequena-roma-de-america", "aramu-muru"],
+      "ofertas": [
+        { "lugar": "templo-de-la-fertilidad-inca-uyo", "titulo": "Inca Uyo y las iglesias de Chucuito", "descripcion": "Recorremos el templo de la fertilidad y las dos iglesias coloniales de Chucuito. Terminamos con trucha en el malecón.", "duracionMin": 210, "cupos": 10, "precio": 45, "punto": "Plaza de Chucuito", "idiomas": "es,ay", "hora": 10 },
+        { "lugar": "juli-la-pequena-roma-de-america", "titulo": "Las cuatro iglesias de Juli", "descripcion": "Visitamos San Pedro, Santa Cruz, la Asunción y San Juan de Letrán. Te muestro los lienzos de la escuela cusqueña y los secretos de su construcción.", "duracionMin": 240, "cupos": 12, "precio": 40, "punto": "Plaza de Armas de Juli", "idiomas": "es", "hora": 9 }
+      ]
+    },
+    {
+      "usuario": "nilda", "nombre": "Nilda Choque Mamani", "ciudad": "Lampa",
+      "bio": "Guía local de Lampa, la ciudad rosada. Hago queso y conozco cada leyenda del pueblo.",
+      "presentacion": "Vivo en Lampa desde siempre. Te enseño la iglesia de Santiago con su réplica de la Piedad, las catacumbas y el puente colonial.",
+      "idiomas": "es,qu", "especialidades": "Patrimonio colonial,Quesos artesanales",
+      "lugares": ["lampa-la-ciudad-rosada", "chullpas-de-cutimbo"],
+      "ofertas": [
+        { "lugar": "lampa-la-ciudad-rosada", "titulo": "Lampa, la ciudad rosada, con quesos de la zona", "descripcion": "Caminamos por las casonas rosadas, bajamos a las catacumbas de la iglesia de Santiago y probamos quesos de las comunidades.", "duracionMin": 240, "cupos": 8, "precio": 50, "punto": "Plaza de Armas de Lampa", "idiomas": "es,qu", "hora": 10 }
+      ]
+    }
+  ],
+  "viajeros": [
+    { "usuario": "sofia", "nombre": "Sofía Ramírez Torres", "ciudad": "Lima", "bio": "Viajo para conocer gente. Fotografía analógica y café de especialidad.", "idiomas": "es,en" },
+    { "usuario": "mateo", "nombre": "Mateo Fernández Linares", "ciudad": "Arequipa", "bio": "Mochilero de fin de semana. Siempre busco la ruta menos turística.", "idiomas": "es" },
+    { "usuario": "emma", "nombre": "Emma Schneider", "ciudad": "Berlín", "bio": "Six months in South America, learning Spanish one conversation at a time.", "idiomas": "de,en,es" },
+    { "usuario": "lucas", "nombre": "Lucas Martin", "ciudad": "Lyon", "bio": "Photographe amateur, amoureux des lacs de montagne.", "idiomas": "fr,en" },
+    { "usuario": "camila", "nombre": "Camila Rojas Vega", "ciudad": "Cusco", "bio": "Estudiante de antropología. Me interesan los textiles andinos.", "idiomas": "es,qu" },
+    { "usuario": "olivia", "nombre": "Olivia Brown", "ciudad": "Londres", "bio": "Slow traveller. I prefer homestays to hotels.", "idiomas": "en" },
+    { "usuario": "diego", "nombre": "Diego Vargas Ruiz", "ciudad": "Trujillo", "bio": "Viajo con mi pareja y siempre terminamos comiendo demasiado.", "idiomas": "es" },
+    { "usuario": "ana", "nombre": "Ana Souza", "ciudad": "São Paulo", "bio": "Cozinheira curiosa. Quero aprender receitas andinas.", "idiomas": "pt,es" }
+  ],
+  "resenas": [
+    { "estrellas": 5, "texto": "Una familia muy cálida. Aprendí a hilar (mal, pero aprendí) y el almuerzo fue lo mejor del viaje." },
+    { "estrellas": 5, "texto": "Lo mejor de Puno. Nada de show turístico: te sientes parte de la casa." },
+    { "estrellas": 4, "texto": "Muy buena experiencia. La subida es dura por la altura, ve con calma." },
+    { "estrellas": 5, "texto": "An unforgettable day. Patient, funny and full of stories." },
+    { "estrellas": 5, "texto": "Explica con mucha pasión y sabe un montón. Las fotos al atardecer salieron increíbles." },
+    { "estrellas": 4, "texto": "Bonita ruta y buena comida. Llegamos un poco tarde por la lancha, pero valió la pena." },
+    { "estrellas": 5, "texto": "Super accueil, on s'est sentis comme en famille." },
+    { "estrellas": 5, "texto": "Volvería mañana mismo. Gracias por la paciencia con mi quechua." }
+  ],
+  "chat": [
+    ["¡Hola! Vamos dos personas. ¿Hace falta llevar algo?", "¡Hola! Trae bloqueador, gorro y algo abrigador para la tarde. El resto lo tengo yo.", "Perfecto, ¿a qué hora nos vemos?", "A las 8:45 en el punto de encuentro. Te escribo si cambia el clima."],
+    ["Hi! Is it ok if I'm vegetarian?", "Of course! I'll cook quinoa soup and potatoes with cheese for you.", "Amazing, thank you!"],
+    ["Hola, ¿se puede llevar a mi hija de 10 años?", "Sí, claro. Es una caminata tranquila. ¡La esperamos!"]
+  ]
+}

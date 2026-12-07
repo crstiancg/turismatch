@@ -1,0 +1,46 @@
+"use client";
+
+import { useEffect, type ReactNode } from "react";
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { Toaster } from "sonner";
+import { ProveedorApp } from "@/components/app/contexto";
+import type { Idioma } from "@/i18n/config";
+import type { Diccionario } from "@/i18n/diccionarios";
+import { renovarSesion } from "@/lib/api/cliente";
+import { useSesion } from "@/lib/sesion/almacen";
+
+let queryClientNavegador: QueryClient | undefined;
+
+function obtenerQueryClient() {
+  const crear = () =>
+    new QueryClient({ defaultOptions: { queries: { staleTime: 30_000, retry: 1 } } });
+  // En el servidor, uno por render (no se comparte caché entre usuarios); en el navegador, uno solo.
+  if (typeof window === "undefined") return crear();
+  queryClientNavegador ??= crear();
+  return queryClientNavegador;
+}
+
+/** Al abrir la app se intenta recuperar la sesión con la cookie; al cerrarla se borra la caché. */
+function CicloDeSesion({ queryClient }: { queryClient: QueryClient }) {
+  const estado = useSesion((s) => s.estado);
+  useEffect(() => {
+    void renovarSesion();
+  }, []);
+  useEffect(() => {
+    if (estado === "anonimo") queryClient.removeQueries({ predicate: (q) => q.queryKey[0] !== "publico" });
+  }, [estado, queryClient]);
+  return null;
+}
+
+export function Providers({ idioma, comun, children }: { idioma: Idioma; comun: Diccionario["comun"]; children: ReactNode }) {
+  const queryClient = obtenerQueryClient();
+  return (
+    <QueryClientProvider client={queryClient}>
+      <ProveedorApp idioma={idioma} comun={comun}>
+        <CicloDeSesion queryClient={queryClient} />
+        {children}
+      </ProveedorApp>
+      <Toaster position="top-center" richColors />
+    </QueryClientProvider>
+  );
+}

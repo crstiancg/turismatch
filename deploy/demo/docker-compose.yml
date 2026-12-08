@@ -28,8 +28,9 @@ services:
       retries: 30
     networks: [interna]
 
+  # MinIO ya no publica imágenes oficiales (oct. 2025): se usa la compilación comunitaria de Pigsty, del mismo código.
   turismomach-minio:
-    image: minio/minio:latest
+    image: pgsty/minio:RELEASE.2026-08-04T00-00-00Z
     restart: unless-stopped
     mem_limit: 512m
     command: server /data
@@ -41,25 +42,30 @@ services:
     networks: [interna]
 
   # Crea los buckets y deja "fotos" con lectura anónima de objetos (sin listar el bucket). Termina y se queda parado.
+  # Usa la CLI oficial de AWS (funciona con cualquier S3), porque la imagen de "mc" tampoco se publica ya.
   turismomach-minio-init:
-    image: minio/mc:latest
+    image: amazon/aws-cli:2.43.4
     restart: "no"
-    mem_limit: 128m
+    mem_limit: 256m
     depends_on: [turismomach-minio]
     environment:
-      MINIO_USUARIO: ${S3_ACCESS_KEY}
-      MINIO_CLAVE: ${S3_SECRET_KEY}
+      AWS_ACCESS_KEY_ID: ${S3_ACCESS_KEY}
+      AWS_SECRET_ACCESS_KEY: ${S3_SECRET_KEY}
+      AWS_DEFAULT_REGION: us-east-1
+      S3: http://turismomach-minio:9000
     entrypoint: ["/bin/sh", "-c"]
     command:
       - |
         set -e
-        until mc alias set local http://turismomach-minio:9000 "$$MINIO_USUARIO" "$$MINIO_CLAVE" >/dev/null; do sleep 2; done
-        mc mb --ignore-existing local/fotos
-        mc mb --ignore-existing local/privado
+        until aws --endpoint-url "$$S3" s3api list-buckets >/dev/null 2>&1; do echo "esperando a MinIO"; sleep 2; done
+        for bucket in fotos privado; do
+          aws --endpoint-url "$$S3" s3api head-bucket --bucket "$$bucket" 2>/dev/null || aws --endpoint-url "$$S3" s3api create-bucket --bucket "$$bucket"
+        done
         cat > /tmp/fotos-publicas.json <<'JSON'
         {"Version":"2012-10-17","Statement":[{"Effect":"Allow","Principal":{"AWS":["*"]},"Action":["s3:GetObject"],"Resource":["arn:aws:s3:::fotos/*"]}]}
         JSON
-        mc anonymous set-json /tmp/fotos-publicas.json local/fotos
+        aws --endpoint-url "$$S3" s3api put-bucket-policy --bucket fotos --policy file:///tmp/fotos-publicas.json
+        echo "buckets listos"
     networks: [interna]
 
   turismomach-api:

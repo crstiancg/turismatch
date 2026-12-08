@@ -13,13 +13,14 @@ El entorno para mostrarle la app al cliente. La decisión y sus límites están 
   - `backend/Dockerfile`;
   - `frontend/Dockerfile` (Next con `output: "standalone"`).
 - Dokploy construye desde la rama `main` del repositorio de GitHub. Lo que no está subido no se despliega.
+- En Dokploy, el campo *Command* del compose va **sin** la palabra `docker` al inicio: Dokploy la agrega.
 
 ## Servicios del compose
 | Servicio | Imagen | Para qué |
 |---|---|---|
 | `turismomach-db` | `postgis/postgis:17-3.5` | Base de datos (volumen `datos-postgres`) |
-| `turismomach-minio` | `minio/minio` | Fotos (volumen `datos-minio`) |
-| `turismomach-minio-init` | `minio/mc` | Crea los buckets `fotos` y `privado` y termina |
+| `turismomach-minio` | `pgsty/minio` | Fotos (volumen `datos-minio`) |
+| `turismomach-minio-init` | `amazon/aws-cli` | Crea los buckets `fotos` y `privado` y termina |
 | `turismomach-api` | `backend/Dockerfile` | Spring Boot con perfiles `prod,demo` |
 | `turismomach-web` | `frontend/Dockerfile` | Next standalone en el puerto 3000 |
 
@@ -41,6 +42,7 @@ Las de `deploy/demo/.env.example`. Viven solo en Dokploy. Las contraseñas gener
 - Las personas demo (`rosa@demo.turismomach.local`, `sofia@…`, ver [[demo]]), con la misma contraseña del admin.
 
 ## Notas no obvias
+- MinIO dejó de publicar imágenes oficiales en octubre de 2025: `minio/minio` y `minio/mc` ya no están en Docker Hub, y quay.io pide cuenta. Por eso se usa `pgsty/minio`, la compilación comunitaria de Pigsty (mismo código, con versión fija), y los buckets se crean con la CLI oficial de AWS.
 - Los servicios declaran su red `interna`. Al poner un dominio, Dokploy les suma `dokploy-network` (la red que comparten todos los proyectos del servidor). Si un servicio no declarara red, quedaría solo en esa red compartida y perdería la base y MinIO. Por eso, además, todos los nombres llevan el prefijo `turismomach-`.
 - Las fotos públicas se sirven directo desde MinIO: `https://<host>/fotos/<clave>`. El bucket permite leer objetos sin sesión, pero no listarlos. Los archivos privados (DNI y selfie de verificación) los entrega el backend.
 - La primera vez, el backend tarda en arrancar porque `DatosDemo` sube unas 160 fotos a MinIO.

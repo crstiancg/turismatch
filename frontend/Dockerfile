@@ -18,7 +18,9 @@ ARG ARCHIVOS_URL_REMOTA
 ENV BACKEND_URL=$BACKEND_URL \
     NEXT_PUBLIC_WS_URL=$NEXT_PUBLIC_WS_URL \
     ARCHIVOS_URL_REMOTA=$ARCHIVOS_URL_REMOTA \
-    NEXT_TELEMETRY_DISABLED=1
+    NEXT_TELEMETRY_DISABLED=1 \
+    NODE_OPTIONS=--max-old-space-size=2048
+# Tope de memoria del build (NODE_OPTIONS): el servidor es compartido.
 COPY --from=deps /app/node_modules node_modules
 COPY . .
 RUN npm run build

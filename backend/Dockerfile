@@ -3,6 +3,8 @@
 
 FROM maven:3.9-eclipse-temurin-21 AS build
 WORKDIR /src
+# Tope de memoria del build: el servidor es compartido.
+ENV MAVEN_OPTS="-Xmx1g"
 COPY pom.xml .
 RUN mvn -B -q dependency:go-offline
 COPY src src

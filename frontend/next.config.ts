@@ -14,6 +14,8 @@ const BACKEND_URL = process.env.BACKEND_URL ?? "http://localhost:8080";
 const ARCHIVOS_URL_REMOTA = process.env.ARCHIVOS_URL_REMOTA;
 
 const nextConfig: NextConfig = {
+  // Servidor mínimo (.next/standalone) para la imagen Docker; `npm run dev` no cambia.
+  output: "standalone",
   cacheComponents: true,
   images: {
     localPatterns: [{ pathname: "/archivos/**", search: "" }],

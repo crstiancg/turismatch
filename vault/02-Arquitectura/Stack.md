@@ -22,7 +22,7 @@ tags: [arquitectura]
 | Mapas | MapLibre GL 6.21 + teselas de OpenStreetMap | Las teselas públicas de OSM son solo para desarrollo: elegir proveedor antes del lanzamiento |
 | Correo | En desarrollo, al log; Resend en producción | Como la referencia |
 | Desarrollo | 100 % local sin Docker: PostgreSQL 17 + PostGIS instalado (puerto 5432) y archivos en disco | [[ADR-0004 Desarrollo local sin Docker]] |
-| Producción | Docker + S3 / R2 | Dockerfiles antes del primer despliegue |
+| Producción | Docker + S3 / R2. Ya hay `backend/Dockerfile`, `frontend/Dockerfile` (Next standalone) y un entorno demo en Dokploy con MinIO | [[ADR-0013 Entorno demo para el cliente]], [[Despliegue demo]] |
 
 ## Decidido
 - **Chat en tiempo real**: WebSocket (STOMP), decidido el 2026-12-07. Con varias réplicas habrá que pasar a un relay STOMP (RabbitMQ).

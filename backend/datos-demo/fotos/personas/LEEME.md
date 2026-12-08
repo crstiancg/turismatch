@@ -10,4 +10,4 @@ Estas caras **no son de personas reales**. Son retratos generados con IA para lo
 - Se describió a cada persona según su ficha demo (edad aproximada, región, ropa y el paisaje de su lugar), con estilo de foto de perfil.
 - `DatosDemo` los carga como foto de perfil a quien todavía no tiene una.
 
-No se usan fuera del perfil `dev`. Para producción no hay caras de prueba: cada persona sube su propia foto.
+Solo se usan con los perfiles `dev` y `demo` (el entorno que se le muestra al cliente). En el entorno público no hay caras de prueba: cada persona sube su propia foto.

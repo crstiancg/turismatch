@@ -1,0 +1,48 @@
+---
+tags: [arquitectura, despliegue]
+---
+# Despliegue demo
+
+El entorno para mostrarle la app al cliente. La decisión y sus límites están en [[ADR-0013 Entorno demo para el cliente]].
+
+## Dónde está
+- Dokploy del usuario, proyecto **`turismomach-demo`**, servicio de tipo Compose. Es un proyecto aparte: los demás proyectos del servidor no se tocan.
+- Código:
+  - `deploy/demo/docker-compose.yml`;
+  - `deploy/demo/.env.example`: las variables que van en Dokploy;
+  - `backend/Dockerfile`;
+  - `frontend/Dockerfile` (Next con `output: "standalone"`).
+- Dokploy construye desde la rama `main` del repositorio de GitHub. Lo que no está subido no se despliega.
+
+## Servicios del compose
+| Servicio | Imagen | Para qué |
+|---|---|---|
+| `turismomach-db` | `postgis/postgis:17-3.5` | Base de datos (volumen `datos-postgres`) |
+| `turismomach-minio` | `minio/minio` | Fotos (volumen `datos-minio`) |
+| `turismomach-minio-init` | `minio/mc` | Crea los buckets `fotos` y `privado` y termina |
+| `turismomach-api` | `backend/Dockerfile` | Spring Boot con perfiles `prod,demo` |
+| `turismomach-web` | `frontend/Dockerfile` | Next standalone en el puerto 3000 |
+
+## Dominio
+Un solo host con HTTPS (Let's Encrypt), repartido por ruta:
+- `/` → `turismomach-web:3000`;
+- `/ws` → `turismomach-api:8080`;
+- `/fotos` → `turismomach-minio:9000`.
+
+Si se cambia el host:
+1. Cambia `DOMINIO` en Dokploy y los tres dominios.
+2. Vuelve a desplegar: el frontend necesita **reconstruirse** para tomar el host nuevo.
+
+## Variables
+Las de `deploy/demo/.env.example`. Viven solo en Dokploy. Las contraseñas generadas se guardaron fuera del repositorio, en la carpeta de credenciales del usuario.
+
+## Cuentas para la demo
+- El ADMIN inicial: `ADMIN_INICIAL_EMAIL`.
+- Las personas demo (`rosa@demo.turismomach.local`, `sofia@…`, ver [[demo]]), con la misma contraseña del admin.
+
+## Notas no obvias
+- Los servicios declaran su red `interna`. Al poner un dominio, Dokploy les suma `dokploy-network` (la red que comparten todos los proyectos del servidor). Si un servicio no declarara red, quedaría solo en esa red compartida y perdería la base y MinIO. Por eso, además, todos los nombres llevan el prefijo `turismomach-`.
+- Las fotos públicas se sirven directo desde MinIO: `https://<host>/fotos/<clave>`. El bucket permite leer objetos sin sesión, pero no listarlos. Los archivos privados (DNI y selfie de verificación) los entrega el backend.
+- La primera vez, el backend tarda en arrancar porque `DatosDemo` sube unas 160 fotos a MinIO.
+- Los correos no se envían: quedan en el log del backend (`CorreoEnLog`).
+- Para empezar de cero, borra los dos volúmenes del compose desde Dokploy y vuelve a desplegar.

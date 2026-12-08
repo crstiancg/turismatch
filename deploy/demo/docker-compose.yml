@@ -1,0 +1,107 @@
+# Entorno de demostración para el cliente (ver vault: ADR-0013 y 02-Arquitectura/Despliegue demo.md).
+# Se despliega en Dokploy como "Compose" desde este repositorio. Las variables ${...} van en la pestaña
+# Environment de Dokploy (lista en .env.example) y los dominios se configuran en Dokploy, todos con el mismo host:
+#   turismomach-web:3000    en "/"       la app
+#   turismomach-api:8080    en "/ws"     el WebSocket (el resto de /api pasa por las rewrites de Next)
+#   turismomach-minio:9000  en "/fotos"  las fotos públicas (bucket "fotos")
+#
+# Los servicios declaran su red: así, cuando Dokploy les suma "dokploy-network" para el dominio,
+# no pierden la red interna. Los nombres llevan el prefijo turismomach- para no chocar en esa red compartida.
+
+services:
+  turismomach-db:
+    image: postgis/postgis:17-3.5
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: turismomach
+      POSTGRES_USER: turismomach
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?falta DB_PASSWORD}
+    volumes:
+      - datos-postgres:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U turismomach -d turismomach"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+    networks: [interna]
+
+  turismomach-minio:
+    image: minio/minio:latest
+    restart: unless-stopped
+    command: server /data
+    environment:
+      MINIO_ROOT_USER: ${S3_ACCESS_KEY:?falta S3_ACCESS_KEY}
+      MINIO_ROOT_PASSWORD: ${S3_SECRET_KEY:?falta S3_SECRET_KEY}
+    volumes:
+      - datos-minio:/data
+    networks: [interna]
+
+  # Crea los buckets y deja "fotos" con lectura anónima de objetos (sin listar el bucket). Termina y se queda parado.
+  turismomach-minio-init:
+    image: minio/mc:latest
+    restart: "no"
+    depends_on: [turismomach-minio]
+    environment:
+      MINIO_USUARIO: ${S3_ACCESS_KEY}
+      MINIO_CLAVE: ${S3_SECRET_KEY}
+    entrypoint: ["/bin/sh", "-c"]
+    command:
+      - |
+        set -e
+        until mc alias set local http://turismomach-minio:9000 "$$MINIO_USUARIO" "$$MINIO_CLAVE" >/dev/null; do sleep 2; done
+        mc mb --ignore-existing local/fotos
+        mc mb --ignore-existing local/privado
+        cat > /tmp/fotos-publicas.json <<'JSON'
+        {"Version":"2012-10-17","Statement":[{"Effect":"Allow","Principal":{"AWS":["*"]},"Action":["s3:GetObject"],"Resource":["arn:aws:s3:::fotos/*"]}]}
+        JSON
+        mc anonymous set-json /tmp/fotos-publicas.json local/fotos
+    networks: [interna]
+
+  turismomach-api:
+    build: ../../backend
+    restart: unless-stopped
+    depends_on:
+      turismomach-db:
+        condition: service_healthy
+      turismomach-minio-init:
+        condition: service_completed_successfully
+    environment:
+      SPRING_PROFILES_ACTIVE: prod,demo
+      DB_HOST: turismomach-db
+      DB_PORT: "5432"
+      DB_NAME: turismomach
+      DB_USERNAME: turismomach
+      DB_PASSWORD: ${DB_PASSWORD}
+      JWT_SECRET: ${JWT_SECRET:?falta JWT_SECRET}
+      FRONTEND_URL: https://${DOMINIO:?falta DOMINIO}
+      APP_CORS_ORIGINS: https://${DOMINIO}
+      S3_ENDPOINT: http://turismomach-minio:9000
+      S3_REGION: us-east-1
+      S3_ACCESS_KEY: ${S3_ACCESS_KEY}
+      S3_SECRET_KEY: ${S3_SECRET_KEY}
+      S3_PATH_STYLE: "true"
+      S3_BUCKET_PUBLICO: fotos
+      S3_BUCKET_PRIVADO: privado
+      S3_URL_PUBLICA: https://${DOMINIO}/fotos
+      ADMIN_INICIAL_EMAIL: ${ADMIN_INICIAL_EMAIL:?falta ADMIN_INICIAL_EMAIL}
+      ADMIN_INICIAL_PASSWORD: ${ADMIN_INICIAL_PASSWORD:?falta ADMIN_INICIAL_PASSWORD}
+      ADMIN_INICIAL_NOMBRE: Administración
+    networks: [interna]
+
+  turismomach-web:
+    build:
+      context: ../../frontend
+      args:
+        BACKEND_URL: http://turismomach-api:8080
+        NEXT_PUBLIC_WS_URL: wss://${DOMINIO}/ws
+        ARCHIVOS_URL_REMOTA: https://${DOMINIO}/fotos
+    restart: unless-stopped
+    depends_on: [turismomach-api]
+    networks: [interna]
+
+volumes:
+  datos-postgres:
+  datos-minio:
+
+networks:
+  interna:

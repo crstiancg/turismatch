@@ -39,7 +39,8 @@ import java.util.Map;
 import java.util.UUID;
 
 /**
- * Carga los datos demo al arrancar con el perfil {@code dev}:
+ * Carga los datos demo al arrancar con el perfil {@code dev}, o {@code demo} en el entorno que se le muestra
+ * al cliente (ADR-0013):
  * <ol>
  *   <li>Fotos reales de cada lugar que aún no tenga (solo la primera vez).</li>
  *   <li>Personas, experiencias pasadas y futuras, solicitudes, chats, reseñas, avisos, verificaciones
@@ -53,7 +54,7 @@ import java.util.UUID;
  * ver la nota del vault {@code 03-Modulos/demo.md}.
  */
 @Component
-@Profile("dev")
+@Profile({"dev", "demo"})
 @Order(100)
 @Slf4j
 class DatosDemo implements ApplicationRunner {

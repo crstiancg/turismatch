@@ -7,11 +7,11 @@ tags: [modulo]
 # demo
 
 ## Propósito
-Llenar la base local con datos que parecen reales para poder ver y probar la app como una red social con vida: fotos de los lugares, anfitriones, viajeros, experiencias, solicitudes, chats, reseñas, avisos, verificaciones pendientes y un reporte. **Solo para desarrollo** (perfil `dev`); nunca corre en producción. Ver [[ADR-0008 Datos demo solo en desarrollo]].
+Llenar la base local con datos que parecen reales para poder ver y probar la app como una red social con vida: fotos de los lugares, anfitriones, viajeros, experiencias, solicitudes, chats, reseñas, avisos, verificaciones pendientes y un reporte. Corre en desarrollo (perfil `dev`) y en el entorno que se le muestra al cliente (perfil `demo`, ver [[Despliegue demo]]); nunca en el entorno público. Ver [[ADR-0008 Datos demo solo en desarrollo]] y [[ADR-0013 Entorno demo para el cliente]].
 
 ## Dónde está el código
 - Backend: `backend/src/main/java/pe/turismomach/demo/`
-  - `DatosDemo`: `ApplicationRunner` con `@Profile("dev")` y `@Order(100)`. Escribe con `JdbcTemplate` (SQL directo).
+  - `DatosDemo`: `ApplicationRunner` con `@Profile({"dev", "demo"})` y `@Order(100)`. Escribe con `JdbcTemplate` (SQL directo).
   - `ContenidoDemo`: records que leen `demo.json`; `Foto.credito()` arma el crédito (máx. 120 caracteres).
   - `DocumentoDemo`: genera imágenes falsas de DNI y selfie marcadas como "DOCUMENTO DE DEMOSTRACIÓN".
 - Contenido: `backend/datos-demo/`
@@ -19,7 +19,7 @@ Llenar la base local con datos que parecen reales para poder ver y probar la app
   - `fotos/*.jpg` (92 fotos de Wikimedia Commons de los 33 lugares, 1280 px en el lado largo) y `creditos.json` (`{ slug: [{archivo, autor, licencia, fuente}] }`; la primera es la portada).
   - `fotos/personas/<usuario>.jpg`: un retrato por persona demo (17 anfitriones y 8 viajeros). Son **personas que no existen**, generadas con IA (FLUX.1-schnell, Apache 2.0); detalle en `fotos/personas/LEEME.md`.
   - `publicaciones.json` (`{ usuario: [{dias, lugar, fotos, texto}] }`, 69 publicaciones de los 17 anfitriones) con fotos propias en `fotos/publicaciones/` (40 de Commons) o de los lugares; créditos en `creditos-publicaciones.json` (`{ archivo: {autor, licencia, fuente} }`).
-- Configuración (`application-dev.yml`): `app.demo.activo` (`APP_DEMO_ACTIVO`, por defecto `true`) y `app.demo.carpeta` (`APP_DEMO_CARPETA`, por defecto `./datos-demo`).
+- Configuración (`application-dev.yml` y `application-demo.yml`): `app.demo.activo` (`APP_DEMO_ACTIVO`, por defecto `true`) y `app.demo.carpeta` (`APP_DEMO_CARPETA`; `./datos-demo` en `dev` y `/app/datos-demo` en la imagen Docker).
 
 ## Qué carga
 1. **Fotos de lugares**, solo en los lugares que aún no tienen ninguna, con su crédito en `lugar_foto.credito`.
@@ -56,6 +56,7 @@ Para desactivarlo sin borrar nada: `APP_DEMO_ACTIVO=false`.
 - Nada para el MVP.
 
 ## Historial
+- 2026-12-08: perfil `demo` para el entorno del cliente en Dokploy (ADR-0013); la imagen del backend copia `datos-demo/`
 - 2026-12-07: módulo creado con fotos de Commons y datos completos de demostración
 - 2026-12-07: publicaciones de los anfitriones (41, con 52 fotos)
 - 2026-12-08: retratos generados con IA como foto de perfil (`fotosDePerfil`) y textos con tono social (presentaciones, 4 títulos, 3 publicaciones y las verificaciones)

@@ -1,0 +1,9 @@
+target
+logs
+almacenamiento-local
+# Secretos locales: nunca entran en una imagen.
+config
+.env
+.env.*
+.idea
+.vscode

@@ -127,6 +127,8 @@ Backend Spring Boot 4.2 + Modulith, frontend Next 16 (es/en), PostgreSQL 17 + Po
 - Pruebas E2E con Playwright de los flujos clave.
 
 ## Paso 9: Producción
+> Adelanto: hay un entorno demo para el cliente (compose en Dokploy con MinIO y datos de prueba, [[Despliegue demo]]). No cubre este paso: faltan respaldos, R2/CDN, correo real y CI/CD.
+
 - Dockerfile del backend y del frontend, y compose o servicio gestionado.
 - Servidor y dominio con HTTPS. PostgreSQL + PostGIS con **respaldos automáticos**.
 - Cloudflare R2/S3 + CDN para fotos. Resend con dominio verificado.

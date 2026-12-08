@@ -1,0 +1,7 @@
+# Perfil "demo": se suma a "prod" (SPRING_PROFILES_ACTIVE=prod,demo) en el entorno que se le muestra al cliente.
+# Carga los datos de prueba (DatosDemo) desde la carpeta que el Dockerfile copia en la imagen. Ver ADR-0013.
+# Las cuentas demo usan la contraseña del ADMIN inicial: este perfil nunca va en el entorno público.
+app:
+  demo:
+    activo: ${APP_DEMO_ACTIVO:true}
+    carpeta: ${APP_DEMO_CARPETA:/app/datos-demo}

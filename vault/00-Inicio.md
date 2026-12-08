@@ -16,6 +16,7 @@ Mapa del vault. Toda sesión de trabajo empieza aquí.
 - [[Estructura del repositorio]]
 - [[Convenciones backend]]
 - [[Convenciones frontend]]
+- [[Despliegue demo]]: el entorno para mostrarle la app al cliente
 - Decisiones:
   - [[ADR-0001 Monolito modular con Spring Modulith]]
   - [[ADR-0002 PostgreSQL con PostGIS]]
@@ -29,6 +30,7 @@ Mapa del vault. Toda sesión de trabajo empieza aquí.
   - [[ADR-0010 Publicaciones en un módulo propio]]
   - [[ADR-0011 Portada en la raíz y el inicio en su propia ruta]]
   - [[ADR-0012 Paleta de identidad de la portada]]
+  - [[ADR-0013 Entorno demo para el cliente]]
 
 ## Módulos
 

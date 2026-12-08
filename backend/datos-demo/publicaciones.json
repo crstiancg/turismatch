@@ -84,7 +84,7 @@
       "fotos": [
         "publicaciones/totora-10.jpg"
       ],
-      "texto": "Nuestra casa de totora. Los visitantes del sábado durmieron aquí y dicen que no pasaron frío."
+      "texto": "Nuestra casa de totora. Los del grupo del sábado durmieron aquí y dicen que no pasaron frío."
     },
     {
       "dias": 27,
@@ -352,6 +352,265 @@
         "publicaciones/llamas-3.jpg"
       ],
       "texto": "En los caminos del altiplano siempre hay que frenar por las llamas."
+    }
+  ],
+  "wilfredo": [
+    {
+      "dias": 2,
+      "lugar": "montana-de-colores-vinicunca",
+      "fotos": [
+        "montana-de-colores-vinicunca-2.jpg"
+      ],
+      "texto": "Hoy llegamos a la cima a las 7:10 y estábamos solos. Vale la pena el madrugón: con el sol bajo, los colores se ven de verdad."
+    },
+    {
+      "dias": 8,
+      "lugar": "montana-de-colores-vinicunca",
+      "fotos": [
+        "montana-de-colores-vinicunca-3.jpg",
+        "montana-de-colores-vinicunca-1.jpg"
+      ],
+      "texto": "De bajada por el Valle Rojo. Mis alpacas estaban al otro lado del cerro, así que esta vez solo las saludamos de lejos."
+    },
+    {
+      "dias": 19,
+      "lugar": "salineras-de-maras",
+      "fotos": [
+        "salineras-de-maras-2.jpg",
+        "salineras-de-maras-3.jpg"
+      ],
+      "texto": "Temporada de cosecha en las salineras. Doña Justina nos dejó probar la sal rosada directo de su poza. ¡Gracias, familia!"
+    }
+  ],
+  "carmen": [
+    {
+      "dias": 1,
+      "lugar": "centro-historico-del-cusco",
+      "fotos": [
+        "centro-historico-del-cusco-2.jpg"
+      ],
+      "texto": "Mañana de mercado con un grupo de Chile. Compramos seis tipos de papa y nadie sabía que existían tantas. El almuerzo, en casa."
+    },
+    {
+      "dias": 6,
+      "lugar": "centro-historico-del-cusco",
+      "fotos": [
+        "centro-historico-del-cusco-1.jpg",
+        "centro-historico-del-cusco-3.jpg"
+      ],
+      "texto": "La Compañía y la Catedral, vistas desde la esquina donde mi abuela vendía chiriuchu en Corpus Christi."
+    },
+    {
+      "dias": 14,
+      "lugar": "machu-picchu",
+      "fotos": [
+        "machu-picchu-2.jpg",
+        "machu-picchu-3.jpg"
+      ],
+      "texto": "Turno de la tarde en Machu Picchu: menos gente, más silencio. A las 4 la luz se pone dorada sobre el Huayna Picchu."
+    }
+  ],
+  "rocio": [
+    {
+      "dias": 3,
+      "lugar": "monasterio-de-santa-catalina",
+      "fotos": [
+        "monasterio-de-santa-catalina-1.jpg",
+        "monasterio-de-santa-catalina-3.jpg"
+      ],
+      "texto": "El azul añil de Santa Catalina nunca falla. Después, rocoto relleno en la picantería de mi mamá."
+    },
+    {
+      "dias": 10,
+      "lugar": "volcan-misti",
+      "fotos": [
+        "volcan-misti-1.jpg"
+      ],
+      "texto": "El Misti nevado después de la lluvia de anoche. Desde Yanahuara, a las 6 de la tarde, se pone rosado."
+    },
+    {
+      "dias": 21,
+      "lugar": "monasterio-de-santa-catalina",
+      "fotos": [
+        "monasterio-de-santa-catalina-2.jpg"
+      ],
+      "texto": "Patio de la fuente. Les conté a los del grupo que cada monja tenía su propia cocina y no me creían."
+    }
+  ],
+  "hernan": [
+    {
+      "dias": 2,
+      "lugar": "canon-del-colca",
+      "fotos": [
+        "canon-del-colca-1.jpg"
+      ],
+      "texto": "8:40 en la Cruz del Cóndor. Este pasó tan cerca que se escuchó el viento en sus alas."
+    },
+    {
+      "dias": 9,
+      "lugar": "canon-del-colca",
+      "fotos": [
+        "canon-del-colca-2.jpg"
+      ],
+      "texto": "Los andenes verdes después de las primeras lluvias. Así se ve el cañón desde el camino a Sangalle."
+    },
+    {
+      "dias": 25,
+      "lugar": "canon-del-colca",
+      "fotos": [
+        "canon-del-colca-3.jpg"
+      ],
+      "texto": "Subida desde el oasis con un grupo de Francia. Tres horas, mucha agua y un mate de muña arriba. ¡Lo lograron!"
+    }
+  ],
+  "marleny": [
+    {
+      "dias": 1,
+      "lugar": "reserva-nacional-pacaya-samiria",
+      "fotos": [
+        "reserva-nacional-pacaya-samiria-2.jpg"
+      ],
+      "texto": "Amanecer en la cocha. El agua negra refleja todo, por eso le dicen la selva de los espejos. Hoy vimos tres delfines rosados."
+    },
+    {
+      "dias": 7,
+      "lugar": "barrio-flotante-de-belen",
+      "fotos": [
+        "barrio-flotante-de-belen-1.jpg",
+        "barrio-flotante-de-belen-2.jpg"
+      ],
+      "texto": "El río está subiendo y Belén empieza a flotar. Desde mañana el recorrido va en canoa entre las casas."
+    },
+    {
+      "dias": 16,
+      "lugar": "reserva-nacional-pacaya-samiria",
+      "fotos": [
+        "reserva-nacional-pacaya-samiria-3.jpg",
+        "reserva-nacional-pacaya-samiria-1.jpg"
+      ],
+      "texto": "Segundo día por el Marañón. Pescamos para el almuerzo y cocinamos patarashca en hoja de bijao."
+    }
+  ],
+  "melchor": [
+    {
+      "dias": 3,
+      "lugar": "laguna-69",
+      "fotos": [
+        "laguna-69-1.jpg"
+      ],
+      "texto": "Laguna 69 hoy a las 10:30: despejado, sin viento y el Chacraraju completito. Días así hay pocos."
+    },
+    {
+      "dias": 11,
+      "lugar": "laguna-paron",
+      "fotos": [
+        "laguna-paron-1.jpg",
+        "laguna-paron-2.jpg"
+      ],
+      "texto": "Parón turquesa. Subimos al mirador de piedra y la neblina se abrió justo para la foto."
+    },
+    {
+      "dias": 20,
+      "lugar": "laguna-69",
+      "fotos": [
+        "laguna-69-2.jpg",
+        "laguna-69-3.jpg"
+      ],
+      "texto": "El letrero que todos esperan después de tres horas de subida. Los chicos de Alemania que se sumaron llegaron sin usar el oxígeno. ¡Felicitaciones!"
+    }
+  ],
+  "pamela": [
+    {
+      "dias": 2,
+      "lugar": "islas-ballestas",
+      "fotos": [
+        "islas-ballestas-1.jpg",
+        "islas-ballestas-3.jpg"
+      ],
+      "texto": "Hoy contamos 14 pingüinos de Humboldt en la isla norte. Primer turno y mar planchado."
+    },
+    {
+      "dias": 9,
+      "lugar": "reserva-nacional-de-paracas",
+      "fotos": [
+        "reserva-nacional-de-paracas-1.jpg",
+        "reserva-nacional-de-paracas-2.jpg"
+      ],
+      "texto": "Ruta en bici hasta Playa Roja. La arena es roja por la roca volcánica que el mar va moliendo."
+    },
+    {
+      "dias": 17,
+      "lugar": "oasis-de-huacachina",
+      "fotos": [
+        "oasis-de-huacachina-1.jpg",
+        "oasis-de-huacachina-2.jpg"
+      ],
+      "texto": "Domingo de dunas en Huacachina. Nadie se cayó… bueno, casi nadie."
+    }
+  ],
+  "renzo": [
+    {
+      "dias": 1,
+      "lugar": "barranco",
+      "fotos": [
+        "publicaciones/ceviche-1.jpg"
+      ],
+      "texto": "Cebiche de la cebichería de don Lucho, en Barranco. Pescado del día, limón y nada más."
+    },
+    {
+      "dias": 5,
+      "lugar": "barranco",
+      "fotos": [
+        "barranco-1.jpg",
+        "barranco-2.jpg"
+      ],
+      "texto": "Ruta de murales con un grupo de Brasil. Cada mes aparece uno nuevo en la bajada de los baños."
+    },
+    {
+      "dias": 12,
+      "lugar": "malecon-de-miraflores",
+      "fotos": [
+        "malecon-de-miraflores-1.jpg",
+        "malecon-de-miraflores-2.jpg"
+      ],
+      "texto": "Costa Verde en bici. Hoy la neblina se fue a las 4 y el atardecer salió naranja."
+    },
+    {
+      "dias": 22,
+      "lugar": "barranco",
+      "fotos": [
+        "publicaciones/canta-rana-1.jpg",
+        "publicaciones/ceviche-2.jpg"
+      ],
+      "texto": "Almuerzo en un bar de barrio de los de siempre: paredes llenas de fotos y cebiche de lenguado."
+    }
+  ],
+  "elmer": [
+    {
+      "dias": 4,
+      "lugar": "fortaleza-de-kuelap",
+      "fotos": [
+        "fortaleza-de-kuelap-1.jpg"
+      ],
+      "texto": "Kuélap con sol, cosa rara en esta época. Las casas redondas se ven clarito."
+    },
+    {
+      "dias": 13,
+      "lugar": "catarata-de-gocta",
+      "fotos": [
+        "catarata-de-gocta-1.jpg",
+        "catarata-de-gocta-2.jpg"
+      ],
+      "texto": "Llegando a la base de Gocta. El agua salpica desde lejos: ponchos puestos."
+    },
+    {
+      "dias": 24,
+      "lugar": "fortaleza-de-kuelap",
+      "fotos": [
+        "fortaleza-de-kuelap-3.jpg",
+        "fortaleza-de-kuelap-2.jpg"
+      ],
+      "texto": "La entrada principal se hace angosta para que pase una persona a la vez. Una ciudad pensada para defenderse."
     }
   ]
 }

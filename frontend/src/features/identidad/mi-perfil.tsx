@@ -169,7 +169,7 @@ function Contenido({ textos, validacion }: { textos: Textos; validacion: Validac
         <p className="mb-6 text-sm text-tinta-suave">{textos.seguridadAyuda}</p>
         <CambiarPassword textos={textos} validacion={validacion} />
       </section>
-      <Boton variante="secundario" className="self-start" cargando={salir.isPending} onClick={() => salir.mutate(undefined, { onSettled: () => router.replace(ruta("/")) })}>
+      <Boton variante="secundario" className="self-start" cargando={salir.isPending} onClick={() => salir.mutate(undefined, { onSettled: () => router.replace(ruta("/inicio")) })}>
         {textos.cerrarSesion}
       </Boton>
     </div>

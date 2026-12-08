@@ -59,11 +59,11 @@ Admin (`usuario:gestionar`):
 ## Frontend
 - `lib/sesion/almacen.ts`: sesión en memoria (zustand) con `estado` (`iniciando | anonimo | autenticado`), `token` y `cuenta`; ayudas `tieneRol` y `tienePermiso`.
 - `lib/api/cliente.ts`: `api` (openapi-fetch) con `fetchConSesion`. Espera a que la sesión deje de estar "iniciando", agrega el Bearer y, ante un 401, renueva **una sola vez para todas las peticiones a la vez** (`renovarSesion`) y reintenta.
-- `components/providers.tsx` (`CicloDeSesion`): renueva la sesión al cargar la app; al quedar anónimo borra de la caché todo lo que no empieza con `"publico"`.
+- `components/providers.tsx` (`CicloDeSesion`): renueva la sesión al cargar la app; al quedar anónimo borra de la caché todo lo que no empieza con `"publico"`. Con sesión guarda la cookie `tm_conoce` (`lib/portada.ts`): ese navegador ya no ve la portada y entra directo al inicio ([[ADR-0011 Portada en la raíz y el inicio en su propia ruta]]).
 - `components/app/protegido.tsx`: sin sesión lleva a `/ingresar?volver=…`; con `rol`, sin ese rol muestra "sin acceso".
 - `features/identidad/`: `esquemas.ts` (zod con las reglas del backend: contraseña de 10 a 72 caracteres, con letra y número), `use-acceso.ts`, `formularios-acceso.tsx`, `use-perfil.ts`, `mi-perfil.tsx`.
 - `lib/formularios.ts`: `destinoSeguro(volver)` solo acepta rutas internas (evita redirecciones abiertas); `mostrarErrorDeEnvio` pone los errores por campo del backend en el formulario.
-- Páginas: `/ingresar`, `/registro`, `/recuperar`, `/restablecer?token=`, `/perfil`; admin `/admin/usuarios` (`features/admin/usuarios-admin.tsx`).
+- Páginas: `/ingresar`, `/registro`, `/recuperar`, `/restablecer?token=`, `/perfil`; admin `/admin/usuarios` (`features/admin/usuarios-admin.tsx`). Ingresar y registrarse respetan `?volver=` (registro: por defecto `/lugares`; ingreso: `/inicio`).
 
 ## Notas no obvias
 - `CuentasEnCache.olvidar()` invalida al instante **y otra vez al terminar la transacción**: si una petición concurrente recarga la cuenta antes del commit, se quedaría un minuto con roles o estado viejos (pasaba en los tests: un admin recién nombrado recibía 403).
@@ -84,4 +84,5 @@ Admin (`usuario:gestionar`):
 - 2026-12-07: nota creada con el diseño inicial
 - 2026-12-07: backend del paso 1 hecho y probado (registro, login, refresh rotado, contraseñas, perfil, admin de usuarios); se fusiona [[usuarios]]
 - 2026-12-07: `CuentaReactivada` (la escucha [[anfitriones]]); la caché de cuentas también se invalida después del commit
+- 2026-12-07: el registro respeta `?volver`; al abrir sesión se guarda `tm_conoce` (portada, ADR-0011)
 - 2026-12-07: frontend hecho (typecheck, lint, Vitest y build pasan); falta recorrerlo en el navegador

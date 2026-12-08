@@ -24,7 +24,7 @@ import java.util.UUID;
 public record GuardarOfertaRequest(
         @NotNull(message = "Elige el lugar.") UUID lugarId,
         @NotBlank(message = "Escribe un título.") @Size(min = 5, max = 120, message = "El título debe tener entre 5 y 120 caracteres.") String titulo,
-        @NotBlank(message = "Describe la experiencia.") @Size(min = 30, max = 5000, message = "Describe la experiencia en al menos 30 caracteres.") String descripcion,
+        @NotBlank(message = "Describe la salida.") @Size(min = 30, max = 5000, message = "Describe la salida en al menos 30 caracteres.") String descripcion,
         @NotNull(message = "Elige la fecha y la hora.") Instant inicio,
         @NotNull @Min(value = 30, message = "Mínimo 30 minutos.") @Max(value = 4320, message = "Máximo 3 días.") Integer duracionMin,
         @NotNull @Min(value = 1, message = "Al menos 1 cupo.") @Max(value = 50, message = "Máximo 50 cupos.") Integer cuposTotales,

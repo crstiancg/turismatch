@@ -6,7 +6,7 @@ tags: [producto]
 ## Entra
 - Registro y login (correo + contraseña, y Google), roles y permisos → [[identidad]]
 - Perfil público de usuario → [[usuarios]]
-- Catálogo de lugares de Puno administrado desde el panel, con mapa → [[lugares]]
+- Catálogo de lugares del Perú administrado desde el panel, con mapa (los datos demo empiezan por Puno) → [[lugares]]
 - Solicitud y verificación de anfitriones → [[anfitriones]]
 - Ofertas de anfitriones ligadas a un lugar (fecha, cupos, precio referencial) → [[ofertas]]
 - Publicaciones de fotos en el perfil del anfitrión (anuncios, sus grupos, sus recorridos) → [[publicaciones]]. Se adelantó de la fase 2 a pedido del usuario; solo en el perfil.

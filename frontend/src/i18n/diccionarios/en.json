@@ -1,15 +1,15 @@
 {
   "meta": {
     "titulo": "turismomach",
-    "descripcion": "Experience each place with the people who live there: verified local hosts, plans and experiences in Puno."
+    "descripcion": "Find someone to go with: outings to places all over Peru with verified people. Go on your own, with a friend or as a group."
   },
   "feed": {
     "titulo": "Home",
     "historias": "Places to discover",
-    "vacio": "No experiences scheduled yet",
-    "vacioAyuda": "Meanwhile, look at the places and their hosts.",
+    "vacio": "No outings scheduled yet",
+    "vacioAyuda": "Meanwhile, browse the places and who usually goes.",
     "verLugares": "See places",
-    "alDia": "You've seen all upcoming experiences.",
+    "alDia": "You've seen all the upcoming outings.",
     "buscarPorFecha": "Search by date or place",
     "publicacion": {
       "verificado": "Verified host",
@@ -26,16 +26,17 @@
     },
     "lateral": {
       "verPerfil": "View your profile",
-      "bienvenidaTitulo": "Experience each place with the people who live there.",
-      "bienvenidaTexto": "Join experiences with verified local hosts in Puno.",
+      "bienvenidaTitulo": "Find someone to go with.",
+      "bienvenidaTexto": "Join outings with verified people all over Peru: on your own, with a friend or with your group.",
       "crearCuenta": "Sign up",
       "ingresar": "Sign in",
-      "anfitriones": "Hosts to meet",
+      "anfitriones": "People who plan outings",
       "ver": "View",
-      "anfitrionTitulo": "Know your land like no one else?",
-      "anfitrionTexto": "We verify your identity and you publish your own experiences.",
+      "anfitrionTitulo": "Always got a plan?",
+      "anfitrionTexto": "We verify your identity and you post your outings so others can join.",
       "anfitrionBoton": "Become a host",
-      "pie": "turismomach · Puno, Peru · Place photos: Wikimedia Commons"
+      "pie": "turismomach · Peru · Place photos: Wikimedia Commons",
+      "queEs": "What is turismomach?"
     }
   },
   "comun": {
@@ -94,8 +95,8 @@
     "queCrear": "What do you want to create?",
     "crearPublicacion": "Post",
     "crearPublicacionAyuda": "Photos for your profile",
-    "crearExperiencia": "Experience",
-    "crearExperienciaAyuda": "An outing with a date and spots"
+    "crearExperiencia": "Outing",
+    "crearExperienciaAyuda": "A plan with a date and spots"
   },
   "acceso": {
     "campos": {
@@ -121,7 +122,7 @@
     },
     "registro": {
       "titulo": "Create your account",
-      "subtitulo": "Explore places, join experiences and chat with local hosts.",
+      "subtitulo": "Join outings, chat with whoever plans them and don't go alone.",
       "boton": "Create account",
       "yaTienes": "Already have an account?",
       "ingresar": "Sign in"
@@ -145,7 +146,7 @@
     "tuPerfil": "Your profile",
     "nombre": "Name",
     "bio": "About you",
-    "bioAyuda": "Hosts see this when you ask to join an experience.",
+    "bioAyuda": "Hosts see it when you ask to join an outing.",
     "ciudad": "City where you live",
     "idiomas": "Languages you speak",
     "guardado": "Profile updated.",
@@ -164,9 +165,9 @@
   },
   "lugares": {
     "titulo": "Places",
-    "subtitulo": "Places in Puno chosen by our team, with practical information for your visit.",
+    "subtitulo": "Places all over Peru picked by our team, with what you need to know to go.",
     "buscar": "Search places",
-    "buscarPlaceholder": "Uros, Sillustani, Taquile…",
+    "buscarPlaceholder": "Machu Picchu, Colca, Huacachina…",
     "cercaDeMi": "Near me",
     "ubicacionDenegada": "We couldn't get your location. Check the permission in your browser.",
     "vista": "View",
@@ -195,16 +196,16 @@
       "clima": "Weather",
       "consejos": "Tips",
       "mapaDe": "Map of {nombre}",
-      "experiencias": "Experiences here",
+      "experiencias": "Upcoming outings",
       "verTodas": "See all",
-      "sinExperiencias": "No experiences scheduled here yet",
-      "sinExperienciasAyuda": "Check back soon: hosts publish new dates every week.",
-      "anfitriones": "Hosts who know this place",
+      "sinExperiencias": "No outings scheduled here yet",
+      "sinExperienciasAyuda": "Check back soon: new outings are planned every week.",
+      "anfitriones": "People who go often",
       "verificado": "Verified",
       "noEncontrado": "We couldn't find this place",
       "volver": "See all places",
       "antesDeIr": "Before you go",
-      "conocenElLugar": "They know this place"
+      "conocenElLugar": "Often here"
     }
   },
   "ofertas": {
@@ -217,15 +218,15 @@
     },
     "explorar": {
       "titulo": "Explore",
-      "subtitulo": "Upcoming experiences with verified local hosts.",
+      "subtitulo": "Upcoming outings: join on your own, with a friend or with your group.",
       "lugar": "Place",
       "todosLosLugares": "All places",
       "desde": "From",
       "hasta": "To",
       "cercaDeMi": "Near me",
-      "sinOfertas": "No experiences scheduled yet",
-      "sinOfertasAyuda": "Meanwhile, discover the places and their hosts.",
-      "sinResultados": "No experiences match those filters",
+      "sinOfertas": "No outings scheduled yet",
+      "sinOfertasAyuda": "Meanwhile, browse the places and who usually goes.",
+      "sinResultados": "No outings match those filters",
       "sinResultadosAyuda": "Try other dates or another place.",
       "limpiar": "Clear filters"
     },
@@ -235,7 +236,7 @@
       "puntoEncuentro": "Meeting point",
       "idiomas": "Languages",
       "queHaremos": "What we'll do",
-      "conAnfitrion": "Your host",
+      "conAnfitrion": "Who's planning it",
       "promedio": "{n} out of 5 stars",
       "resenas": "{n} reviews",
       "nuevo": "New host",
@@ -245,32 +246,32 @@
       "cuposDe": "{libres} of {total} spots left",
       "personas": "How many people are going?",
       "mensaje": "Message for the host",
-      "mensajeAyuda": "Optional. Tell them who's coming or if you have any special needs.",
+      "mensajeAyuda": "Optional. Say hi and tell them who's coming with you.",
       "quieroUnirme": "I want to join",
-      "sinCobro": "Nothing is charged now. The price is a reference and you arrange it with the host.",
+      "sinCobro": "Nothing is charged here. The cost is a reference (fares, tickets…) and you sort it out between you.",
       "ingresaParaUnirte": "Sign in to join",
       "enviada": "Request sent",
       "enviadaAyuda": "We'll let you know when the host replies. If they accept, a chat opens so you can plan together.",
       "verMisPlanes": "See my plans",
       "agotada": "There are no spots left for this date.",
-      "finalizada": "This experience has already happened.",
-      "cancelada": "The host canceled this experience.",
-      "canceladaPor": "Experience canceled: {motivo}",
-      "gestionar": "Manage my offer",
-      "noEncontrada": "We couldn't find this experience",
-      "verOtras": "See other experiences",
+      "finalizada": "This outing already happened.",
+      "cancelada": "The host cancelled this outing.",
+      "canceladaPor": "Outing cancelled: {motivo}",
+      "gestionar": "Manage my outing",
+      "noEncontrada": "We couldn't find this outing",
+      "verOtras": "See other outings",
       "verificado": "Verified host"
     },
     "formulario": {
-      "tituloNueva": "New offer",
+      "tituloNueva": "New outing",
       "subtituloNueva": "It's saved as a draft. Publish it when it's ready.",
       "lugar": "Place",
       "lugarAyuda": "Only places from the catalog. Missing one? Write to us.",
       "eligeLugar": "Choose a place",
       "titulo": "Title",
-      "tituloAyuda": "Short and specific: “Sunset on the Uros with my family”.",
+      "tituloAyuda": "Short and specific: “Sunday hike to Sillustani”.",
       "descripcion": "What you'll do",
-      "descripcionAyuda": "Describe the route, what's included and what to bring.",
+      "descripcionAyuda": "Describe the plan: where you're going, how you'll get there and what to bring.",
       "inicio": "Start date and time",
       "inicioAyuda": "In the place's local time ({zona}). At least 2 hours from now.",
       "inicioSinLugar": "Choose the place first.",
@@ -278,19 +279,19 @@
       "unDia": "{n} day",
       "dias": "{n} days",
       "cupos": "Spots",
-      "cuposAyuda": "People you can host (50 max).",
-      "precio": "Price per person (S/)",
-      "precioAyuda": "A reference: 0 if it's free. Payment is arranged with you.",
+      "cuposAyuda": "How many people can join (up to 50).",
+      "precio": "Cost per person (S/)",
+      "precioAyuda": "What it costs to go: fares, tickets, food. 0 if it's free. Sorted out with you.",
       "puntoEncuentro": "Meeting point",
       "puntoEncuentroAyuda": "An easy place to find: “Puno port, dock 3”.",
-      "idiomas": "Languages of the experience",
+      "idiomas": "Languages of the outing",
       "crear": "Save draft",
       "creada": "Draft saved. Add photos and publish it.",
       "guardada": "Changes saved.",
       "errores": {
         "lugar": "Choose the place.",
         "titulo": "The title must be 5 to 120 characters.",
-        "descripcion": "Describe the experience in at least 30 characters.",
+        "descripcion": "Describe the outing in at least 30 characters.",
         "inicio": "Choose the date and time.",
         "cupos": "Between 1 and 50 spots.",
         "precio": "Enter a price of 0 or more.",
@@ -299,11 +300,11 @@
       }
     },
     "mias": {
-      "titulo": "My offers",
+      "titulo": "My outings",
       "subtitulo": "Drafts, published and past.",
-      "nueva": "New offer",
-      "vacio": "You don't have any offers yet",
-      "vacioAyuda": "Create your first experience: choose the place, the date and how many people you can host."
+      "nueva": "New outing",
+      "vacio": "You don't have any outings yet",
+      "vacioAyuda": "Plan your first outing: choose the place, the date and how many people can join."
     },
     "gestionar": {
       "estados": {
@@ -314,24 +315,24 @@
       "finalizada": "Past",
       "reservados": "{n} of {total} spots booked",
       "publicar": "Publish",
-      "publicada": "Offer published. It now shows up in Explore.",
-      "cancelar": "Cancel offer",
-      "cancelarTitulo": "Cancel this offer?",
-      "cancelarAviso": "Travelers will no longer see it.",
-      "cancelarAvisoReservas": "There are {n} spots booked. We'll notify each traveler with the reason you write.",
+      "publicada": "Outing published. It now shows up in Explore.",
+      "cancelar": "Cancel outing",
+      "cancelarTitulo": "Cancel this outing?",
+      "cancelarAviso": "It will no longer be shown to others.",
+      "cancelarAvisoReservas": "{n} spots are booked. We'll let each person know, with the reason you write.",
       "motivo": "Reason",
-      "motivoAyuda": "Travelers who had joined will see it.",
-      "confirmarCancelar": "Cancel offer",
-      "cancelada": "Offer canceled.",
+      "motivoAyuda": "People who had joined will see it.",
+      "confirmarCancelar": "Cancel outing",
+      "cancelada": "Outing cancelled.",
       "motivoCancelacion": "Reason: {motivo}",
-      "verComoViajero": "View as a traveler",
+      "verComoViajero": "See it as others do",
       "verSolicitudes": "See requests",
       "fotos": "Photos",
-      "fotosAyuda": "Real photos of the experience. The first one is the cover.",
+      "fotosAyuda": "Real photos of the place or of past outings. The first one is the cover.",
       "agregarFoto": "Add photo",
       "quitarFoto": "Remove photo",
       "fotoMuyGrande": "The photo can't be larger than 8 MB.",
-      "editar": "Offer details"
+      "editar": "Outing details"
     }
   },
   "anfitriones": {
@@ -339,18 +340,18 @@
     "publico": {
       "verificadoDesde": "Verified host since {fecha}",
       "idiomas": "Speaks",
-      "especialidades": "Specialties",
+      "especialidades": "Into",
       "lugares": "Places they know",
       "noEncontrado": "This host doesn't exist or is no longer available",
       "publicaciones": "posts",
       "publicacion": "post",
-      "experiencias": "experiences",
-      "experiencia": "experience",
+      "experiencias": "outings",
+      "experiencia": "outing",
       "resenas": "reviews",
       "resena": "review",
       "cifras": "At a glance",
       "mas": "more",
-      "verExperiencias": "See experiences",
+      "verExperiencias": "See outings",
       "compartir": "Share",
       "enlaceCopiado": "Profile link copied.",
       "editarPerfil": "Edit profile",
@@ -358,39 +359,39 @@
       "pestanas": {
         "etiqueta": "Profile content",
         "publicaciones": "Posts",
-        "experiencias": "Experiences",
+        "experiencias": "Outings",
         "resenas": "Reviews"
       },
-      "sinExperiencias": "No upcoming experiences",
+      "sinExperiencias": "No outings scheduled",
       "sinExperienciasAyuda": "When they publish a new outing, it will show up here.",
-      "sinExperienciasPropio": "You have no upcoming experiences",
-      "sinExperienciasPropioAyuda": "Publish an outing with a date and spots so travelers can join.",
-      "nuevaExperiencia": "New experience"
+      "sinExperienciasPropio": "You have no outings scheduled",
+      "sinExperienciasPropioAyuda": "Post an outing with a date and spots so others can join.",
+      "nuevaExperiencia": "New outing"
     },
     "panel": {
       "titulo": "Your host dashboard",
-      "subtitulo": "Your experiences, the people who want to join and your public profile.",
-      "nuevaOferta": "New offer",
+      "subtitulo": "Your outings, the people who want to join and your public profile.",
+      "nuevaOferta": "New outing",
       "solicitudes": "Requests",
       "solicitudesAyuda": "Accept or decline the people who want to join.",
       "pendientes": "{n} to reply",
       "unaPendiente": "1 to reply",
-      "ofertas": "My offers",
-      "ofertasAyuda": "Create, publish and edit your experiences.",
+      "ofertas": "My outings",
+      "ofertasAyuda": "Create, publish and edit your outings.",
       "perfil": "Host profile",
       "perfilAyuda": "Your introduction, languages and the places you know.",
-      "verPublico": "See my profile as travelers see it",
+      "verPublico": "See my profile as others see it",
       "nuevaPublicacion": "New post",
       "publicaciones": "Posts",
-      "publicacionesAyuda": "Photos of your groups, outings and announcements on your profile."
+      "publicacionesAyuda": "Photos of your outings, your groups and announcements on your profile."
     },
     "serAnfitrion": {
-      "titulo": "Share your land as a host",
-      "subtitulo": "So travelers can trust you, we verify every host's identity.",
+      "titulo": "Plan outings and bring people along",
+      "subtitulo": "So people can join with confidence, we verify every host's identity.",
       "pasos": [
         "Send a photo of your ID and a selfie holding it.",
         "Our team reviews your request, usually within 48 hours.",
-        "Once verified, you publish experiences and welcome travelers."
+        "Once verified, you post your outings and people join."
       ]
     },
     "verificacion": {
@@ -400,10 +401,10 @@
       "selfie": "Selfie with your ID",
       "selfieAyuda": "Your face and the ID in the same photo.",
       "privacidad": "Only our team sees these photos, and we delete them 30 days after reviewing your request.",
-      "motivo": "Your experience",
-      "motivoAyuda": "Only our team sees this: how well you know the area, whether you guide or host visitors.",
+      "motivo": "What outings do you want to plan?",
+      "motivoAyuda": "Only our team sees it: which places you usually go to and who with.",
       "presentacion": "Your introduction",
-      "presentacionAyuda": "Travelers will see it on your profile. You can change it later.",
+      "presentacionAyuda": "Everyone will see it on your profile. You can change it later.",
       "idiomas": "Languages you speak",
       "enviar": "Send request",
       "faltaDni": "Upload the photo of your ID.",
@@ -413,7 +414,7 @@
       "pendiente": "We're reviewing your request",
       "pendienteAyuda": "You sent it on {fecha}. We'll let you know by email and right here.",
       "aprobada": "You're now a verified host!",
-      "aprobadaAyuda": "Complete your profile and publish your first experience.",
+      "aprobadaAyuda": "Complete your profile and post your first outing.",
       "irAlPanel": "Go to my dashboard",
       "rechazada": "We couldn't approve your request",
       "observacion": "Reason: {observacion}",
@@ -421,14 +422,14 @@
     },
     "editar": {
       "titulo": "Host profile",
-      "subtitulo": "This is what travelers see before joining your experiences.",
+      "subtitulo": "It's what others see before joining your outings.",
       "presentacion": "Introduction",
-      "presentacionAyuda": "Who you are, where you're from and what you love to show (30 to 1000 characters).",
+      "presentacionAyuda": "Who you are, where you're from and where you like to go (30 to 1000 characters).",
       "presentacionCorta": "Write at least 30 characters.",
       "idiomas": "Languages you speak",
       "faltaIdioma": "Choose at least one language.",
-      "especialidades": "Specialties",
-      "especialidadesAyuda": "Up to {max}: textiles, traditional fishing, Andean cooking…",
+      "especialidades": "What you're into",
+      "especialidadesAyuda": "Up to {max}: hiking, photography, cooking…",
       "agregar": "Add",
       "quitar": "Remove {nombre}",
       "lugares": "Places you know",
@@ -499,7 +500,7 @@
     "motivo": "Reason: {motivo}",
     "bandeja": {
       "titulo": "Requests",
-      "subtitulo": "The people who want to join your experiences.",
+      "subtitulo": "People who want to join your outings.",
       "pendientes": "To reply",
       "confirmadas": "Confirmed",
       "historial": "History",
@@ -513,24 +514,24 @@
       "motivoOpcional": "Reason (optional)",
       "escribir": "Message",
       "completar": "Mark as completed",
-      "completada": "Experience completed. The traveler can now leave you a review.",
+      "completada": "Outing completed. They can now leave you a review.",
       "vacio": {
         "pendientes": "You have no requests to reply to",
-        "confirmadas": "You don't have confirmed travelers yet",
+        "confirmadas": "No one confirmed yet",
         "historial": "Past requests will show up here"
       }
     },
     "planes": {
       "titulo": "My plans",
-      "subtitulo": "The experiences you asked to join.",
+      "subtitulo": "The outings you asked to join.",
       "proximos": "Upcoming",
       "pasados": "Past",
       "ayuda": {
         "PENDIENTE": "The host hasn't replied yet. We'll let you know.",
         "ACEPTADA": "You're going! Plan the details in messages.",
-        "RECHAZADA": "The host couldn't welcome you this time.",
+        "RECHAZADA": "The host couldn't fit you in this time.",
         "CANCELADA": "This request was canceled.",
-        "COMPLETADA": "How did it go? Your review helps other travelers."
+        "COMPLETADA": "How did it go? Your review helps others."
       },
       "escribir": "Messages",
       "resenar": "Leave a review",
@@ -539,9 +540,9 @@
       "cancelarTitulo": "Cancel your request?",
       "cancelarTexto": "We'll let the host know and your spots will be freed.",
       "vacioProximos": "You don't have any plans yet",
-      "vacioProximosAyuda": "Explore experiences with local hosts and join one.",
-      "vacioPasados": "Your past experiences will show up here",
-      "explorar": "Explore experiences"
+      "vacioProximosAyuda": "Browse outings and join one, on your own or with friends.",
+      "vacioPasados": "Your past outings will show up here",
+      "explorar": "Explore outings"
     }
   },
   "resenas": {
@@ -552,7 +553,7 @@
     "nResenas": "{n} reviews",
     "estrellas": "{n} out of 5 stars",
     "sinResenas": "No reviews yet",
-    "sinResenasAyuda": "Reviews come from travelers who have already had an experience with this host.",
+    "sinResenasAyuda": "Reviews come from people who went on an outing with this host.",
     "dialogoTitulo": "How was it with {nombre}?",
     "calificacion": "Your rating",
     "comentario": "Your review",
@@ -564,7 +565,7 @@
     "reportar": "Report",
     "titulo": {
       "USUARIO": "Report this person",
-      "OFERTA": "Report this experience",
+      "OFERTA": "Report this outing",
       "RESENA": "Report this review",
       "MENSAJE": "Report this message",
       "PUBLICACION": "Report this post"
@@ -590,13 +591,13 @@
     "vacio": "You have no notifications",
     "vacioAyuda": "We'll let you know here when your requests get a reply or someone writes to you.",
     "tipos": {
-      "BIENVENIDA": "Welcome, {contexto}! Start by discovering the places of Puno.",
-      "VERIFICACION_APROBADA": "Your verification was approved. You can now publish experiences.",
+      "BIENVENIDA": "Hi, {contexto}! See where people are going and join in.",
+      "VERIFICACION_APROBADA": "Your verification was approved. You can now post outings.",
       "VERIFICACION_RECHAZADA": "We couldn't approve your verification. Check the reason and send it again.",
       "SOLICITUD_RECIBIDA": "Someone wants to join “{contexto}”.",
       "SOLICITUD_ACEPTADA": "You were accepted for “{contexto}”! Plan it in messages.",
       "SOLICITUD_RECHAZADA": "Your request for “{contexto}” wasn't accepted.",
-      "SOLICITUD_CANCELADA_POR_VIAJERO": "A traveler canceled their spot in “{contexto}”.",
+      "SOLICITUD_CANCELADA_POR_VIAJERO": "Someone cancelled their spot on “{contexto}”.",
       "SOLICITUD_CANCELADA_POR_OFERTA": "“{contexto}” was canceled. See the reason in your plans.",
       "SOLICITUD_COMPLETADA": "How was “{contexto}”? Leave your review.",
       "MENSAJE_NUEVO": "You have new messages about “{contexto}”.",
@@ -615,8 +616,8 @@
     "escribe": "Write a message",
     "enviar": "Send",
     "vacio": "You don't have any conversations yet",
-    "vacioAyuda": "One opens when a host accepts your request (or when you accept a traveler).",
-    "explorar": "Explore experiences",
+    "vacioAyuda": "One opens when a host accepts your request (or when you accept someone).",
+    "explorar": "Explore outings",
     "flotante": {
       "abrir": "Show messages",
       "ocultar": "Hide messages",
@@ -663,11 +664,11 @@
       "reportesPendientes": "Pending reports",
       "comunidad": "Community and catalog",
       "cuentas": "Accounts",
-      "viajeros": "Travelers",
+      "viajeros": "Members",
       "anfitriones": "Hosts",
       "admins": "Admins",
       "lugaresPublicados": "Published places",
-      "ofertasProximas": "Upcoming experiences",
+      "ofertasProximas": "Upcoming outings",
       "conversaciones": "Conversations",
       "resenas": "Reviews",
       "solicitudes": "Requests",
@@ -694,7 +695,7 @@
       "verTodas": "See all",
       "verTodos": "See all",
       "comunidadAyuda": "How many people and how much content the platform has today.",
-      "solicitudesAyuda": "Requests from travelers to join an experience, by outcome.",
+      "solicitudesAyuda": "Requests to join an outing, by outcome.",
       "sistemaAyuda": "If something shows in red, the app cannot save data or photos.",
       "actividadAyuda": "The latest actions by the team. Every action is recorded."
     },
@@ -725,7 +726,7 @@
         "CIUDAD_CREADA": "Created a city",
         "REPORTE_RESUELTO": "Resolved a report",
         "REPORTE_DESCARTADO": "Dismissed a report",
-        "OFERTA_CANCELADA_MODERACION": "Canceled an offer through moderation"
+        "OFERTA_CANCELADA_MODERACION": "Cancelled an outing for moderation"
       }
     },
     "verificaciones": {
@@ -746,7 +747,7 @@
       "ver": "View document",
       "documentoNoDisponible": "We couldn't load the document.",
       "documentosBorrados": "The documents were already deleted under the retention policy (30 days).",
-      "motivo": "Their experience",
+      "motivo": "Outings they want to plan",
       "presentacion": "Public introduction",
       "idiomas": "Languages",
       "observacion": "Reason for rejection",
@@ -769,7 +770,7 @@
       },
       "tipos": {
         "USUARIO": "Person",
-        "OFERTA": "Offer",
+        "OFERTA": "Outing",
         "RESENA": "Review",
         "MENSAJE": "Message",
         "PUBLICACION": "Post"
@@ -784,7 +785,7 @@
       "acciones": {
         "NINGUNA": "Do nothing (dismiss)",
         "OCULTAR_CONTENIDO": "Hide the content",
-        "CANCELAR_OFERTA": "Cancel the offer",
+        "CANCELAR_OFERTA": "Cancel the outing",
         "SUSPENDER_CUENTA": "Suspend the owner's account"
       },
       "mismoObjetivo": "{n} reports about the same thing",
@@ -815,7 +816,7 @@
         "SUSPENDIDA": "Suspended"
       },
       "nombresRoles": {
-        "VIAJERO": "Traveler",
+        "VIAJERO": "Member",
         "ANFITRION": "Host",
         "ADMIN": "Admin"
       },
@@ -826,7 +827,7 @@
       "rolesGuardados": "Roles updated.",
       "suspender": "Suspend",
       "suspenderA": "Suspend {nombre}",
-      "suspenderAviso": "They won't be able to sign in, their sessions will close and their offers will stop showing.",
+      "suspenderAviso": "They won't be able to sign in, their sessions will end and their outings will stop showing.",
       "motivo": "Reason",
       "motivoAyuda": "The person will see it when trying to sign in.",
       "suspendida": "Account suspended.",
@@ -870,7 +871,7 @@
         "verPublico": "View public page",
         "eliminar": "Delete",
         "eliminarTitulo": "Delete this place?",
-        "eliminarAviso": "It's removed from the catalog along with its photos. If it has offers, the system won't allow it.",
+        "eliminarAviso": "It's removed from the catalog along with its photos. If it has outings, the system won't allow it.",
         "fotos": "Photos",
         "fotosAyuda": "Real photos of the place. The first one is the cover.",
         "portada": "Cover",
@@ -891,6 +892,361 @@
           "altitud": "Enter numbers only."
         }
       }
+    }
+  },
+  "portada": {
+    "meta": {
+      "titulo": "turismomach: find someone to go with",
+      "descripcion": "The social network so you never go alone: join outings with verified people to places all over Peru, on your own, with a friend or as a group. Join for free or browse without an account."
+    },
+    "cabecera": {
+      "secciones": "Sections",
+      "regiones": "Regions",
+      "comoFunciona": "How it works",
+      "gente": "People",
+      "preguntas": "FAQ",
+      "ingresar": "Log in",
+      "unete": "Join",
+      "irAlInicio": "Go to home"
+    },
+    "presentacion": {
+      "aviso": "So no one goes alone",
+      "tituloCompleto": "Who's going this weekend? Find someone to go with.",
+      "antes": "Who's going",
+      "despues": "this weekend?",
+      "texto": "turismomach is the social network so you never go alone. Someone plans an outing to the lake, a viewpoint or a festival, and you join on your own, with a friend or with your group. You chat first and meet there.",
+      "unete": "Join for free",
+      "explorar": "Explore without an account",
+      "anfitriones": "{n} verified hosts",
+      "anfitrion": "1 verified host",
+      "lugares": "and {n} places to go",
+      "lugar": "and 1 place to go",
+      "fichas": [
+        "Solo, with friends or as a group",
+        "Verified people",
+        "Chat before you go"
+      ]
+    },
+    "cintas": {
+      "lugares": [
+        "Machu Picchu",
+        "Lake Titicaca",
+        "Colca Canyon",
+        "Huacachina",
+        "Kuélap",
+        "Laguna 69",
+        "Paracas",
+        "Tambopata",
+        "Barranco",
+        "Rainbow Mountain"
+      ],
+      "vivencias": [
+        "No one goes alone",
+        "Join a group",
+        "Paddle at sunrise",
+        "Watch condors fly",
+        "Dance at the Candelaria",
+        "Ceviche with friends",
+        "Walk among clouds",
+        "Make a plan"
+      ]
+    },
+    "regiones": {
+      "titulo": "One country, a thousand ways to live it",
+      "texto": "Coast, highlands and jungle. Pick a region and see where people are going.",
+      "etiqueta": "Regions of Peru",
+      "imperdibles": "Must-sees",
+      "sabores": "Must-tastes",
+      "disponible": "Ready to explore",
+      "verLugares": "See places",
+      "pronto": "Coming soon",
+      "prontoTexto": "No outings in {region} yet. From here? Plan the first one.",
+      "serAnfitrion": "Be one of the first",
+      "pausar": "Pause the region rotation",
+      "reanudar": "Resume the region rotation",
+      "fotos": "Photos",
+      "lista": {
+        "cusco": {
+          "nombre": "Cusco",
+          "enTitular": "to Cusco",
+          "lema": "The navel of the Inca world",
+          "texto": "Machu Picchu, the Sacred Valley and the Rainbow Mountain. There are outings almost every weekend: join one.",
+          "imperdibles": [
+            "Machu Picchu",
+            "Rainbow Mountain",
+            "Maras salt pans",
+            "Sacred Valley"
+          ],
+          "sabores": "Chiriuchu, roast cuy and chicha de jora"
+        },
+        "puno": {
+          "nombre": "Puno",
+          "enTitular": "to Titicaca",
+          "lema": "Islands, weavings and the highest navigable lake in the world",
+          "texto": "Sleep on an island, learn to weave on Taquile and sail among the reed islands of the Uros.",
+          "imperdibles": [
+            "Taquile Island",
+            "Uros Islands",
+            "Amantaní",
+            "Sillustani"
+          ],
+          "sabores": "Lake trout, quinoa and chairo soup"
+        },
+        "arequipa": {
+          "nombre": "Arequipa",
+          "enTitular": "to Arequipa",
+          "lema": "The white city and the flight of the condor",
+          "texto": "Volcanic-stone streets at the foot of El Misti and, a few hours away, the Colca Canyon, where condors glide over the terraces.",
+          "imperdibles": [
+            "Colca Canyon",
+            "Santa Catalina Monastery",
+            "El Misti volcano",
+            "Yanahuara"
+          ],
+          "sabores": "Stuffed rocoto, adobo and queso helado"
+        },
+        "selva": {
+          "nombre": "Amazon",
+          "enTitular": "to the Amazon",
+          "lema": "More than half of Peru is rainforest",
+          "texto": "Rivers that mirror the sky, macaws at the clay licks and nights full of sounds. Better with someone who knows the forest.",
+          "imperdibles": [
+            "Tambopata",
+            "Pacaya Samiria",
+            "Manu",
+            "Iquitos"
+          ],
+          "sabores": "Juane, tacacho with cecina and camu camu"
+        },
+        "ancash": {
+          "nombre": "Áncash",
+          "enTitular": "to Huaraz",
+          "lema": "Turquoise lakes below the Cordillera Blanca",
+          "texto": "Hikes to lakes of an impossible color, with Huascarán, Peru's highest mountain, always in view.",
+          "imperdibles": [
+            "Laguna 69",
+            "Laguna Parón",
+            "Huascarán",
+            "Chavín de Huántar"
+          ],
+          "sabores": "Pachamanca and spicy cuy"
+        },
+        "ica": {
+          "nombre": "Ica",
+          "enTitular": "to the desert",
+          "lema": "Dunes, an oasis and the Pacific Ocean",
+          "texto": "Sandboarding in Huacachina, sea lions on the Ballestas Islands and the Nazca Lines seen from the air.",
+          "imperdibles": [
+            "Huacachina",
+            "Paracas Reserve",
+            "Ballestas Islands",
+            "Nazca Lines"
+          ],
+          "sabores": "Tejas, pisco and carapulcra with sopa seca"
+        },
+        "lima": {
+          "nombre": "Lima",
+          "enTitular": "to Lima",
+          "lema": "The capital of Peruvian cuisine",
+          "texto": "Ceviche by the sea, murals in Barranco and sunsets from the cliffs of the Costa Verde.",
+          "imperdibles": [
+            "Barranco",
+            "Historic Center",
+            "Costa Verde",
+            "Pachacámac"
+          ],
+          "sabores": "Ceviche, anticuchos and suspiro a la limeña"
+        },
+        "amazonas": {
+          "nombre": "Amazonas",
+          "enTitular": "to Kuélap",
+          "lema": "The fortress among the clouds",
+          "texto": "Kuélap high on the mountain and Gocta, one of the tallest waterfalls in the world, among cloud forests.",
+          "imperdibles": [
+            "Kuélap",
+            "Gocta Falls",
+            "Karajía sarcophagi",
+            "Chachapoyas"
+          ],
+          "sabores": "Purtumute and cassava juane"
+        }
+      }
+    },
+    "credito": "Photo: {autor}, {licencia}",
+    "comoFunciona": {
+      "titulo": "How the plan comes together",
+      "texto": "From spotting an outing to meeting the group, in three steps.",
+      "pasos": [
+        {
+          "titulo": "Pick where to go",
+          "texto": "Places all over Peru with real photos, their altitude and the people who go often."
+        },
+        {
+          "titulo": "Join an outing",
+          "texto": "See who's planning it, their photos and what others say. Join on your own or with friends, and they reply."
+        },
+        {
+          "titulo": "Chat and go",
+          "texto": "If they accept you, a chat opens to agree on a meeting point. When you're back, share how it went."
+        }
+      ],
+      "telefono": {
+        "lugares": "Places",
+        "cerca": "To discover",
+        "quieroIr": "I want to go",
+        "cupos": "{n} spots left",
+        "mensajes": [
+          "Hi! You're in for Saturday. There are five of us.",
+          "Great! Where do we meet?",
+          "At the square, 7:30 a.m. Bring a jacket and sunscreen.",
+          "I'll be there! Bringing a friend."
+        ],
+        "escribe": "Write a message",
+        "enLinea": "Online"
+      }
+    },
+    "gente": {
+      "titulo": "The people are the plan",
+      "texto": "Verified people who plan outings to their favorite places. Here are some of the ones already here.",
+      "verificado": "Verified",
+      "verPerfil": "See {nombre}'s profile",
+      "error": "We couldn't load the people. Try again in a while.",
+      "vacio": "You'll meet our first hosts very soon.",
+      "tuTurno": {
+        "titulo": "And you?",
+        "texto": "Always got a plan? Invite more people.",
+        "boton": "I want to be a host"
+      }
+    },
+    "experiencias": {
+      "titulo": "Upcoming outings",
+      "texto": "With open spots, planned by verified people. Join on your own or with your group.",
+      "verTodas": "See all",
+      "vacio": "New outings are coming soon. Meanwhile, discover the places.",
+      "error": "We couldn't load the outings."
+    },
+    "confianza": {
+      "titulo": "Going with new people takes trust",
+      "texto": "That's why we look after every part of the way:",
+      "cifras": {
+        "anfitriones": "verified hosts",
+        "lugares": "chosen places",
+        "salidas": "upcoming outings"
+      },
+      "puntos": [
+        {
+          "titulo": "Verified hosts",
+          "texto": "Our team reviews each host's ID and a selfie before they can post. You see it on their badge."
+        },
+        {
+          "titulo": "Hand-picked places",
+          "texto": "Our team builds the catalog: real places, with their altitude, location and photos."
+        },
+        {
+          "titulo": "Reviews from people who went",
+          "texto": "Only travelers who completed the outing with that host can review it."
+        },
+        {
+          "titulo": "Chat before you go",
+          "texto": "When the host accepts you, a chat opens to coordinate everything without sharing your number."
+        },
+        {
+          "titulo": "Clear costs",
+          "texto": "You see what it costs before joining, and you sort it out directly between you."
+        },
+        {
+          "titulo": "Easy to report",
+          "texto": "If something isn't right, report it right there and our team reviews it."
+        }
+      ]
+    },
+    "serAnfitrion": {
+      "titulo": "Always got a plan? Invite more people.",
+      "texto": "Heading to the lake on Sunday, hiking up to a viewpoint or never missing the town festival? Post it as an outing and bring people along: one, two or a whole group. Share photos and chat with whoever joins.",
+      "pasos": [
+        {
+          "titulo": "Create your account",
+          "texto": "It's free, with your email."
+        },
+        {
+          "titulo": "Verify your identity",
+          "texto": "Send your ID and a selfie; our team reviews them."
+        },
+        {
+          "titulo": "Post your first outing",
+          "texto": "With a date, spots and what it costs."
+        }
+      ],
+      "boton": "I want to be a host",
+      "etiquetas": [
+        "Your hike",
+        "Your festival",
+        "Your viewpoint",
+        "Your day trip",
+        "Your route"
+      ],
+      "foto": "Sunset from Apu Pachatata, on Amantaní Island",
+      "dondeEs": "Amantaní Island, Puno"
+    },
+    "preguntas": {
+      "titulo": "Frequently asked questions",
+      "lista": [
+        {
+          "pregunta": "Is it only for tourists?",
+          "respuesta": "No. It's for anyone who'd rather not go alone. If you live in Puno and want to go to Sillustani on Saturday, find who's going or plan your own outing."
+        },
+        {
+          "pregunta": "Is the person planning the outing a guide?",
+          "respuesta": "Not necessarily. It's someone who's going anyway and would rather go as a group: they may know a lot about the place or just know the way. What we do check is their identity."
+        },
+        {
+          "pregunta": "Can I bring friends?",
+          "respuesta": "Yes. When you join, you choose how many are going: just you, a friend or your group, as long as there are spots."
+        },
+        {
+          "pregunta": "Where in Peru is turismomach?",
+          "respuesta": "We started in Puno and there are already outings in Cusco, Arequipa, the Amazon and more. If your region isn't here yet, you can plan the first ones."
+        },
+        {
+          "pregunta": "How much does it cost?",
+          "respuesta": "Using turismomach is free. Each outing shows what it costs to go (fares, tickets, food) and you sort that out between you."
+        },
+        {
+          "pregunta": "Do I need an account to look around?",
+          "respuesta": "No. You can browse places, outings and profiles without one. You need it to join, chat or leave a review."
+        },
+        {
+          "pregunta": "How do I know someone is trustworthy?",
+          "respuesta": "Everyone who plans outings passed an identity check (ID and selfie) reviewed by our team. On their profile you see their photos, their outings and reviews from people who already went."
+        },
+        {
+          "pregunta": "I want to plan outings. What do I need?",
+          "respuesta": "An account, your ID and a selfie. Send your request from the app and, once our team approves it, you can post outings and photos."
+        },
+        {
+          "pregunta": "What languages is it in?",
+          "respuesta": "Spanish and English. Each host lists the languages they speak on their profile."
+        }
+      ]
+    },
+    "cierre": {
+      "titulo": "Shall we?",
+      "texto": "Join for free and find someone to go with this weekend."
+    },
+    "pie": {
+      "lema": "The social network so you never go alone in Peru.",
+      "explora": "Explore",
+      "comunidad": "Community",
+      "inicio": "Home",
+      "lugares": "Places",
+      "experiencias": "Outings",
+      "serAnfitrion": "Become a host",
+      "ingresar": "Log in",
+      "unete": "Join",
+      "otroIdioma": "Español",
+      "otroIdiomaEtiqueta": "See the landing page in Spanish",
+      "hecho": "Made in Peru.",
+      "creditos": "Photos from Wikimedia Commons"
     }
   }
 }

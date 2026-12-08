@@ -30,6 +30,29 @@
   --color-exito: #12805a;
   --color-error: #dc2626;
 
+  /*
+   * Identidad: los tintes de los tejidos andinos. Empezó en la portada (2026-12-08).
+   * - chicha: el morado del maíz y de la chicha morada. Fondo de marca (en lugar del negro) y su tinta oscura.
+   * - acento (cochinilla), inti, lago, selva, naranja, turquesa y nube: un color por región del Perú, en bloques.
+   */
+  --color-chicha-50: #f7f2fc;
+  --color-chicha-100: #eee3f9;
+  --color-chicha-200: #dcc6f2;
+  --color-chicha-300: #c29ee6;
+  --color-chicha-400: #a06fd3;
+  --color-chicha-500: #7d45b8;
+  --color-chicha-600: #63319a;
+  --color-chicha-700: #4c247a;
+  --color-chicha-800: #36195a;
+  --color-chicha-900: #240f3d;
+  --color-chicha-950: #160926;
+  --color-acento-300: #ff8fb0;
+  --color-selva-500: #12a15e;
+  --color-selva-600: #0b7a47;
+  --color-naranja-500: #ff6b1a;
+  --color-turquesa-400: #33d1c0;
+  --color-nube-300: #8ecdf5;
+
   /* Curvas: "resorte" para lo que responde a un toque, "salida" para lo que aparece. */
   --ease-resorte: cubic-bezier(0.34, 1.56, 0.64, 1);
   --ease-salida: cubic-bezier(0.16, 1, 0.3, 1);
@@ -37,6 +60,16 @@
   --animate-pop: pop 420ms var(--ease-resorte);
   --animate-aparecer: aparecer 600ms var(--ease-salida) both;
   --animate-latido: latido 2s ease-in-out infinite;
+  /* Portada: cintas y columnas de fotos que no paran, la palabra del titular que cambia y lo que flota. */
+  --animate-cinta: cinta 40s linear infinite;
+  --animate-cinta-inversa: cinta 46s linear infinite reverse;
+  --animate-columna: columna 55s linear infinite;
+  --animate-columna-inversa: columna 62s linear infinite reverse;
+  --animate-flotar: flotar 7s ease-in-out infinite;
+  --animate-girar: girar 22s linear infinite;
+  --animate-entrar-palabra: entrar-palabra 700ms var(--ease-salida) both;
+  --animate-subir: subir 900ms var(--ease-salida) both;
+  --animate-progreso: progreso 7s linear both;
 
   @keyframes pop {
     0% { transform: scale(0.82); }
@@ -46,6 +79,29 @@
   @keyframes aparecer {
     from { opacity: 0; transform: translateY(14px); }
     to { opacity: 1; transform: none; }
+  }
+  @keyframes cinta {
+    to { transform: translateX(-50%); }
+  }
+  @keyframes columna {
+    to { transform: translateY(-50%); }
+  }
+  @keyframes flotar {
+    0%, 100% { translate: 0 0; }
+    50% { translate: 0 -14px; }
+  }
+  @keyframes girar {
+    to { rotate: 360deg; }
+  }
+  @keyframes entrar-palabra {
+    from { opacity: 0; transform: translateY(75%) rotate(5deg); }
+  }
+  @keyframes subir {
+    from { opacity: 0; transform: translateY(36px); }
+  }
+  @keyframes progreso {
+    from { transform: scaleX(0); }
+    to { transform: scaleX(1); }
   }
   @keyframes latido {
     0%, 100% { transform: scale(1); opacity: 1; }
@@ -62,6 +118,8 @@
   --tinta: #09090b;
   --tinta-suave: #71717a;
   --linea: #e9e9ec;
+  /* Fondo teñido de la marca para alternar secciones (como el rosado pálido de rent-kano, pero morado). */
+  --fondo-marca: #f7f2fc;
 }
 
 /*
@@ -75,6 +133,7 @@
     --tinta: #fafafa;
     --tinta-suave: #a1a1aa;
     --linea: #232327;
+    --fondo-marca: #160926;
   }
 }
 :root[data-tema="oscuro"] {
@@ -84,9 +143,28 @@
   --tinta: #fafafa;
   --tinta-suave: #a1a1aa;
   --linea: #232327;
+  --fondo-marca: #160926;
 }
 :root[data-tema="claro"] {
   color-scheme: light;
+}
+
+/* La portada en oscuro: los neutros pasan al morado de la marca. Con el negro de la app, sus secciones se veían apagadas. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-tema="claro"]) [data-portada] {
+    --fondo: #140829;
+    --superficie: #24113f;
+    --linea: #34204f;
+    --tinta-suave: #b9a8cf;
+    --fondo-marca: #1f0d38;
+  }
+}
+:root[data-tema="oscuro"] [data-portada] {
+  --fondo: #140829;
+  --superficie: #24113f;
+  --linea: #34204f;
+  --tinta-suave: #b9a8cf;
+  --fondo-marca: #1f0d38;
 }
 
 /* `dark:` de Tailwind obedece al tema elegido y, si no hay elección, al sistema. */
@@ -114,6 +192,7 @@
   --color-tinta: var(--tinta);
   --color-tinta-suave: var(--tinta-suave);
   --color-linea: var(--linea);
+  --color-fondo-marca: var(--fondo-marca);
 }
 
 body {
@@ -169,6 +248,65 @@ img[data-foto][data-cargada] {
     animation-iteration-count: 1 !important;
     transition-duration: 1ms !important;
   }
+}
+
+/* La portada se recorre con anclas (#lugares, #preguntas…): desplazamiento suave, salvo con movimiento reducido. */
+@media (prefers-reduced-motion: no-preference) {
+  html:has([data-portada]) {
+    scroll-behavior: smooth;
+  }
+}
+
+/*
+ * Portada: los bloques aparecen al entrar en pantalla y las fotos se desplazan un poco más lento que la página.
+ * Animaciones ligadas al scroll (sin JavaScript); donde el navegador no las tiene, todo se ve quieto y completo.
+ */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    [data-revelar] {
+      animation: revelar linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 28%;
+    }
+    [data-paralaje] {
+      animation: paralaje linear both;
+      animation-timeline: view();
+    }
+  }
+}
+@keyframes revelar {
+  from { opacity: 0; transform: translateY(56px) scale(0.97); }
+}
+@keyframes paralaje {
+  from { transform: translateY(-7%) scale(1.14); }
+  to { transform: translateY(7%) scale(1.14); }
+}
+
+/* Lo que se mueve solo (cintas, columnas, palabra giratoria) se queda quieto con movimiento reducido. */
+@media (prefers-reduced-motion: reduce) {
+  [data-portada] .animate-cinta,
+  [data-portada] .animate-cinta-inversa,
+  [data-portada] .animate-columna,
+  [data-portada] .animate-columna-inversa,
+  [data-portada] .animate-flotar,
+  [data-portada] .animate-girar {
+    animation: none !important;
+  }
+}
+
+/* Preguntas de la portada: la respuesta se despliega en vez de aparecer de golpe (donde el navegador lo permite). */
+.preguntas details {
+  interpolate-size: allow-keywords;
+}
+.preguntas details::details-content {
+  height: 0;
+  overflow: clip;
+  transition:
+    height 400ms var(--ease-salida),
+    content-visibility 400ms allow-discrete;
+}
+.preguntas details[open]::details-content {
+  height: auto;
 }
 
 /* Etiqueta dentro de los popups del mapa (MapLibre crea ese DOM fuera de React). */

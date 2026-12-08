@@ -24,6 +24,11 @@ Mapa del vault. Toda sesión de trabajo empieza aquí.
   - [[ADR-0005 Identidad y perfil en un solo módulo]]
   - [[ADR-0006 Token mínimo y permisos leídos en cada petición]]
   - [[ADR-0007 Tiempo real con WebSocket STOMP]]
+  - [[ADR-0008 Datos demo solo en desarrollo]]
+  - [[ADR-0009 Panel admin como aplicación aparte]]
+  - [[ADR-0010 Publicaciones en un módulo propio]]
+  - [[ADR-0011 Portada en la raíz y el inicio en su propia ruta]]
+  - [[ADR-0012 Paleta de identidad de la portada]]
 
 ## Módulos
 

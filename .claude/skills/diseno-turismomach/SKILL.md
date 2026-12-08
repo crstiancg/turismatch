@@ -1,6 +1,6 @@
 ---
 name: diseno-turismomach
-description: Sistema de diseño e identidad visual de turismomach (red social de turismo con anfitriones locales, empezando por Puno). Úsala SIEMPRE antes de diseñar o maquetar una pantalla, componente, página pública o vista del panel admin, al elegir colores, tipografía, espaciados, movimiento o textos de interfaz, y al revisar si algo "se ve bien".
+description: Sistema de diseño, identidad visual y tono de turismomach (red social para no ir solo: gente que arma salidas a lugares de todo el Perú y otros se suman). Úsala SIEMPRE antes de diseñar o maquetar una pantalla, componente, página pública o vista del panel admin, al elegir colores, tipografía, espaciados, movimiento o textos de interfaz, y al revisar si algo "se ve bien".
 ---
 
 # Diseño de turismomach
@@ -8,18 +8,18 @@ description: Sistema de diseño e identidad visual de turismomach (red social de
 Para la dirección creativa general, usa también la skill `frontend-design` del plugin oficial. Esta skill fija **lo propio del proyecto**: si las dos chocan, gana esta.
 
 ## El brief
-- **Qué es**: una red social donde viajeros encuentran anfitriones locales verificados en lugares curados por el equipo (Lago Titicaca, Uros, Taquile, Sillustani…).
+- **Qué es**: una **red social para no ir solo**. Alguien arma una *salida* a un lugar curado por el equipo (de todo el Perú: un lago, un mirador, una fiesta) y otros se suman solos, con amigos o en grupo. **No es una agencia ni un directorio de guías**: quien arma la salida puede saber mucho del lugar o solo conocer el camino (ver `vault/01-Producto/Vision.md`).
 - **Quién la usa**:
-  - **Viajeros**: casi siempre en el **celular**, a veces con mala señal y a 3 800 m de altura. Quieren decidir rápido y confiar.
-  - **Anfitriones**: gente local, no siempre experta en tecnología. Necesitan formularios simples.
+  - **Quienes se suman**: gente local que no quiere ir sola (alguien de Puno que quiere ir a Sillustani el sábado) y también visitantes. Casi siempre en el **celular**, a veces con mala señal y en altura. Quieren decidir rápido y confiar.
+  - **Anfitriones**: quienes arman salidas, verificados. Gente común, no siempre experta en tecnología: formularios simples.
   - **Admin**: el equipo, en escritorio. Necesita densidad y eficiencia.
-- **Trabajo principal de la interfaz**: transmitir **confianza** (verificación, reseñas, información real) y que el lugar se sienta vivo.
-- **Dirección pedida por el usuario**: elegante y fácil de entender **como las páginas de Apple**, pero con algo nuevo y propio; patrones que la gente ya conoce.
+- **Trabajo principal de la interfaz**: que se sienta **social** (gente, grupos, caras) y transmitir **confianza** (verificación, reseñas, información real).
 - **Revisión del usuario (2026-12-07)**: se tiene que sentir como una **red social**, **moderna pero seria**, con **pocas tarjetas**, **sin degradados** y sin pantallas que se vean vacías. El panel admin es **otra aplicación**, fuera de la vista del usuario.
+- **Revisión del usuario (2026-12-08)**: rechazó lo minimalista "tipo Apple" y el blanco y negro ("muy muerto"). Aprobó la portada con **identidad viva**: morado chicha, un color textil por región, muchas secciones y movimiento (ADR-0012, en `vault/02-Arquitectura/Decisiones/`). Pidió el tono **coloquial y social**, no de página de turismo.
 
 ## Principios
-1. **El lugar es el protagonista.** La fotografía real del lugar manda; la interfaz se retira. En cada página, lo que más resalta es el lugar o la persona, no los adornos.
-2. **Claridad de Apple.** Mucho espacio, jerarquía tipográfica fuerte, una acción principal por pantalla y pocos colores.
+1. **El lugar y la gente son los protagonistas.** Fotos reales del lugar y caras de quienes van; la interfaz se retira. En cada página, lo que más resalta es el lugar o la persona, no los adornos.
+2. **Claro, pero no vacío.** Jerarquía tipográfica fuerte y una acción principal por pantalla, sin caer en el minimalismo frío: en la app manda el contenido (feed, fotos, caras); en la portada, el color de marca tiñe secciones enteras.
 3. **Identidad andina con mesura.** El azul ultramar del lago y el rojo cochinilla de los tejidos le dan carácter. La geometría andina aparece **solo en la marca** (la chakana del logotipo, `components/app/marca.tsx`) y en la insignia de verificado; nunca como fondo decorativo.
 4. **Confianza visible.** La verificación, las reseñas y los datos prácticos (altitud, duración, punto de encuentro) se ven sin buscarlos.
 5. **Familiar.** En el celular: barra inferior de 5 pestañas (Inicio · Lugares · Crear · Planes · Perfil) y arriba buscar, avisos y mensajes. En escritorio: **barra lateral izquierda** como Instagram o Threads en la web (angosta con íconos entre 1024 y 1280 px, con nombres desde 1280 px). Nadie necesita un tutorial.
@@ -34,6 +34,7 @@ Para la dirección creativa general, usa también la skill `frontend-design` del
 | `inti-400…600` | Ámbar del sol del altiplano: **solo estrellas y valoraciones** |
 | `fondo` / `superficie` / `linea` | Fondo de página / zonas grises (campos, marcadores de foto, barra del admin) / bordes y separadores |
 | `exito` / `error` | Solo para estados, nunca como decoración |
+| `chicha-*`, `fondo-marca` y los colores de región (`selva-*`, `naranja-500`, `turquesa-400`, `nube-300`) | **Solo en la portada**: morado chicha de marca y un tinte textil por región (ADR-0012). En oscuro, la portada tiñe sus neutros de morado (`[data-portada]`). La app sigue con la base neutra |
 
 - Estrellas de valoración en ámbar `inti-500` (llenas) y tinta al 25 % (vacías).
 - **Sin degradados**, ni en fondos ni para oscurecer fotos: el texto va **debajo** de la foto, no encima. Sobre una foto solo caben chips de cristal pequeños (`bg-black/35 ring-1 ring-white/20 backdrop-blur-xl`, texto blanco).
@@ -55,7 +56,7 @@ Para la dirección creativa general, usa también la skill `frontend-design` del
 - El radio depende de la jerarquía: fotos `rounded-2xl`/`rounded-3xl`, campos `rounded-xl`, y **botones, chips y avatares completamente redondos** (los botones son píldoras por defecto).
 - Profundidad sobria: borde `linea` o desenfoque tipo vidrio en barras flotantes (sobre mapa o foto). Sin sombras grises repetidas en cada tarjeta.
 - Movimiento (tokens en `globals.css`): curvas `ease-resorte` (lo que responde a un toque) y `ease-salida` (lo que aparece); animaciones `animate-pop` (ícono que se activa), `animate-aparecer` (publicación que entra, historias en cascada) y `animate-latido` (punto "en vivo"). Botones y pestañas se hunden al presionar (`active:scale-[0.96]`), las fotos entran con fundido al cargar (`FotoSuave`) y se acercan un 3–4 % al pasar el mouse, y al navegar el contenido cambia con una transición de vista (`ViewTransition default="pagina"` en el layout). Todo se apaga con `prefers-reduced-motion`.
-- Nada de animar cada sección al hacer scroll.
+- En la app, nada de animar cada sección al hacer scroll. La **portada** es la excepción: revelado y paralaje con CSS (`data-revelar`, `data-paralaje`), cintas y columnas en bucle con botón de pausa (ver `vault/02-Arquitectura/Convenciones frontend.md`).
 
 ## Íconos
 - **Propios** para la navegación y la marca: `components/ui/iconos.tsx` (`<Icono nombre="lugares" activo />`). Cuadrícula de 24, trazo 1.75, puntas redondas; activos, rellenos con detalles calados (puerta, cordillera, corte del boleto, puntos del chat) y un "pop".
@@ -69,11 +70,14 @@ Para la dirección creativa general, usa también la skill `frontend-design` del
 - Uniones con punto medio ("A · B · C") como adorno: úsalas solo si separan datos de verdad, y con moderación.
 - Fondo crema con acento terracota (#D97757); fondo casi negro con un único verde ácido.
 - Flechas "→" pegadas a todos los botones.
-- Fotos de banco genéricas. Mejor fotos reales del lugar (o un marcador neutro mientras tanto).
+- Fotos de banco genéricas. Mejor fotos reales del lugar (o un marcador neutro mientras tanto). Las caras de los datos demo son **personas que no existen** (retratos generados con IA, `backend/datos-demo/fotos/personas/`), con estilo de foto de perfil de celular, no de revista.
 
 
 ## Textos de interfaz (español, trato de "tú")
-- Frases en minúscula inicial (sentence case), verbos concretos y sin relleno. El botón dice lo que pasa: "Publicar oferta", y luego el aviso "Oferta publicada".
+- **Tono coloquial y social**, como le hablarías a un amigo: "¿Quién va este finde?", "Súmate solo o con tu grupo", "Arma tu primera salida". Nada de folleto turístico ("vive una experiencia única", "descubre la magia").
+- **Vocabulario**: *salida* (no "experiencia" ni "oferta"), *sumarse* / *unirse*, *ir en grupo*, *no ir solo*, *gente*, *quien arma la salida*. "Viajero" y "turista" no se usan en la interfaz (en el admin, el rol se muestra como "Miembro"). En el código siguen `oferta`, `VIAJERO` y las claves `experiencias`: son nombres internos.
+- **Evitar el doble sentido**: nada de "compañía", "acompañante", "salir acompañado", "salir con…" ni "en pareja": se leen como citas o algo peor.
+- Frases en minúscula inicial (sentence case), verbos concretos y sin relleno. El botón dice lo que pasa: "Publicar", y luego el aviso "Salida publicada".
 - Nombres del mundo del usuario, no del sistema: "Mis planes", no "Solicitudes CRUD".
 - Errores: qué pasó y cómo seguir, sin disculpas ni vaguedades ("Ese correo ya tiene cuenta. ¿Quieres iniciar sesión?").
 - Vacíos: una invitación a actuar ("Aún no tienes planes. Explora lugares cerca de ti").

@@ -242,5 +242,379 @@
       "licencia": "CC BY-SA 4.0",
       "fuente": "https://commons.wikimedia.org/wiki/File:Inka_uyu_-_main_building_entrance.jpg"
     }
+  ],
+  "machu-picchu": [
+    {
+      "archivo": "machu-picchu-1.jpg",
+      "autor": "Jorge Castro Ruso",
+      "licencia": "CC BY-SA 2.0",
+      "fuente": "https://commons.wikimedia.org/wiki/File:Machu_Picchu_Panorama_2025.jpg"
+    },
+    {
+      "archivo": "machu-picchu-2.jpg",
+      "autor": "Mcclausky",
+      "licencia": "CC BY-SA 4.0",
+      "fuente": "https://commons.wikimedia.org/wiki/File:Machu_Picchu_Panorama_2018.jpg"
+    },
+    {
+      "archivo": "machu-picchu-3.jpg",
+      "autor": "Chensiyuan",
+      "licencia": "CC BY-SA 3.0",
+      "fuente": "https://commons.wikimedia.org/wiki/File:1_pano_machu_picchu_guard_house_river_2014.jpg"
+    }
+  ],
+  "montana-de-colores-vinicunca": [
+    {
+      "archivo": "montana-de-colores-vinicunca-1.jpg",
+      "autor": "Yifan Wang",
+      "licencia": "CC BY 2.0",
+      "fuente": "https://commons.wikimedia.org/wiki/File:Vinicunca,_Rainbow_Mountain.jpg"
+    },
+    {
+      "archivo": "montana-de-colores-vinicunca-2.jpg",
+      "autor": "MareikeHeuer(WMDE)",
+      "licencia": "CC0",
+      "fuente": "https://commons.wikimedia.org/wiki/File:Rainbow_Mountain_Peru.jpg"
+    },
+    {
+      "archivo": "montana-de-colores-vinicunca-3.jpg",
+      "autor": "Steve FUNG",
+      "licencia": "CC BY-SA 4.0",
+      "fuente": "https://commons.wikimedia.org/wiki/File:Vinicunca_(Rainbow_Mountain).jpg"
+    }
+  ],
+  "salineras-de-maras": [
+    {
+      "archivo": "salineras-de-maras-1.jpg",
+      "autor": "Diego Delso",
+      "licencia": "CC BY-SA 4.0",
+      "fuente": "https://commons.wikimedia.org/wiki/File:Salineras_de_Maras,_Maras,_Per%C3%BA,_2015-07-30,_DD_17.JPG"
+    },
+    {
+      "archivo": "salineras-de-maras-2.jpg",
+      "autor": "Diego Delso",
+      "licencia": "CC BY-SA 4.0",
+      "fuente": "https://commons.wikimedia.org/wiki/File:Salineras_de_Maras,_Maras,_Per%C3%BA,_2015-07-30,_DD_12.JPG"
+    },
+    {
+      "archivo": "salineras-de-maras-3.jpg",
+      "autor": "Diego Delso",
+      "licencia": "CC BY-SA 4.0",
+      "fuente": "https://commons.wikimedia.org/wiki/File:Salineras_de_Maras,_Maras,_Per%C3%BA,_2015-07-30,_DD_10.JPG"
+    }
+  ],
+  "centro-historico-del-cusco": [
+    {
+      "archivo": "centro-historico-del-cusco-1.jpg",
+      "autor": "Diego Delso",
+      "licencia": "CC BY-SA 4.0",
+      "fuente": "https://commons.wikimedia.org/wiki/File:Iglesia_de_la_Compa%C3%B1%C3%ADa_de_Jes%C3%BAs,_Plaza_de_Armas,_Cusco,_Per%C3%BA,_2015-07-31,_DD_51.JPG"
+    },
+    {
+      "archivo": "centro-historico-del-cusco-2.jpg",
+      "autor": "W. Bulach",
+      "licencia": "CC BY-SA 4.0",
+      "fuente": "https://commons.wikimedia.org/wiki/File:00_1566_Cusco_-_Plaza_de_Armas.jpg"
+    },
+    {
+      "archivo": "centro-historico-del-cusco-3.jpg",
+      "autor": "Diego Delso",
+      "licencia": "CC BY-SA 4.0",
+      "fuente": "https://commons.wikimedia.org/wiki/File:Catedral,_Plaza_de_Armas,_Cusco,_Per%C3%BA,_2015-07-31,_DD_77.JPG"
+    }
+  ],
+  "monasterio-de-santa-catalina": [
+    {
+      "archivo": "monasterio-de-santa-catalina-1.jpg",
+      "autor": "Josep M. Gracia",
+      "licencia": "CC BY-SA 4.0",
+      "fuente": "https://commons.wikimedia.org/wiki/File:ARE_-_Blue_corridor_in_Santa_Catalina_Monastery,_Arequipa,_Peru,_2013.jpg"
+    },
+    {
+      "archivo": "monasterio-de-santa-catalina-2.jpg",
+      "autor": "Josep M. Gracia",
+      "licencia": "CC BY-SA 4.0",
+      "fuente": "https://commons.wikimedia.org/wiki/File:ARE_-_Courtyard_and_fountain_in_Santa_Catalina_Monastery,_Arequipa,_Peru,_2013.jpg"
+    },
+    {
+      "archivo": "monasterio-de-santa-catalina-3.jpg",
+      "autor": "Havardtl",
+      "licencia": "CC BY 4.0",
+      "fuente": "https://commons.wikimedia.org/wiki/File:Red_part_of_Santa_Catalina_Monastery_in_Arequipa.jpg"
+    }
+  ],
+  "canon-del-colca": [
+    {
+      "archivo": "canon-del-colca-1.jpg",
+      "autor": "Thomas Fuhrmann",
+      "licencia": "CC BY-SA 4.0",
+      "fuente": "https://commons.wikimedia.org/wiki/File:Andean_condor_(Vultur_gryphus)_at_Colca_Canyon.jpg"
+    },
+    {
+      "archivo": "canon-del-colca-2.jpg",
+      "autor": "Thomas Fuhrmann",
+      "licencia": "CC BY-SA 4.0",
+      "fuente": "https://commons.wikimedia.org/wiki/File:Peru_-_Colca_Canyon_04.jpg"
+    },
+    {
+      "archivo": "canon-del-colca-3.jpg",
+      "autor": "Richard from Leeds, Yorkshire, UK",
+      "licencia": "CC BY 2.0",
+      "fuente": "https://commons.wikimedia.org/wiki/File:Colca_Canyon_(8157375173).jpg"
+    }
+  ],
+  "volcan-misti": [
+    {
+      "archivo": "volcan-misti-1.jpg",
+      "autor": "andrew campbell",
+      "licencia": "CC BY 2.0",
+      "fuente": "https://commons.wikimedia.org/wiki/File:Misti_(37083759940).jpg"
+    },
+    {
+      "archivo": "volcan-misti-2.jpg",
+      "autor": "Josep M. Gracia",
+      "licencia": "CC BY-SA 4.0",
+      "fuente": "https://commons.wikimedia.org/wiki/File:ARE_-_El_Misti_volcano_above_Arequipa,_Peru,_2013.jpg"
+    },
+    {
+      "archivo": "volcan-misti-3.jpg",
+      "autor": "Mojnsen",
+      "licencia": "CC BY-SA 4.0",
+      "fuente": "https://commons.wikimedia.org/wiki/File:Misti_from_Arequipa.jpg"
+    }
+  ],
+  "reserva-nacional-pacaya-samiria": [
+    {
+      "archivo": "reserva-nacional-pacaya-samiria-1.jpg",
+      "autor": "Verlic Redclaw",
+      "licencia": "CC BY 3.0",
+      "fuente": "https://commons.wikimedia.org/wiki/File:Pacaya_Samiria_Mara%C3%B1on_River_(66217327).jpeg"
+    },
+    {
+      "archivo": "reserva-nacional-pacaya-samiria-2.jpg",
+      "autor": "Yndira Hildaura Tornero Cruzatt",
+      "licencia": "CC BY-SA 4.0",
+      "fuente": "https://commons.wikimedia.org/wiki/File:Reserva_Pacaya_Samiria-%22La_Selva_de_los_Espejos%22.jpg"
+    },
+    {
+      "archivo": "reserva-nacional-pacaya-samiria-3.jpg",
+      "autor": "Techylm",
+      "licencia": "CC BY-SA 4.0",
+      "fuente": "https://commons.wikimedia.org/wiki/File:Paisaje_en_Pacaya_Samiria.jpg"
+    }
+  ],
+  "barrio-flotante-de-belen": [
+    {
+      "archivo": "barrio-flotante-de-belen-1.jpg",
+      "autor": "Paul Hessell",
+      "licencia": "CC BY 2.0",
+      "fuente": "https://commons.wikimedia.org/wiki/File:Rio_Itaya_ba%C3%B1ando_las_orillas_de_Iquitos.jpg"
+    },
+    {
+      "archivo": "barrio-flotante-de-belen-2.jpg",
+      "autor": "Xlanu",
+      "licencia": "CC BY-SA 4.0",
+      "fuente": "https://commons.wikimedia.org/wiki/File:Beautiful_day_on_the_Amazon_river.jpg"
+    },
+    {
+      "archivo": "barrio-flotante-de-belen-3.jpg",
+      "autor": "Brian.Mo",
+      "licencia": "CC BY 2.0",
+      "fuente": "https://commons.wikimedia.org/wiki/File:Iquitos_amaz%C3%B3nico.jpg"
+    }
+  ],
+  "laguna-69": [
+    {
+      "archivo": "laguna-69-1.jpg",
+      "autor": "Renata Maria Cristina",
+      "licencia": "CC BY-SA 4.0",
+      "fuente": "https://commons.wikimedia.org/wiki/File:Laguna_69,_no_desfiladeiro_Demanda_do_Parque_Nacional_Huascar%C3%A1n_11.jpg"
+    },
+    {
+      "archivo": "laguna-69-2.jpg",
+      "autor": "Renata Maria Cristina",
+      "licencia": "CC BY-SA 4.0",
+      "fuente": "https://commons.wikimedia.org/wiki/File:Laguna_69,_no_desfiladeiro_Demanda_do_Parque_Nacional_Huascar%C3%A1n_02.jpg"
+    },
+    {
+      "archivo": "laguna-69-3.jpg",
+      "autor": "Renata Maria Cristina",
+      "licencia": "CC BY-SA 4.0",
+      "fuente": "https://commons.wikimedia.org/wiki/File:Laguna_69,_no_desfiladeiro_Demanda_do_Parque_Nacional_Huascar%C3%A1n_12.jpg"
+    }
+  ],
+  "laguna-paron": [
+    {
+      "archivo": "laguna-paron-1.jpg",
+      "autor": "PsamatheM",
+      "licencia": "CC BY-SA 4.0",
+      "fuente": "https://commons.wikimedia.org/wiki/File:Laguna_Par%C3%B3n-15.jpg"
+    },
+    {
+      "archivo": "laguna-paron-2.jpg",
+      "autor": "PsamatheM",
+      "licencia": "CC BY-SA 4.0",
+      "fuente": "https://commons.wikimedia.org/wiki/File:Laguna_Par%C3%B3n-11.jpg"
+    }
+  ],
+  "oasis-de-huacachina": [
+    {
+      "archivo": "oasis-de-huacachina-1.jpg",
+      "autor": "Diego Delso",
+      "licencia": "CC BY-SA 4.0",
+      "fuente": "https://commons.wikimedia.org/wiki/File:Oasis_de_Huacachina,_Ica,_Per%C3%BA,_2015-07-29,_DD_18.JPG"
+    },
+    {
+      "archivo": "oasis-de-huacachina-2.jpg",
+      "autor": "Mojnsen",
+      "licencia": "CC BY-SA 4.0",
+      "fuente": "https://commons.wikimedia.org/wiki/File:Huacachina_2023.jpg"
+    },
+    {
+      "archivo": "oasis-de-huacachina-3.jpg",
+      "autor": "Diego Delso",
+      "licencia": "CC BY-SA 4.0",
+      "fuente": "https://commons.wikimedia.org/wiki/File:Oasis_de_Huacachina,_Ica,_Per%C3%BA,_2015-07-29,_DD_23.JPG"
+    }
+  ],
+  "reserva-nacional-de-paracas": [
+    {
+      "archivo": "reserva-nacional-de-paracas-1.jpg",
+      "autor": "DocSlyper",
+      "licencia": "CC BY-SA 2.0",
+      "fuente": "https://commons.wikimedia.org/wiki/File:Paracas_National_Reserve,_Ica.jpg"
+    },
+    {
+      "archivo": "reserva-nacional-de-paracas-2.jpg",
+      "autor": "masT3rOD",
+      "licencia": "CC BY 2.0",
+      "fuente": "https://commons.wikimedia.org/wiki/File:Paracas_National_Reserve._Ica,_Peru.jpg"
+    },
+    {
+      "archivo": "reserva-nacional-de-paracas-3.jpg",
+      "autor": "Mojnsen",
+      "licencia": "CC BY-SA 4.0",
+      "fuente": "https://commons.wikimedia.org/wiki/File:Paracas_National_Reserve.jpg"
+    }
+  ],
+  "islas-ballestas": [
+    {
+      "archivo": "islas-ballestas-1.jpg",
+      "autor": "威廉·佩雷斯·利马",
+      "licencia": "CC BY-SA 4.0",
+      "fuente": "https://commons.wikimedia.org/wiki/File:A_small_island_in_Islas_Ballestas,_a_haven_for_wildlife.jpg"
+    },
+    {
+      "archivo": "islas-ballestas-2.jpg",
+      "autor": "PsamatheM",
+      "licencia": "CC BY-SA 4.0",
+      "fuente": "https://commons.wikimedia.org/wiki/File:15-Islas_Ballestas-nX-44.jpg"
+    },
+    {
+      "archivo": "islas-ballestas-3.jpg",
+      "autor": "Unukorno",
+      "licencia": "CC BY 3.0",
+      "fuente": "https://commons.wikimedia.org/wiki/File:Islas_Ballestas_Peru_Coast.jpg"
+    }
+  ],
+  "lineas-de-nasca": [
+    {
+      "archivo": "lineas-de-nasca-1.jpg",
+      "autor": "Diego Delso",
+      "licencia": "CC BY-SA 4.0",
+      "fuente": "https://commons.wikimedia.org/wiki/File:L%C3%ADneas_de_Nazca,_Nazca,_Per%C3%BA,_2015-07-29,_DD_58.JPG"
+    },
+    {
+      "archivo": "lineas-de-nasca-2.jpg",
+      "autor": "Diego Delso",
+      "licencia": "CC BY-SA 4.0",
+      "fuente": "https://commons.wikimedia.org/wiki/File:L%C3%ADneas_de_Nazca,_Nazca,_Per%C3%BA,_2015-07-29,_DD_54.JPG"
+    },
+    {
+      "archivo": "lineas-de-nasca-3.jpg",
+      "autor": "Diego Delso",
+      "licencia": "CC BY-SA 4.0",
+      "fuente": "https://commons.wikimedia.org/wiki/File:L%C3%ADneas_de_Nazca,_Nazca,_Per%C3%BA,_2015-07-29,_DD_44.JPG"
+    }
+  ],
+  "barranco": [
+    {
+      "archivo": "barranco-1.jpg",
+      "autor": "Jaime Troncoso",
+      "licencia": "CC BY-SA 2.0",
+      "fuente": "https://commons.wikimedia.org/wiki/File:Barranco,_Lima,_Per%C3%BA._-_48529696967.jpg"
+    },
+    {
+      "archivo": "barranco-2.jpg",
+      "autor": "Jaime Troncoso",
+      "licencia": "CC BY-SA 2.0",
+      "fuente": "https://commons.wikimedia.org/wiki/File:Mural_Barranco,_Lima,_Per%C3%BA.jpg"
+    },
+    {
+      "archivo": "barranco-3.jpg",
+      "autor": "McKay Savage from London, UK",
+      "licencia": "CC BY 2.0",
+      "fuente": "https://commons.wikimedia.org/wiki/File:Peru_-_Lima_034_-_colourful_streetscape_of_Barranco_(6999157827).jpg"
+    }
+  ],
+  "malecon-de-miraflores": [
+    {
+      "archivo": "malecon-de-miraflores-1.jpg",
+      "autor": "Shinji",
+      "licencia": "CC BY 2.0",
+      "fuente": "https://commons.wikimedia.org/wiki/File:2013-02-18_Miraflores_District,_Lima,_Peru.jpg"
+    },
+    {
+      "archivo": "malecon-de-miraflores-2.jpg",
+      "autor": "David Bush",
+      "licencia": "CC BY 2.0",
+      "fuente": "https://commons.wikimedia.org/wiki/File:Cliffs_at_Miraflores,_Lima.jpg"
+    },
+    {
+      "archivo": "malecon-de-miraflores-3.jpg",
+      "autor": "Avodrocc",
+      "licencia": "CC BY 2.0",
+      "fuente": "https://commons.wikimedia.org/wiki/File:Lima,_Peru_-_Larcomar_%26_Miraflores_Skyline.jpg"
+    }
+  ],
+  "fortaleza-de-kuelap": [
+    {
+      "archivo": "fortaleza-de-kuelap-1.jpg",
+      "autor": "Photograp travel",
+      "licencia": "CC BY-SA 4.0",
+      "fuente": "https://commons.wikimedia.org/wiki/File:Fortaleza_de_Kuelap.jpg"
+    },
+    {
+      "archivo": "fortaleza-de-kuelap-2.jpg",
+      "autor": "BrunoLocatelli",
+      "licencia": "CC BY-SA 4.0",
+      "fuente": "https://commons.wikimedia.org/wiki/File:Kuelap,_Peru.jpg"
+    },
+    {
+      "archivo": "fortaleza-de-kuelap-3.jpg",
+      "autor": "Zadircito",
+      "licencia": "CC BY-SA 4.0",
+      "fuente": "https://commons.wikimedia.org/wiki/File:Escaleras_de_la_fortaleza_de_Ku%C3%A9lap.jpg"
+    }
+  ],
+  "catarata-de-gocta": [
+    {
+      "archivo": "catarata-de-gocta-1.jpg",
+      "autor": "J0EL 20001",
+      "licencia": "CC BY-SA 4.0",
+      "fuente": "https://commons.wikimedia.org/wiki/File:Waterfall_Gocta.jpg"
+    },
+    {
+      "archivo": "catarata-de-gocta-2.jpg",
+      "autor": "Draceane",
+      "licencia": "CC BY-SA 4.0",
+      "fuente": "https://commons.wikimedia.org/wiki/File:Catarata_de_Gocta,_2023_(06).jpg"
+    },
+    {
+      "archivo": "catarata-de-gocta-3.jpg",
+      "autor": "Ange7047",
+      "licencia": "CC BY-SA 4.0",
+      "fuente": "https://commons.wikimedia.org/wiki/File:Catarata_Gocta_vista.jpg"
+    }
   ]
 }

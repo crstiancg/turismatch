@@ -7,6 +7,7 @@ import { botonVariantes } from "@/components/ui/boton";
 import { Icono } from "@/components/ui/iconos";
 import { useAnfitriones } from "@/features/anfitriones/use-anfitriones";
 import type { Diccionario } from "@/i18n/diccionarios";
+import { PARAMETRO_PORTADA } from "@/lib/portada";
 import { tieneRol, useSesion } from "@/lib/sesion/almacen";
 import { cn } from "@/lib/utils";
 
@@ -86,7 +87,13 @@ export function ColumnaLateral({ textos }: { textos: Textos }) {
         </section>
       )}
 
-      <p className="text-xs text-tinta-suave">{textos.pie}</p>
+      <p className="text-xs text-tinta-suave">
+        {/* La portada (presentación del sitio): con ?portada se ve aunque este navegador ya la conozca. */}
+        <Link href={`${ruta("")}?${PARAMETRO_PORTADA}`} className="font-medium text-tinta hover:underline">
+          {textos.queEs}
+        </Link>{" "}
+        {textos.pie}
+      </p>
     </div>
   );
 }
@@ -99,7 +106,10 @@ export function BienvenidaCompacta({ textos }: { textos: Textos }) {
   return (
     <section className="mx-4 flex items-center gap-3 border-y border-linea py-4 sm:mx-0 lg:hidden">
       <p className="min-w-0 flex-1 text-sm text-pretty">
-        <span className="font-semibold">{textos.bienvenidaTitulo}</span> <span className="text-tinta-suave">{textos.bienvenidaTexto}</span>
+        <span className="font-semibold">{textos.bienvenidaTitulo}</span> <span className="text-tinta-suave">{textos.bienvenidaTexto}</span>{" "}
+        <Link href={`${ruta("")}?${PARAMETRO_PORTADA}`} className="font-medium text-lago-600 hover:underline dark:text-lago-400">
+          {textos.queEs}
+        </Link>
       </p>
       <Link href={ruta("/registro")} className={cn(botonVariantes({ tamano: "sm", variante: "tinta" }), "shrink-0")}>
         {textos.crearCuenta}

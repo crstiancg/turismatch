@@ -10,11 +10,12 @@ estado: aceptada
 ## Estructura
 ```
 frontend/src/
-├── proxy.ts                 redirige / → /es o /en según el navegador
+├── proxy.ts                 redirige / → /es o /en según el navegador; quien ya conoce el sitio, de /es a /es/inicio (ADR-0011)
 ├── app/
 │   ├── globals.css          tokens de diseño (@theme)
 │   └── [lang]/              TODA página vive aquí. layout.tsx: html, body, providers, tiempo real
-│       ├── (app)/           la app de viajeros y anfitriones, con su marco (barra lateral / pestañas)
+│       ├── page.tsx         la portada (presentación para quien llega por primera vez), sin el marco de la app
+│       ├── (app)/           la app de viajeros y anfitriones, con su marco (barra lateral / pestañas); el feed está en inicio/
 │       └── admin/           el panel admin: otra aplicación, con su propio marco (ADR-0009)
 ├── i18n/
 │   ├── config.ts            IDIOMAS, elegirIdioma()
@@ -28,6 +29,7 @@ frontend/src/
 │   ├── sesion/almacen.ts    sesión en memoria (zustand)
 │   ├── formato.ts           fechas en la zona del lugar, precios en PEN, interpolar()
 │   ├── formularios.ts       errores del backend por campo, destinoSeguro()
+│   ├── portada.ts           cookie tm_conoce, caminoInicial() (lo usa el proxy) y recordarQueConoce()
 │   ├── imagen.ts            reducirImagen() antes de subir (máx. 2000 px, sin EXIF)
 │   ├── use-*.ts             hooks genéricos (filtros en la URL, ubicación, retardo, parámetro de ruta)
 │   └── utils.ts             cn()
@@ -57,13 +59,14 @@ export default async function Pagina() {
 - Los parámetros de ruta dinámicos se leen en el cliente con `useParametro("id")` (`lib/use-parametro.ts`).
 - El idioma sale de `next/root-params` (`idiomaActual()`), no de props.
 - **Dónde va una página nueva**: en `app/[lang]/(app)/` si es para viajeros o anfitriones; en `app/[lang]/admin/` si es del equipo. El grupo `(app)` no cambia las URL.
+- **"Inicio" es `/inicio`, no la raíz**: la raíz de cada idioma es la portada (ADR-0011). Los enlaces al feed usan `ruta("/inicio")`; nada en la app enlaza a `ruta("")` salvo la portada (sin prefetch) y "¿Qué es turismomach?" (`?portada`).
 - **Un layout siempre renderiza `{children}`.** Next 16 valida la navegación instantánea de cada segmento, y un layout que oculta sus hijos lo impide. Por eso las páginas de `/admin` se protegen una por una con `SoloAdmin` (`features/admin/solo-admin.tsx`), no desde el layout.
 
 ## Reglas
 - **Llamadas a la API**: siempre con `api` y rutas relativas `/api/...`. `next.config.ts` las reescribe al backend (`BACKEND_URL`): el navegador no necesita CORS y la cookie del refresh es de primera parte. La única excepción es el WebSocket, que va directo al backend (`NEXT_PUBLIC_WS_URL`).
 - Respuestas: `datos(r)` desempaca el `ApiResponse` o lanza `ErrorApi` (con los errores por campo); `confirmar(r)` para las que no traen datos. En la interfaz, `mensajeDeError(e, generico)` muestra el mensaje del backend solo si es un 4xx.
 - **Tipos de la API**: nunca a mano; se regeneran tras cambiar el backend.
-- **Textos**: nada escrito directo en los componentes; todo en `diccionarios/*.json`. El Server Component pasa a cada componente solo la sección que usa (`t.solicitudes.planes`). Los textos comunes y las rutas con idioma salen del contexto: `useComun()`, `useRuta()`, `useIdioma()`.
+- **Textos**: nada escrito directo en los componentes; todo en `diccionarios/*.json`. El Server Component pasa a cada componente solo la sección que usa (`t.solicitudes.planes`). Los textos comunes y las rutas con idioma salen del contexto: `useComun()`, `useRuta()`, `useIdioma()`. El tono y el vocabulario (*salida*, *sumarse*, nada de "viajero", "experiencia" ni "compañía") están en [[Vision]] y en la skill `diseno-turismomach`; las claves internas (`experiencias`, `ofertas`, `VIAJERO`) no se renombran.
 - **Datos en el cliente**: TanStack Query con claves por módulo. Las claves de datos **públicos** empiezan con `"publico"` (`["publico", "lugares", …]`): al cerrar sesión se conservan y todo lo demás se borra de la caché.
 - **Sesión**: el access token vive en memoria (zustand); el refresh, en la cookie httpOnly `tm_refresh`. `Protegido` (con `rol` opcional) envía a `/ingresar?volver=…`.
 - **Tiempo real**: una sola conexión STOMP por pestaña (`features/tiempo-real/`). Los mensajes que llegan se validan con zod antes de tocar la caché.
@@ -74,6 +77,27 @@ export default async function Pagina() {
 - **Tests**: Vitest (`*.test.ts(x)` junto al archivo). Playwright para los flujos completos en el paso 8.
 
 ## Diseño
+- **Portada** (`features/portada/`, `/es`): es de **todo el Perú** y tiene identidad propia, más viva que la app (ver [[ADR-0012 Paleta de identidad de la portada]]). En orden:
+  - Cabecera morada fija.
+  - Presentación: morado `chicha-900`, titular "Conoce [región] con quien vive ahí" donde la región gira con el color de su región (`PalabraGiratoria`), las dos puertas, las caras de los anfitriones y un collage de fotos en columnas inclinadas que se mueven (en el celular, una tira horizontal).
+  - Dos cintas cruzadas con lugares y vivencias.
+  - Regiones: el fondo de toda la sección cambia al color de cada región. Avanza sola cada 7 s, con pausa y pausa al pasar el mouse o con el foco. Muestra el mapa del Perú con su punto, imperdibles, sabores y un collage. Si la región ya tiene lugares (`useRegiones()`), "Ver lugares"; si no, "Muy pronto" e invitación a ser anfitrión.
+  - Cómo funciona, con el celular dibujado y stickers que flotan.
+  - Anfitriones en afiches de color (foto o iniciales) y una casilla "¿Y tú?".
+  - Próximas salidas.
+  - Confianza con cifras en vivo que cuentan al aparecer.
+  - Parte para anfitriones en amarillo.
+  - Preguntas.
+  - Cierre "¿Vamos?" en cochinilla.
+  - Pie con todos los créditos.
+
+  Datos de las regiones en `regiones.ts` (clave, slug del backend, colores y fotos) y textos en `portada.regiones.lista`. Fotos fijas en `features/portada/fotos/`, con su crédito en `fotos.ts` (Wikimedia: la licencia pide mostrarlo).
+- **Movimiento de la portada**, siempre como mejora y respetando `prefers-reduced-motion`:
+  - Al hacer scroll, con CSS: `data-revelar` (aparece) y `data-paralaje` (foto que se desplaza), con `animation-timeline: view()` dentro de `@supports`.
+  - Cintas y columnas que se repiten: la lista va dos veces y se anima a `-50%`.
+  - En JavaScript, `useMovimientoReducido()` (`lib/movimiento.ts`, con `useSyncExternalStore`: no usar `setState` en un efecto para esto, lo marca el lint).
+  - Todo lo que avanza solo tiene botón de pausa (WCAG 2.2.2).
+- **Clases de Tailwind siempre literales**: no se arman con `replace("bg-", "ring-")`, porque Tailwind no las detecta. Si un color se usa como fondo y como anillo, se guardan las dos clases (`fondo` y `anillo` en `regiones.ts`).
 - **Feed de red social**: el inicio muestra los lugares como historias (`HistoriasLugares`, `features/feed/historias-lugares.tsx`) y las experiencias como publicaciones (`Publicacion`: anfitrión arriba, foto vertical 4:5 con "cuándo" encima, título, fecha, duración y cupos, "Quiero ir"); a la derecha, el perfil propio y los anfitriones para conocer. `/lugares` es un mosaico de fotos y los detalles abren con la foto a todo lo ancho. `Publicacion` también se usa en el detalle del lugar. Se probaron y descartaron una versión editorial (serif, bloque de fecha) y una agenda por días.
 - Navegación (`components/app/navegacion.tsx`): en escritorio, **barra lateral izquierda** (`BarraLateral`) como Instagram o Threads en la web; en el celular, `CabeceraMovil` arriba (buscar, avisos, mensajes) y `PestanasMovil` abajo (Inicio · Lugares · Crear · Planes · Perfil). Al admin se le muestra un enlace "Panel admin".
 - Mensajes en escritorio, como en LinkedIn (`features/chat/mensajes-acoplados.tsx`): desde 1600 px, columna fija a la derecha (espejo de la barra izquierda, sin tapar nada); más angosto, una ventana abajo a la derecha. En el celular, los mensajes son una pantalla.
@@ -90,6 +114,6 @@ export default async function Pagina() {
 - **Perfil de anfitrión como Instagram** (pedido del usuario): cabecera con foto, cifras y acciones; lugares en círculos; pestañas con ícono (`Pestanas variante="perfil"`) y rejilla de fotos de 3 columnas que en el celular va de borde a borde. Botón gris `variante="suave"` para las acciones que acompañan a la principal y `VacioConIcono` para los vacíos de las pestañas.
 - Antes de entregar una pantalla, revisarla con capturas reales y datos demo ([[demo]]), en el celular y en escritorio.
 - Ver la skill `diseno-turismomach`: mucho espacio, tipografía grande, el lugar como protagonista, modo oscuro automático.
-- Identidad: base neutra (`#09090b` / blanco), azul ultramar eléctrico `lago-*` (`#3348ff`) para la acción principal, cochinilla `acento-*` muy escasa para contadores y lo nuevo, y ámbar `inti-*` solo para estrellas. Tipografía: Mona Sans en toda la app (titulares gruesos y algo más anchos con `font-stretch`); Geist Mono solo en datos técnicos del admin; sin serif. Íconos propios en `components/ui/iconos.tsx` (chullo para el anfitrión, cordillera en el pin). Movimiento con `ease-resorte` / `ease-salida`, `FotoSuave` para las fotos y `ViewTransition` entre páginas. Logotipo: la chakana (`components/app/marca.tsx`).
+- Identidad de la app: base neutra (`#09090b` / blanco), azul ultramar eléctrico `lago-*` (`#3348ff`) para la acción principal, cochinilla `acento-*` muy escasa para contadores y lo nuevo, y ámbar `inti-*` solo para estrellas. La portada usa además el morado `chicha-*` como fondo de marca (`fondo-marca`), los tintes `selva`, `naranja`, `turquesa` y `nube`, y en oscuro tiñe sus neutros de morado (`[data-portada]` en `globals.css`). Tipografía: Mona Sans en toda la app (titulares gruesos y algo más anchos con `font-stretch`); Geist Mono solo en datos técnicos del admin; sin serif. Íconos propios en `components/ui/iconos.tsx` (chullo para el anfitrión, cordillera en el pin). Movimiento con `ease-resorte` / `ease-salida`, `FotoSuave` para las fotos y `ViewTransition` entre páginas. Logotipo: la chakana (`components/app/marca.tsx`).
 - Tema: `lib/tema.ts` (`useTema`, `cambiarTema`, guarda en localStorage `turismomach.tema`) y `lib/tema-script.ts` (script en línea del layout raíz que pone `data-tema` antes de pintar; va aparte porque el layout es Server Component y no puede importar un módulo con hooks). El cambio se anima con la View Transitions API: el tema nuevo se revela en un círculo desde el botón. Controles en `components/app/selector-tema.tsx` (`SelectorTema` píldora de tres; `BotonTema` que rota).
 - Fotos: en el feed, proporción real de cada foto medida al cargar (`useProporcion`, acotada a 4:5…1.91:1, 4:3 mientras carga y recordada en la visita para que no salte); en rejillas y portadas, 4:3 / 3:2 / 16:9. El backend no guarda ancho y alto: si algún día los da la API, el marco puede nacer con su forma.

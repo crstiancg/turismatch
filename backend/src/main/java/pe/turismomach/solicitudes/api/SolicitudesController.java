@@ -89,6 +89,6 @@ public class SolicitudesController {
     @PreAuthorize("hasAuthority('solicitud:responder')")
     @Operation(summary = "Marcar como completada (habilita la reseña del viajero)")
     public ApiResponse<SolicitudVista> completar(@AuthenticationPrincipal UsuarioAutenticado yo, @PathVariable UUID id) {
-        return ApiResponse.ok("Experiencia marcada como completada.", service.completar(yo.id(), id));
+        return ApiResponse.ok("Salida marcada como completada.", service.completar(yo.id(), id));
     }
 }

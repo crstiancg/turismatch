@@ -33,7 +33,7 @@ export function FormularioIngreso({ textos }: { textos: Textos }) {
 
   const enviar = form.handleSubmit((valores) =>
     ingresar.mutate(valores, {
-      onSuccess: () => router.replace(destinoSeguro(volver, ruta("/"))),
+      onSuccess: () => router.replace(destinoSeguro(volver, ruta("/inicio"))),
       onError: (e) => mostrarErrorDeEnvio(e, form.setError, ["email", "password"], comun.errorGenerico),
     }),
   );
@@ -66,13 +66,15 @@ export function FormularioRegistro({ textos }: { textos: Textos }) {
   const comun = useComun();
   const ruta = useRuta();
   const router = useRouter();
+  // Desde la portada, "Quiero ser anfitrión" pide la cuenta y vuelve al panel del anfitrión.
+  const volver = useSearchParams().get("volver");
   const registrarse = useRegistrarse();
   const form = useForm<z.infer<ReturnType<typeof esquemaRegistro>>>({ resolver: zodResolver(esquemaRegistro(textos.validacion)) });
   const { errors } = form.formState;
 
   const enviar = form.handleSubmit((valores) =>
     registrarse.mutate(valores, {
-      onSuccess: () => router.replace(ruta("/lugares")),
+      onSuccess: () => router.replace(destinoSeguro(volver, ruta("/lugares"))),
       onError: (e) => mostrarErrorDeEnvio(e, form.setError, ["nombre", "email", "password"], comun.errorGenerico),
     }),
   );

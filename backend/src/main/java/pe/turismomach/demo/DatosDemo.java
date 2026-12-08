@@ -43,9 +43,11 @@ import java.util.UUID;
  * <ol>
  *   <li>Fotos reales de cada lugar que aún no tenga (solo la primera vez).</li>
  *   <li>Personas, experiencias pasadas y futuras, solicitudes, chats, reseñas, avisos, verificaciones
- *       pendientes y un reporte (solo si no existen; la marca es la cuenta {@code rosa@demo…}).</li>
+ *       pendientes y un reporte (solo si no existen; la marca es la cuenta {@code rosa@demo…}). Si ya existen,
+ *       solo los anfitriones que se agregaron después a {@code demo.json}, con sus experiencias.</li>
  *   <li>Si con el tiempo quedan pocas experiencias futuras, programa más.</li>
- *   <li>Publicaciones en el perfil de los anfitriones (solo si aún no hay ninguna).</li>
+ *   <li>Publicaciones en el perfil de cada anfitrión que aún no tenga ninguna.</li>
+ *   <li>Retratos (personas generadas con IA) como foto de perfil de cada persona demo que aún no tenga.</li>
  * </ol>
  * Las cuentas demo usan la misma contraseña que el ADMIN inicial. Para recargar todo desde cero,
  * ver la nota del vault {@code 03-Modulos/demo.md}.
@@ -103,13 +105,38 @@ class DatosDemo implements ApplicationRunner {
                 new Carga(contenido, fotos).todo();
                 return true;
             }));
+            Integer anfitrionesNuevos = cargado ? 0 : tx.execute(s -> new Carga(contenido, fotos).anfitrionesQueFaltan());
             Integer programadas = tx.execute(s -> programarFuturas(contenido, fotos));
             Integer publicaciones = tx.execute(s -> publicaciones(fotos));
-            log.info("Datos demo listos: {} fotos de lugares nuevas, personas {}, {} experiencias futuras nuevas, {} publicaciones nuevas. Ingreso: sofia{} (viajera) y rosa{} (anfitriona), con la contraseña del ADMIN inicial.",
-                    fotosNuevas, cargado ? "cargadas" : "ya estaban", programadas, publicaciones, DOMINIO, DOMINIO);
+            Integer retratos = tx.execute(s -> fotosDePerfil(contenido));
+            log.info("Datos demo listos: {} fotos de lugares nuevas, personas {}, {} anfitriones agregados, {} experiencias futuras nuevas, {} publicaciones nuevas, {} fotos de perfil nuevas. Ingreso: sofia{} (viajera) y rosa{} (anfitriona), con la contraseña del ADMIN inicial.",
+                    fotosNuevas, cargado ? "cargadas" : "ya estaban", anfitrionesNuevos, programadas, publicaciones, retratos, DOMINIO, DOMINIO);
         } catch (RuntimeException e) {
             log.warn("No se pudieron cargar los datos demo: {}", e.getMessage(), e);
         }
+    }
+
+    // ---------------------------------------------------------------- fotos de perfil
+
+    /**
+     * Retrato de cada persona demo que aún no tenga foto ({@code fotos/personas/<usuario>.jpg}). Son personas que no
+     * existen, generadas con IA (ver {@code fotos/personas/LEEME.md}); si alguien cambió o quitó la foto a mano, se
+     * respeta lo que tenga, salvo que quede sin foto.
+     */
+    private int fotosDePerfil(Archivo contenido) {
+        List<String> usuarios = new ArrayList<>();
+        contenido.anfitriones().forEach(a -> usuarios.add(a.usuario()));
+        contenido.viajeros().forEach(v -> usuarios.add(v.usuario()));
+        int nuevas = 0;
+        for (String usuario : usuarios) {
+            String archivo = "personas/" + usuario + ".jpg";
+            UUID cuenta = idDe(usuario);
+            if (cuenta == null || !Files.isRegularFile(carpeta.resolve("fotos").resolve(archivo))
+                    || contar("select count(*) from perfil where cuenta_id = ? and foto_clave is not null", cuenta) > 0) continue;
+            jdbc.update("update perfil set foto_clave = ? where cuenta_id = ?", guardar("perfiles", archivo), cuenta);
+            nuevas++;
+        }
+        return nuevas;
     }
 
     // ---------------------------------------------------------------- fotos de lugares
@@ -156,19 +183,20 @@ class DatosDemo implements ApplicationRunner {
     // ---------------------------------------------------------------- publicaciones de los anfitriones
 
     /**
-     * Las publicaciones de {@code publicaciones.json}, solo si todavía no hay ninguna (no pisa las creadas a mano).
-     * Las fotos son de Wikimedia Commons: el crédito va al final del texto, como se acostumbra en Instagram.
+     * Las publicaciones de {@code publicaciones.json}, de cada anfitrión que todavía no tiene ninguna (no pisa las
+     * creadas a mano, y suma las de los anfitriones que se agregan después). Las fotos son de Wikimedia Commons: el
+     * crédito va al final del texto, como se acostumbra en Instagram.
      */
     private int publicaciones(Map<String, List<Foto>> fotosDeLugares) {
         Path archivo = carpeta.resolve("publicaciones.json");
-        if (!Files.isRegularFile(archivo) || contar("select count(*) from publicacion") > 0) return 0;
+        if (!Files.isRegularFile(archivo)) return 0;
         Map<String, List<PublicacionDemo>> porAnfitrion = json.readValue(archivo.toFile(), new TypeReference<>() { });
         Map<String, Foto> creditos = creditosPorArchivo(fotosDeLugares);
         Instant ahora = Instant.now();
         int creadas = 0;
         for (var entrada : porAnfitrion.entrySet()) {
             UUID anfitrion = idDe(entrada.getKey());
-            if (anfitrion == null) continue;
+            if (anfitrion == null || contar("select count(*) from publicacion where anfitrion_id = ?", anfitrion) > 0) continue;
             for (PublicacionDemo p : entrada.getValue()) {
                 // A distintas horas del día, no todas a la misma.
                 Instant cuando = ahora.minus(Duration.ofDays(p.dias())).minus(Duration.ofMinutes(37L + (creadas * 97L) % 600));
@@ -230,7 +258,12 @@ class DatosDemo implements ApplicationRunner {
     }
 
     private String guardar(String carpetaDestino, Foto foto) {
-        Path ruta = carpeta.resolve("fotos").resolve(foto.archivo());
+        return guardar(carpetaDestino, foto.archivo());
+    }
+
+    /** Copia {@code fotos/<archivo>} al almacenamiento y devuelve su clave. */
+    private String guardar(String carpetaDestino, String archivo) {
+        Path ruta = carpeta.resolve("fotos").resolve(archivo);
         try (InputStream entrada = Files.newInputStream(ruta)) {
             return archivos.guardarPublico(carpetaDestino, "jpg", "image/jpeg", entrada, Files.size(ruta));
         } catch (IOException e) {
@@ -278,41 +311,63 @@ class DatosDemo implements ApplicationRunner {
         }
 
         void todo() {
-            personas();
-            experiencias();
+            int dias = 150;
+            for (Anfitrion a : contenido.anfitriones()) {
+                anfitrion(a, dias);
+                dias -= 6;
+            }
+            dias = 50;
+            for (var v : contenido.viajeros()) {
+                cuenta(v.usuario(), v.nombre(), v.ciudad(), v.bio(), v.idiomas(), dias, "VIAJERO");
+                dias -= 5;
+            }
+            experiencias(contenido.anfitriones());
             escenarioSofia();
             escenarioRosa();
             reporteDeFraude();
             verificacionesPendientes();
         }
 
+        /**
+         * Con la base ya cargada: los anfitriones que se agregaron después a {@code demo.json} (por ejemplo, los de
+         * otras regiones), con sus experiencias. Las solicitudes, chats y reseñas son de los viajeros que ya existen.
+         */
+        int anfitrionesQueFaltan() {
+            List<Anfitrion> faltan = contenido.anfitriones().stream().filter(a -> idDe(a.usuario()) == null).toList();
+            if (faltan.isEmpty()) return 0;
+            for (var v : contenido.viajeros()) {
+                UUID id = idDe(v.usuario());
+                if (id != null) cuentas.put(v.usuario(), id);
+            }
+            int dias = 90;
+            for (Anfitrion a : faltan) {
+                anfitrion(a, dias);
+                dias -= 4;
+            }
+            experiencias(faltan);
+            return faltan.size();
+        }
+
         // ------------------------------------------------------------ personas
 
-        private void personas() {
-            int dias = 120;
-            for (Anfitrion a : contenido.anfitriones()) {
-                UUID id = cuenta(a.usuario(), a.nombre(), a.ciudad(), a.bio(), a.idiomas(), dias, "VIAJERO", "ANFITRION");
-                Instant verificado = ahora.minus(Duration.ofDays(dias - 3));
-                jdbc.update("""
-                        insert into solicitud_verificacion (id, cuenta_id, motivo, presentacion, idiomas, estado, revisado_en,
-                                                            created_at, updated_at, version)
-                        values (?, ?, ?, ?, ?, 'APROBADA', ?, ?, ?, 0)""",
-                        UUID.randomUUID(), id, "Anfitrión local de " + a.ciudad() + ".", a.presentacion(), a.idiomas(),
-                        ts(verificado), ts(verificado.minus(Duration.ofDays(2))), ts(verificado));
-                jdbc.update("""
-                        insert into anfitrion (cuenta_id, presentacion, idiomas, especialidades, activo, verificado_en,
-                                               created_at, updated_at, version)
-                        values (?, ?, ?, ?, true, ?, ?, ?, 0)""",
-                        id, a.presentacion(), a.idiomas(), a.especialidades(), ts(verificado), ts(verificado), ts(verificado));
-                for (String slug : a.lugares()) {
-                    UUID lugar = lugarId(slug);
-                    if (lugar != null) jdbc.update("insert into anfitrion_lugar (cuenta_id, lugar_id) values (?, ?)", id, lugar);
-                }
-                dias -= 9;
-            }
-            for (var v : contenido.viajeros()) {
-                cuenta(v.usuario(), v.nombre(), v.ciudad(), v.bio(), v.idiomas(), dias, "VIAJERO");
-                dias -= 5;
+        /** Cuenta, verificación aprobada y ficha de anfitrión, con sus lugares. */
+        private void anfitrion(Anfitrion a, int dias) {
+            UUID id = cuenta(a.usuario(), a.nombre(), a.ciudad(), a.bio(), a.idiomas(), dias, "VIAJERO", "ANFITRION");
+            Instant verificado = ahora.minus(Duration.ofDays(dias - 3));
+            jdbc.update("""
+                    insert into solicitud_verificacion (id, cuenta_id, motivo, presentacion, idiomas, estado, revisado_en,
+                                                        created_at, updated_at, version)
+                    values (?, ?, ?, ?, ?, 'APROBADA', ?, ?, ?, 0)""",
+                    UUID.randomUUID(), id, "Quiero armar salidas desde " + a.ciudad() + ".", a.presentacion(), a.idiomas(),
+                    ts(verificado), ts(verificado.minus(Duration.ofDays(2))), ts(verificado));
+            jdbc.update("""
+                    insert into anfitrion (cuenta_id, presentacion, idiomas, especialidades, activo, verificado_en,
+                                           created_at, updated_at, version)
+                    values (?, ?, ?, ?, true, ?, ?, ?, 0)""",
+                    id, a.presentacion(), a.idiomas(), a.especialidades(), ts(verificado), ts(verificado), ts(verificado));
+            for (String slug : a.lugares()) {
+                UUID lugar = lugarId(slug);
+                if (lugar != null) jdbc.update("insert into anfitrion_lugar (cuenta_id, lugar_id) values (?, ?)", id, lugar);
             }
         }
 
@@ -337,12 +392,14 @@ class DatosDemo implements ApplicationRunner {
         // ------------------------------------------------------------ experiencias
 
         /** Por cada plantilla: una pasada (completada y reseñada) y dos futuras con algo de movimiento. */
-        private void experiencias() {
-            List<String> todos = contenido.viajeros().stream().map(ContenidoDemo.Viajero::usuario).filter(u -> !u.equals("sofia")).toList();
+        private void experiencias(List<Anfitrion> anfitriones) {
+            List<String> todos = contenido.viajeros().stream().map(ContenidoDemo.Viajero::usuario)
+                    .filter(u -> !u.equals("sofia") && cuentas.containsKey(u)).toList();
             // Los de los escenarios fijos no reciben solicitudes vivas al azar (una viva por persona y oferta).
             List<String> paraFuturas = todos.stream().filter(u -> !List.of("mateo", "emma", "camila").contains(u)).toList();
-            for (int i = 0; i < contenido.anfitriones().size(); i++) {
-                Anfitrion a = contenido.anfitriones().get(i);
+            if (todos.isEmpty() || paraFuturas.isEmpty()) return;
+            for (Anfitrion a : anfitriones) {
+                int i = contenido.anfitriones().indexOf(a);
                 for (int j = 0; j < a.ofertas().size(); j++) {
                     Oferta o = a.ofertas().get(j);
                     UUID lugar = lugarId(o.lugar());
@@ -498,8 +555,8 @@ class DatosDemo implements ApplicationRunner {
             }
             for (Pedido p : List.of(
                     new Pedido("camila", "Camila Rojas Vega",
-                            "Estudio antropología y vivo temporadas en Taquile con una familia tejedora. Quiero acompañar visitas responsables.",
-                            "Soy cusqueña y estudio textiles andinos. Te llevo a conocer a las familias tejedoras que me recibieron.", "es,qu"),
+                            "Estudio antropología y voy seguido a Taquile, donde vive una familia tejedora amiga. Quiero armar salidas para ir en grupo.",
+                            "Soy cusqueña y estudio textiles andinos. Voy seguido a Taquile y me encanta ir con gente nueva.", "es,qu"),
                     new Pedido("diego", "Diego Vargas Ruiz",
                             "Trabajo como cocinero en Puno hace tres años y conozco los mercados de la ciudad.",
                             "Cocinero trujillano enamorado de Puno. Recorremos mercados y cocinamos platos del altiplano.", "es"))) {

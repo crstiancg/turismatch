@@ -16,7 +16,7 @@ Catálogo curado de lugares turísticos. **Solo lo gestionan los administradores
   - `application/`: `CatalogoLugaresService` (lecturas públicas), `AdminLugaresService` (CRUD, fotos, regiones y ciudades), `LugaresApiImpl`, `VistaLugares` (entidad/fila → DTO)
   - `domain/`: `Region`, `Ciudad`, `Lugar` (con `Lugar.Datos`), `LugarFoto`, `Categoria`, `EstadoLugar`
   - `infrastructure/`: repositorios y `ConsultaLugares` (SQL nativo: texto, cercanía, primera foto)
-- Migraciones: `V4__lugares.sql` (esquema), `V5__lugares_puno.sql` (semilla)
+- Migraciones: `V4__lugares.sql` (esquema), `V5__lugares_puno.sql` (semilla de Puno: 14 lugares) y `V15__lugares_peru.sql` (7 regiones más: Cusco, Arequipa, Loreto, Áncash, Ica, Lima y Amazonas, con 19 lugares)
 - Tests: `backend/src/test/java/pe/turismomach/lugares/LugaresTest.java`
 - Frontend: ver la sección Frontend
 
@@ -57,7 +57,7 @@ Admin (`lugar:gestionar`):
 ## Notas no obvias
 - JPA **no mapea** `ubicacion`: la calcula PostgreSQL (columna generada) y solo la usan las consultas nativas. Así no hace falta hibernate-spatial.
 - `unaccent()` no es inmutable y no se puede indexar: V4 crea `inmutable_unaccent(text)` y el índice GIN trigram usa `inmutable_unaccent(lower(nombre))`. La búsqueda combina similitud (`%`, tolera errores de tipeo) con `LIKE` en nombre, resumen y ciudad.
-- Las coordenadas y altitudes de la semilla son **aproximadas**: revisarlas en el panel antes del lanzamiento. La semilla no trae fotos.
+- Las coordenadas y altitudes de las semillas (V5 y V15) son **aproximadas**: revisarlas en el panel antes del lanzamiento. La semilla no trae fotos.
 - Borrar un lugar exige pasarlo a borrador; si una oferta lo referencia, la clave foránea lo impide (se hace `flush` antes de borrar los archivos).
 
 ## Pendientes
@@ -70,3 +70,4 @@ Admin (`lugar:gestionar`):
 - 2026-12-07: backend del paso 2 hecho y probado (catálogo, búsqueda por texto y cercanía, panel, fotos, semilla de 14 lugares de Puno)
 - 2026-12-07: frontend hecho (typecheck, lint, Vitest y build pasan); falta recorrerlo en el navegador
 - 2026-12-07: rediseño: mosaico de fotos en `/lugares` y detalle con portada y carrusel; arreglo del worker de MapLibre; fotos reales desde el módulo [[demo]]
+- 2026-12-08: el catálogo es de todo el Perú: `V15` agrega 7 regiones, 17 ciudades y 19 lugares (Machu Picchu, Vinicunca, Maras, centro del Cusco, Santa Catalina, Colca, Misti, Pacaya Samiria, Belén, Laguna 69, Parón, Huacachina, Paracas, Ballestas, Nasca, Barranco, Miraflores, Kuélap y Gocta). La portada usa los slugs de región para decidir entre "Ver lugares" y "Muy pronto"

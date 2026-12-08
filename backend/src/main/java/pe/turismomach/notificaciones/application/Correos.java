@@ -24,7 +24,7 @@ class Correos {
         enviar(cuentaId, "Te damos la bienvenida a turismomach", """
                 Hola, %s:
 
-                Ya tienes tu cuenta. Explora los lugares de Puno y únete a experiencias con anfitriones locales verificados.
+                Ya tienes tu cuenta. Mira a dónde está yendo la gente y súmate a una salida, solo o con tus amigos.
                 %s
                 """.formatted(nombre, enlace("/es/lugares")));
     }
@@ -32,7 +32,7 @@ class Correos {
     void verificacionAprobada(UUID cuentaId) {
         enviar(cuentaId, "Ya eres anfitrión verificado", """
                 ¡Listo! Revisamos tus datos y ya eres anfitrión verificado.
-                Completa tu perfil y publica tu primera oferta:
+                Completa tu perfil y publica tu primera salida:
                 %s
                 """.formatted(enlace("/es/anfitrion/ofertas")));
     }

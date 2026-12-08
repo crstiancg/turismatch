@@ -26,7 +26,7 @@ export function Protegido({ rol, children }: { rol?: string; children: ReactNode
       <Vacio
         titulo={comun.sinAcceso}
         accion={
-          <Link href={ruta("/")} className={botonVariantes({ variante: "secundario" })}>
+          <Link href={ruta("/inicio")} className={botonVariantes({ variante: "secundario" })}>
             {comun.irAlInicio}
           </Link>
         }

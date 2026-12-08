@@ -1,15 +1,15 @@
 {
   "meta": {
     "titulo": "turismomach",
-    "descripcion": "Conoce cada lugar con quien lo vive: anfitriones locales verificados, planes y experiencias en Puno."
+    "descripcion": "Encuentra con quién ir: salidas a lugares de todo el Perú con gente verificada. Ve solo, con un amigo o en grupo."
   },
   "feed": {
     "titulo": "Inicio",
     "historias": "Lugares para descubrir",
-    "vacio": "Aún no hay experiencias programadas",
-    "vacioAyuda": "Mientras tanto, mira los lugares y a sus anfitriones.",
+    "vacio": "Aún no hay salidas programadas",
+    "vacioAyuda": "Mientras tanto, mira los lugares y quién suele ir.",
     "verLugares": "Ver lugares",
-    "alDia": "Ya viste todas las experiencias próximas.",
+    "alDia": "Ya viste todas las salidas próximas.",
     "buscarPorFecha": "Buscar por fecha o lugar",
     "publicacion": {
       "verificado": "Anfitrión verificado",
@@ -26,16 +26,17 @@
     },
     "lateral": {
       "verPerfil": "Ver tu perfil",
-      "bienvenidaTitulo": "Conoce cada lugar con quien lo vive.",
-      "bienvenidaTexto": "Únete a experiencias con anfitriones locales verificados de Puno.",
+      "bienvenidaTitulo": "Encuentra con quién ir.",
+      "bienvenidaTexto": "Súmate a salidas de gente verificada por todo el Perú: solo, con un amigo o con tu grupo.",
       "crearCuenta": "Crear cuenta",
       "ingresar": "Ingresar",
-      "anfitriones": "Anfitriones para conocer",
+      "anfitriones": "Gente que arma salidas",
       "ver": "Ver",
-      "anfitrionTitulo": "¿Conoces tu tierra como nadie?",
-      "anfitrionTexto": "Verificamos tu identidad y publicas tus propias experiencias.",
+      "anfitrionTitulo": "¿Siempre tienes un plan?",
+      "anfitrionTexto": "Verificamos tu identidad y publicas tus salidas para que otros se sumen.",
       "anfitrionBoton": "Quiero ser anfitrión",
-      "pie": "turismomach · Puno, Perú · Fotos de lugares: Wikimedia Commons"
+      "pie": "turismomach · Perú · Fotos de lugares: Wikimedia Commons",
+      "queEs": "¿Qué es turismomach?"
     }
   },
   "comun": {
@@ -94,8 +95,8 @@
     "queCrear": "¿Qué quieres crear?",
     "crearPublicacion": "Publicación",
     "crearPublicacionAyuda": "Fotos para tu perfil",
-    "crearExperiencia": "Experiencia",
-    "crearExperienciaAyuda": "Una salida con fecha y cupos"
+    "crearExperiencia": "Salida",
+    "crearExperienciaAyuda": "Un plan con fecha y cupos"
   },
   "acceso": {
     "campos": {
@@ -121,7 +122,7 @@
     },
     "registro": {
       "titulo": "Crea tu cuenta",
-      "subtitulo": "Explora lugares, únete a experiencias y conversa con anfitriones locales.",
+      "subtitulo": "Súmate a salidas, conversa con quien las arma y no vayas solo.",
       "boton": "Crear cuenta",
       "yaTienes": "¿Ya tienes cuenta?",
       "ingresar": "Ingresar"
@@ -145,7 +146,7 @@
     "tuPerfil": "Tu perfil",
     "nombre": "Nombre",
     "bio": "Sobre ti",
-    "bioAyuda": "Lo ven los anfitriones cuando pides unirte a una experiencia.",
+    "bioAyuda": "Lo ven los anfitriones cuando pides sumarte a una salida.",
     "ciudad": "Ciudad donde vives",
     "idiomas": "Idiomas que hablas",
     "guardado": "Perfil actualizado.",
@@ -164,9 +165,9 @@
   },
   "lugares": {
     "titulo": "Lugares",
-    "subtitulo": "Lugares de Puno elegidos por nuestro equipo, con información práctica para visitarlos.",
+    "subtitulo": "Lugares de todo el Perú elegidos por nuestro equipo, con lo que necesitas saber para ir.",
     "buscar": "Buscar lugares",
-    "buscarPlaceholder": "Uros, Sillustani, Taquile…",
+    "buscarPlaceholder": "Machu Picchu, Colca, Huacachina…",
     "cercaDeMi": "Cerca de mí",
     "ubicacionDenegada": "No pudimos obtener tu ubicación. Revisa el permiso en tu navegador.",
     "vista": "Vista",
@@ -195,16 +196,16 @@
       "clima": "Clima",
       "consejos": "Consejos",
       "mapaDe": "Mapa de {nombre}",
-      "experiencias": "Experiencias aquí",
+      "experiencias": "Próximas salidas",
       "verTodas": "Ver todas",
-      "sinExperiencias": "Aún no hay experiencias programadas aquí",
-      "sinExperienciasAyuda": "Vuelve pronto: los anfitriones publican nuevas fechas cada semana.",
-      "anfitriones": "Anfitriones que conocen este lugar",
+      "sinExperiencias": "Aún no hay salidas programadas aquí",
+      "sinExperienciasAyuda": "Vuelve pronto: cada semana se arman salidas nuevas.",
+      "anfitriones": "Gente que va seguido",
       "verificado": "Verificado",
       "noEncontrado": "No encontramos este lugar",
       "volver": "Ver todos los lugares",
       "antesDeIr": "Antes de ir",
-      "conocenElLugar": "Conocen este lugar"
+      "conocenElLugar": "Van seguido"
     }
   },
   "ofertas": {
@@ -217,15 +218,15 @@
     },
     "explorar": {
       "titulo": "Explorar",
-      "subtitulo": "Experiencias próximas con anfitriones locales verificados.",
+      "subtitulo": "Salidas próximas: súmate solo, con un amigo o con tu grupo.",
       "lugar": "Lugar",
       "todosLosLugares": "Todos los lugares",
       "desde": "Desde",
       "hasta": "Hasta",
       "cercaDeMi": "Cerca de mí",
-      "sinOfertas": "Aún no hay experiencias programadas",
-      "sinOfertasAyuda": "Mientras tanto, descubre los lugares y a sus anfitriones.",
-      "sinResultados": "No hay experiencias con esos filtros",
+      "sinOfertas": "Aún no hay salidas programadas",
+      "sinOfertasAyuda": "Mientras tanto, mira los lugares y quién suele ir.",
+      "sinResultados": "No hay salidas con esos filtros",
       "sinResultadosAyuda": "Prueba con otras fechas u otro lugar.",
       "limpiar": "Quitar filtros"
     },
@@ -235,7 +236,7 @@
       "puntoEncuentro": "Punto de encuentro",
       "idiomas": "Idiomas",
       "queHaremos": "Qué haremos",
-      "conAnfitrion": "Con tu anfitrión",
+      "conAnfitrion": "Quién la arma",
       "promedio": "{n} de 5 estrellas",
       "resenas": "{n} reseñas",
       "nuevo": "Anfitrión nuevo",
@@ -245,32 +246,32 @@
       "cuposDe": "{libres} de {total} cupos libres",
       "personas": "¿Cuántas personas van?",
       "mensaje": "Mensaje para el anfitrión",
-      "mensajeAyuda": "Opcional. Cuéntale quiénes van o si tienen alguna necesidad.",
+      "mensajeAyuda": "Opcional. Preséntate y cuéntale con quién vas.",
       "quieroUnirme": "Quiero unirme",
-      "sinCobro": "No se cobra nada ahora. El precio es referencial y lo coordinas con el anfitrión.",
+      "sinCobro": "Aquí no se cobra nada. El costo es referencial (pasajes, entradas…) y lo coordinan entre ustedes.",
       "ingresaParaUnirte": "Ingresa para unirte",
       "enviada": "Solicitud enviada",
       "enviadaAyuda": "Te avisaremos cuando el anfitrión responda. Si te acepta, se abre un chat para coordinar.",
       "verMisPlanes": "Ver mis planes",
       "agotada": "Ya no quedan cupos para esta fecha.",
-      "finalizada": "Esta experiencia ya pasó.",
-      "cancelada": "El anfitrión canceló esta experiencia.",
-      "canceladaPor": "Experiencia cancelada: {motivo}",
-      "gestionar": "Gestionar mi oferta",
-      "noEncontrada": "No encontramos esta experiencia",
-      "verOtras": "Ver otras experiencias",
+      "finalizada": "Esta salida ya pasó.",
+      "cancelada": "El anfitrión canceló esta salida.",
+      "canceladaPor": "Salida cancelada: {motivo}",
+      "gestionar": "Gestionar mi salida",
+      "noEncontrada": "No encontramos esta salida",
+      "verOtras": "Ver otras salidas",
       "verificado": "Anfitrión verificado"
     },
     "formulario": {
-      "tituloNueva": "Nueva oferta",
+      "tituloNueva": "Nueva salida",
       "subtituloNueva": "Se guarda como borrador. La publicas cuando esté lista.",
       "lugar": "Lugar",
       "lugarAyuda": "Solo lugares del catálogo. ¿Falta alguno? Escríbenos.",
       "eligeLugar": "Elige un lugar",
       "titulo": "Título",
-      "tituloAyuda": "Corto y concreto: «Atardecer en los Uros con mi familia».",
+      "tituloAyuda": "Corto y concreto: «Domingo de caminata a Sillustani».",
       "descripcion": "Qué harán",
-      "descripcionAyuda": "Cuenta el recorrido, qué incluye y qué deben llevar.",
+      "descripcionAyuda": "Cuenta el plan: a dónde van, cómo llegan y qué deben llevar.",
       "inicio": "Fecha y hora de inicio",
       "inicioAyuda": "En hora local del lugar ({zona}). Al menos 2 horas desde ahora.",
       "inicioSinLugar": "Primero elige el lugar.",
@@ -278,19 +279,19 @@
       "unDia": "{n} día",
       "dias": "{n} días",
       "cupos": "Cupos",
-      "cuposAyuda": "Personas que puedes recibir (máximo 50).",
-      "precio": "Precio por persona (S/)",
-      "precioAyuda": "Referencial: 0 si es gratis. El pago se coordina contigo.",
+      "cuposAyuda": "Cuántas personas pueden sumarse (máximo 50).",
+      "precio": "Costo por persona (S/)",
+      "precioAyuda": "Lo que cuesta ir: pasaje, entradas, comida. 0 si es gratis. Se coordina contigo.",
       "puntoEncuentro": "Punto de encuentro",
       "puntoEncuentroAyuda": "Un lugar fácil de encontrar: «Puerto de Puno, muelle 3».",
-      "idiomas": "Idiomas de la experiencia",
+      "idiomas": "Idiomas de la salida",
       "crear": "Guardar borrador",
       "creada": "Borrador guardado. Agrega fotos y publícala.",
       "guardada": "Cambios guardados.",
       "errores": {
         "lugar": "Elige el lugar.",
         "titulo": "El título debe tener entre 5 y 120 caracteres.",
-        "descripcion": "Describe la experiencia en al menos 30 caracteres.",
+        "descripcion": "Describe la salida en al menos 30 caracteres.",
         "inicio": "Elige la fecha y la hora.",
         "cupos": "Entre 1 y 50 cupos.",
         "precio": "Escribe un precio de 0 o más.",
@@ -299,11 +300,11 @@
       }
     },
     "mias": {
-      "titulo": "Mis ofertas",
+      "titulo": "Mis salidas",
       "subtitulo": "Borradores, publicadas y pasadas.",
-      "nueva": "Nueva oferta",
-      "vacio": "Aún no tienes ofertas",
-      "vacioAyuda": "Crea tu primera experiencia: elige el lugar, la fecha y cuántas personas recibes."
+      "nueva": "Nueva salida",
+      "vacio": "Aún no tienes salidas",
+      "vacioAyuda": "Arma tu primera salida: elige el lugar, la fecha y cuántas personas pueden sumarse."
     },
     "gestionar": {
       "estados": {
@@ -314,24 +315,24 @@
       "finalizada": "Ya pasó",
       "reservados": "{n} de {total} cupos reservados",
       "publicar": "Publicar",
-      "publicada": "Oferta publicada. Ya aparece en Explorar.",
-      "cancelar": "Cancelar oferta",
-      "cancelarTitulo": "¿Cancelar esta oferta?",
-      "cancelarAviso": "Dejará de mostrarse a los viajeros.",
-      "cancelarAvisoReservas": "Hay {n} cupos reservados. Avisaremos a cada viajero con el motivo que escribas.",
+      "publicada": "Salida publicada. Ya aparece en Explorar.",
+      "cancelar": "Cancelar salida",
+      "cancelarTitulo": "¿Cancelar esta salida?",
+      "cancelarAviso": "Dejará de mostrarse a los demás.",
+      "cancelarAvisoReservas": "Hay {n} cupos reservados. Avisaremos a cada persona con el motivo que escribas.",
       "motivo": "Motivo",
-      "motivoAyuda": "Lo verán los viajeros que se habían unido.",
-      "confirmarCancelar": "Cancelar oferta",
-      "cancelada": "Oferta cancelada.",
+      "motivoAyuda": "Lo verán las personas que se habían sumado.",
+      "confirmarCancelar": "Cancelar salida",
+      "cancelada": "Salida cancelada.",
       "motivoCancelacion": "Motivo: {motivo}",
-      "verComoViajero": "Ver como viajero",
+      "verComoViajero": "Ver como la ven los demás",
       "verSolicitudes": "Ver solicitudes",
       "fotos": "Fotos",
-      "fotosAyuda": "Fotos reales de la experiencia. La primera es la portada.",
+      "fotosAyuda": "Fotos reales del lugar o de salidas anteriores. La primera es la portada.",
       "agregarFoto": "Agregar foto",
       "quitarFoto": "Quitar foto",
       "fotoMuyGrande": "La foto no puede pesar más de 8 MB.",
-      "editar": "Datos de la oferta"
+      "editar": "Datos de la salida"
     }
   },
   "anfitriones": {
@@ -339,18 +340,18 @@
     "publico": {
       "verificadoDesde": "Anfitrión verificado desde el {fecha}",
       "idiomas": "Habla",
-      "especialidades": "Especialidades",
+      "especialidades": "Le gusta",
       "lugares": "Lugares que conoce",
       "noEncontrado": "Este anfitrión no existe o ya no está disponible",
       "publicaciones": "publicaciones",
       "publicacion": "publicación",
-      "experiencias": "experiencias",
-      "experiencia": "experiencia",
+      "experiencias": "salidas",
+      "experiencia": "salida",
       "resenas": "reseñas",
       "resena": "reseña",
       "cifras": "En cifras",
       "mas": "más",
-      "verExperiencias": "Ver experiencias",
+      "verExperiencias": "Ver salidas",
       "compartir": "Compartir",
       "enlaceCopiado": "Enlace del perfil copiado.",
       "editarPerfil": "Editar perfil",
@@ -358,39 +359,39 @@
       "pestanas": {
         "etiqueta": "Contenido del perfil",
         "publicaciones": "Publicaciones",
-        "experiencias": "Experiencias",
+        "experiencias": "Salidas",
         "resenas": "Reseñas"
       },
-      "sinExperiencias": "No tiene experiencias programadas",
+      "sinExperiencias": "No tiene salidas programadas",
       "sinExperienciasAyuda": "Cuando publique una nueva salida, aparecerá aquí.",
-      "sinExperienciasPropio": "No tienes experiencias programadas",
-      "sinExperienciasPropioAyuda": "Publica una salida con fecha y cupos para que los viajeros se unan.",
-      "nuevaExperiencia": "Nueva experiencia"
+      "sinExperienciasPropio": "No tienes salidas programadas",
+      "sinExperienciasPropioAyuda": "Publica una salida con fecha y cupos para que otros se sumen.",
+      "nuevaExperiencia": "Nueva salida"
     },
     "panel": {
       "titulo": "Tu panel de anfitrión",
-      "subtitulo": "Tus experiencias, las personas que quieren unirse y tu perfil público.",
-      "nuevaOferta": "Nueva oferta",
+      "subtitulo": "Tus salidas, las personas que quieren sumarse y tu perfil público.",
+      "nuevaOferta": "Nueva salida",
       "solicitudes": "Solicitudes",
       "solicitudesAyuda": "Acepta o rechaza a quienes quieren unirse.",
       "pendientes": "{n} por responder",
       "unaPendiente": "1 por responder",
-      "ofertas": "Mis ofertas",
-      "ofertasAyuda": "Crea, publica y edita tus experiencias.",
+      "ofertas": "Mis salidas",
+      "ofertasAyuda": "Crea, publica y edita tus salidas.",
       "perfil": "Perfil de anfitrión",
       "perfilAyuda": "Tu presentación, idiomas y los lugares que conoces.",
-      "verPublico": "Ver mi perfil como lo ven los viajeros",
+      "verPublico": "Ver mi perfil como lo ven los demás",
       "nuevaPublicacion": "Nueva publicación",
       "publicaciones": "Publicaciones",
-      "publicacionesAyuda": "Fotos de tus grupos, recorridos y anuncios en tu perfil."
+      "publicacionesAyuda": "Fotos de tus salidas, tus grupos y anuncios en tu perfil."
     },
     "serAnfitrion": {
-      "titulo": "Comparte tu tierra como anfitrión",
-      "subtitulo": "Para que los viajeros confíen, verificamos la identidad de cada anfitrión.",
+      "titulo": "Arma salidas y suma gente",
+      "subtitulo": "Para que la gente se sume con confianza, verificamos la identidad de cada anfitrión.",
       "pasos": [
         "Envía la foto de tu DNI y una selfie sosteniéndolo.",
         "Nuestro equipo revisa tu solicitud, normalmente en 48 horas.",
-        "Con tu perfil verificado, publicas experiencias y recibes viajeros."
+        "Con tu perfil verificado, publicas tus salidas y la gente se suma."
       ]
     },
     "verificacion": {
@@ -400,10 +401,10 @@
       "selfie": "Selfie con tu DNI",
       "selfieAyuda": "Tu cara y el DNI en la misma foto.",
       "privacidad": "Solo nuestro equipo ve estas fotos, y las borramos 30 días después de revisar tu solicitud.",
-      "motivo": "Tu experiencia",
-      "motivoAyuda": "Solo la ve nuestro equipo: cuánto conoces la zona, si guías o recibes visitantes.",
+      "motivo": "¿Qué salidas quieres armar?",
+      "motivoAyuda": "Solo la ve nuestro equipo: a qué lugares sueles ir y con quién.",
       "presentacion": "Tu presentación",
-      "presentacionAyuda": "La verán los viajeros en tu perfil. Puedes cambiarla después.",
+      "presentacionAyuda": "La verán todos en tu perfil. Puedes cambiarla después.",
       "idiomas": "Idiomas que hablas",
       "enviar": "Enviar solicitud",
       "faltaDni": "Sube la foto de tu DNI.",
@@ -413,7 +414,7 @@
       "pendiente": "Estamos revisando tu solicitud",
       "pendienteAyuda": "La enviaste el {fecha}. Te avisaremos por correo y aquí mismo.",
       "aprobada": "¡Ya eres anfitrión verificado!",
-      "aprobadaAyuda": "Completa tu perfil y publica tu primera experiencia.",
+      "aprobadaAyuda": "Completa tu perfil y publica tu primera salida.",
       "irAlPanel": "Ir a mi panel",
       "rechazada": "No pudimos aprobar tu solicitud",
       "observacion": "Motivo: {observacion}",
@@ -421,14 +422,14 @@
     },
     "editar": {
       "titulo": "Perfil de anfitrión",
-      "subtitulo": "Es lo que ven los viajeros antes de unirse a tus experiencias.",
+      "subtitulo": "Es lo que ven los demás antes de sumarse a tus salidas.",
       "presentacion": "Presentación",
-      "presentacionAyuda": "Quién eres, de dónde eres y qué te gusta mostrar (de 30 a 1000 caracteres).",
+      "presentacionAyuda": "Quién eres, de dónde eres y a dónde te gusta ir (de 30 a 1000 caracteres).",
       "presentacionCorta": "Escribe al menos 30 caracteres.",
       "idiomas": "Idiomas que hablas",
       "faltaIdioma": "Elige al menos un idioma.",
-      "especialidades": "Especialidades",
-      "especialidadesAyuda": "Hasta {max}: textiles, pesca artesanal, cocina andina…",
+      "especialidades": "Lo que te gusta",
+      "especialidadesAyuda": "Hasta {max}: caminatas, fotografía, cocina…",
       "agregar": "Agregar",
       "quitar": "Quitar {nombre}",
       "lugares": "Lugares que conoces",
@@ -499,7 +500,7 @@
     "motivo": "Motivo: {motivo}",
     "bandeja": {
       "titulo": "Solicitudes",
-      "subtitulo": "Las personas que quieren unirse a tus experiencias.",
+      "subtitulo": "Las personas que quieren sumarse a tus salidas.",
       "pendientes": "Por responder",
       "confirmadas": "Confirmadas",
       "historial": "Historial",
@@ -513,24 +514,24 @@
       "motivoOpcional": "Motivo (opcional)",
       "escribir": "Escribir",
       "completar": "Marcar como completada",
-      "completada": "Experiencia completada. El viajero ya puede dejarte una reseña.",
+      "completada": "Salida completada. Ya pueden dejarte una reseña.",
       "vacio": {
         "pendientes": "No tienes solicitudes por responder",
-        "confirmadas": "Aún no tienes viajeros confirmados",
+        "confirmadas": "Aún no tienes personas confirmadas",
         "historial": "Aquí verás las solicitudes pasadas"
       }
     },
     "planes": {
       "titulo": "Mis planes",
-      "subtitulo": "Las experiencias a las que pediste unirte.",
+      "subtitulo": "Las salidas a las que pediste sumarte.",
       "proximos": "Próximos",
       "pasados": "Pasados",
       "ayuda": {
         "PENDIENTE": "El anfitrión aún no responde. Te avisaremos.",
         "ACEPTADA": "¡Vas! Coordina los detalles por mensajes.",
-        "RECHAZADA": "El anfitrión no pudo recibirte esta vez.",
+        "RECHAZADA": "El anfitrión no pudo sumarte esta vez.",
         "CANCELADA": "Esta solicitud se canceló.",
-        "COMPLETADA": "¿Qué tal te fue? Tu reseña ayuda a otros viajeros."
+        "COMPLETADA": "¿Qué tal te fue? Tu reseña ayuda a los demás."
       },
       "escribir": "Mensajes",
       "resenar": "Dejar reseña",
@@ -539,9 +540,9 @@
       "cancelarTitulo": "¿Cancelar tu solicitud?",
       "cancelarTexto": "Le avisaremos al anfitrión y tus cupos quedarán libres.",
       "vacioProximos": "Aún no tienes planes",
-      "vacioProximosAyuda": "Explora experiencias con anfitriones locales y únete a una.",
-      "vacioPasados": "Aquí verás tus experiencias pasadas",
-      "explorar": "Explorar experiencias"
+      "vacioProximosAyuda": "Explora salidas y súmate a una, solo o con tus amigos.",
+      "vacioPasados": "Aquí verás tus salidas pasadas",
+      "explorar": "Explorar salidas"
     }
   },
   "resenas": {
@@ -552,7 +553,7 @@
     "nResenas": "{n} reseñas",
     "estrellas": "{n} de 5 estrellas",
     "sinResenas": "Aún no tiene reseñas",
-    "sinResenasAyuda": "Las reseñas las dejan viajeros que ya vivieron una experiencia con este anfitrión.",
+    "sinResenasAyuda": "Las reseñas las dejan quienes ya fueron a una salida con este anfitrión.",
     "dialogoTitulo": "¿Cómo te fue con {nombre}?",
     "calificacion": "Tu calificación",
     "comentario": "Tu reseña",
@@ -564,7 +565,7 @@
     "reportar": "Reportar",
     "titulo": {
       "USUARIO": "Reportar a esta persona",
-      "OFERTA": "Reportar esta experiencia",
+      "OFERTA": "Reportar esta salida",
       "RESENA": "Reportar esta reseña",
       "MENSAJE": "Reportar este mensaje",
       "PUBLICACION": "Reportar esta publicación"
@@ -590,13 +591,13 @@
     "vacio": "No tienes avisos",
     "vacioAyuda": "Aquí te contaremos cuando respondan tus solicitudes o te escriban.",
     "tipos": {
-      "BIENVENIDA": "¡Bienvenido, {contexto}! Empieza por descubrir los lugares de Puno.",
-      "VERIFICACION_APROBADA": "Tu verificación fue aprobada. Ya puedes publicar experiencias.",
+      "BIENVENIDA": "¡Hola, {contexto}! Mira a dónde está yendo la gente y súmate.",
+      "VERIFICACION_APROBADA": "Tu verificación fue aprobada. Ya puedes publicar salidas.",
       "VERIFICACION_RECHAZADA": "No pudimos aprobar tu verificación. Revisa el motivo y vuelve a enviarla.",
       "SOLICITUD_RECIBIDA": "Alguien quiere unirse a «{contexto}».",
       "SOLICITUD_ACEPTADA": "¡Te aceptaron en «{contexto}»! Coordina por mensajes.",
       "SOLICITUD_RECHAZADA": "Tu solicitud para «{contexto}» no fue aceptada.",
-      "SOLICITUD_CANCELADA_POR_VIAJERO": "Un viajero canceló su lugar en «{contexto}».",
+      "SOLICITUD_CANCELADA_POR_VIAJERO": "Alguien canceló su lugar en «{contexto}».",
       "SOLICITUD_CANCELADA_POR_OFERTA": "Se canceló «{contexto}». Revisa el motivo en tus planes.",
       "SOLICITUD_COMPLETADA": "¿Qué tal «{contexto}»? Deja tu reseña.",
       "MENSAJE_NUEVO": "Tienes mensajes nuevos sobre «{contexto}».",
@@ -615,8 +616,8 @@
     "escribe": "Escribe un mensaje",
     "enviar": "Enviar",
     "vacio": "Aún no tienes conversaciones",
-    "vacioAyuda": "Se abre una cuando un anfitrión acepta tu solicitud (o cuando aceptas a un viajero).",
-    "explorar": "Explorar experiencias",
+    "vacioAyuda": "Se abre una cuando un anfitrión acepta tu solicitud (o cuando tú aceptas a alguien).",
+    "explorar": "Explorar salidas",
     "flotante": {
       "abrir": "Mostrar mensajes",
       "ocultar": "Ocultar mensajes",
@@ -663,11 +664,11 @@
       "reportesPendientes": "Reportes pendientes",
       "comunidad": "Comunidad y catálogo",
       "cuentas": "Cuentas",
-      "viajeros": "Viajeros",
+      "viajeros": "Miembros",
       "anfitriones": "Anfitriones",
       "admins": "Administradores",
       "lugaresPublicados": "Lugares publicados",
-      "ofertasProximas": "Experiencias próximas",
+      "ofertasProximas": "Salidas próximas",
       "conversaciones": "Conversaciones",
       "resenas": "Reseñas",
       "solicitudes": "Solicitudes",
@@ -694,7 +695,7 @@
       "verTodas": "Ver todas",
       "verTodos": "Ver todos",
       "comunidadAyuda": "Cuántas personas y contenidos hay hoy en la plataforma.",
-      "solicitudesAyuda": "Pedidos de viajeros para unirse a una experiencia, según en qué quedaron.",
+      "solicitudesAyuda": "Pedidos para sumarse a una salida, según en qué quedaron.",
       "sistemaAyuda": "Si algo aparece en rojo, la app no puede guardar datos o fotos.",
       "actividadAyuda": "Lo último que hizo el equipo. Cada acción queda registrada."
     },
@@ -725,7 +726,7 @@
         "CIUDAD_CREADA": "Creó una ciudad",
         "REPORTE_RESUELTO": "Resolvió un reporte",
         "REPORTE_DESCARTADO": "Descartó un reporte",
-        "OFERTA_CANCELADA_MODERACION": "Canceló una oferta por moderación"
+        "OFERTA_CANCELADA_MODERACION": "Canceló una salida por moderación"
       }
     },
     "verificaciones": {
@@ -746,7 +747,7 @@
       "ver": "Ver documento",
       "documentoNoDisponible": "No pudimos cargar el documento.",
       "documentosBorrados": "Los documentos ya se borraron por la política de retención (30 días).",
-      "motivo": "Su experiencia",
+      "motivo": "Qué salidas quiere armar",
       "presentacion": "Presentación pública",
       "idiomas": "Idiomas",
       "observacion": "Motivo del rechazo",
@@ -769,7 +770,7 @@
       },
       "tipos": {
         "USUARIO": "Persona",
-        "OFERTA": "Oferta",
+        "OFERTA": "Salida",
         "RESENA": "Reseña",
         "MENSAJE": "Mensaje",
         "PUBLICACION": "Publicación"
@@ -784,7 +785,7 @@
       "acciones": {
         "NINGUNA": "No hacer nada (descartar)",
         "OCULTAR_CONTENIDO": "Ocultar el contenido",
-        "CANCELAR_OFERTA": "Cancelar la oferta",
+        "CANCELAR_OFERTA": "Cancelar la salida",
         "SUSPENDER_CUENTA": "Suspender la cuenta del responsable"
       },
       "mismoObjetivo": "{n} reportes sobre lo mismo",
@@ -815,7 +816,7 @@
         "SUSPENDIDA": "Suspendida"
       },
       "nombresRoles": {
-        "VIAJERO": "Viajero",
+        "VIAJERO": "Miembro",
         "ANFITRION": "Anfitrión",
         "ADMIN": "Administrador"
       },
@@ -826,7 +827,7 @@
       "rolesGuardados": "Roles actualizados.",
       "suspender": "Suspender",
       "suspenderA": "Suspender a {nombre}",
-      "suspenderAviso": "No podrá ingresar, se cerrarán sus sesiones y sus ofertas dejarán de mostrarse.",
+      "suspenderAviso": "No podrá ingresar, se cerrarán sus sesiones y sus salidas dejarán de mostrarse.",
       "motivo": "Motivo",
       "motivoAyuda": "La persona lo verá al intentar ingresar.",
       "suspendida": "Cuenta suspendida.",
@@ -870,7 +871,7 @@
         "verPublico": "Ver página pública",
         "eliminar": "Eliminar",
         "eliminarTitulo": "¿Eliminar este lugar?",
-        "eliminarAviso": "Se borra del catálogo junto con sus fotos. Si tiene ofertas, el sistema no lo permitirá.",
+        "eliminarAviso": "Se borra del catálogo junto con sus fotos. Si tiene salidas, el sistema no lo permitirá.",
         "fotos": "Fotos",
         "fotosAyuda": "Fotos reales del lugar. La primera es la portada.",
         "portada": "Portada",
@@ -891,6 +892,361 @@
           "altitud": "Escribe solo números."
         }
       }
+    }
+  },
+  "portada": {
+    "meta": {
+      "titulo": "turismomach: encuentra con quién ir",
+      "descripcion": "La red social para no ir solo: súmate a salidas de gente verificada a lugares de todo el Perú, solo, con un amigo o en grupo. Únete gratis o mira sin cuenta."
+    },
+    "cabecera": {
+      "secciones": "Secciones",
+      "regiones": "Regiones",
+      "comoFunciona": "Cómo funciona",
+      "gente": "Gente",
+      "preguntas": "Preguntas",
+      "ingresar": "Ingresar",
+      "unete": "Únete",
+      "irAlInicio": "Ir al inicio"
+    },
+    "presentacion": {
+      "aviso": "Para que nadie vaya solo",
+      "tituloCompleto": "¿Quién va este finde? Encuentra con quién ir.",
+      "antes": "¿Quién va",
+      "despues": "este finde?",
+      "texto": "turismomach es la red social para no ir solo. Alguien arma una salida al lago, a un mirador o a una fiesta, y tú te sumas solo, con un amigo o con tu grupo. Conversan antes y se encuentran allá.",
+      "unete": "Únete gratis",
+      "explorar": "Explorar sin cuenta",
+      "anfitriones": "{n} anfitriones verificados",
+      "anfitrion": "1 anfitrión verificado",
+      "lugares": "y {n} lugares adonde ir",
+      "lugar": "y 1 lugar adonde ir",
+      "fichas": [
+        "Solo, con amigos o en grupo",
+        "Gente verificada",
+        "Conversa antes de ir"
+      ]
+    },
+    "cintas": {
+      "lugares": [
+        "Machu Picchu",
+        "Lago Titicaca",
+        "Cañón del Colca",
+        "Huacachina",
+        "Kuélap",
+        "Laguna 69",
+        "Paracas",
+        "Tambopata",
+        "Barranco",
+        "Vinicunca"
+      ],
+      "vivencias": [
+        "Nadie va solo",
+        "Súmate a un grupo",
+        "Rema al amanecer",
+        "Mira volar cóndores",
+        "Baila en la Candelaria",
+        "Un cebiche entre amigos",
+        "Camina entre nubes",
+        "Arma tu plan"
+      ]
+    },
+    "regiones": {
+      "titulo": "Un país, mil maneras de vivirlo",
+      "texto": "Costa, sierra y selva. Elige una región y mira a dónde está yendo la gente.",
+      "etiqueta": "Regiones del Perú",
+      "imperdibles": "Imperdibles",
+      "sabores": "Para probar",
+      "disponible": "Ya puedes explorarla",
+      "verLugares": "Ver lugares",
+      "pronto": "Muy pronto",
+      "prontoTexto": "Aún no hay salidas en {region}. ¿Eres de aquí? Arma la primera.",
+      "serAnfitrion": "Sé de los primeros",
+      "pausar": "Pausar el cambio de región",
+      "reanudar": "Reanudar el cambio de región",
+      "fotos": "Fotos",
+      "lista": {
+        "cusco": {
+          "nombre": "Cusco",
+          "enTitular": "a Cusco",
+          "lema": "El ombligo del mundo inca",
+          "texto": "Machu Picchu, el Valle Sagrado y la montaña de colores. Hay salidas casi todos los fines de semana: súmate a una.",
+          "imperdibles": [
+            "Machu Picchu",
+            "Vinicunca",
+            "Salineras de Maras",
+            "Valle Sagrado"
+          ],
+          "sabores": "Chiriuchu, cuy al horno y chicha de jora"
+        },
+        "puno": {
+          "nombre": "Puno",
+          "enTitular": "al Titicaca",
+          "lema": "Islas, tejidos y el lago navegable más alto del mundo",
+          "texto": "Duerme en una isla, aprende a tejer en Taquile y navega entre las islas de totora de los Uros.",
+          "imperdibles": [
+            "Isla Taquile",
+            "Islas de los Uros",
+            "Amantaní",
+            "Sillustani"
+          ],
+          "sabores": "Trucha del lago, quinua y chairo"
+        },
+        "arequipa": {
+          "nombre": "Arequipa",
+          "enTitular": "a Arequipa",
+          "lema": "La ciudad blanca y el vuelo del cóndor",
+          "texto": "Calles de sillar al pie del Misti y, a unas horas, el cañón del Colca, donde los cóndores planean sobre las terrazas.",
+          "imperdibles": [
+            "Cañón del Colca",
+            "Monasterio de Santa Catalina",
+            "Volcán Misti",
+            "Yanahuara"
+          ],
+          "sabores": "Rocoto relleno, adobo y queso helado"
+        },
+        "selva": {
+          "nombre": "Amazonía",
+          "enTitular": "a la Amazonía",
+          "lema": "Más de la mitad del Perú es selva",
+          "texto": "Ríos que reflejan el cielo, guacamayos en las collpas y noches llenas de sonidos. Mejor si vas con alguien que conoce el monte.",
+          "imperdibles": [
+            "Tambopata",
+            "Pacaya Samiria",
+            "Manu",
+            "Iquitos"
+          ],
+          "sabores": "Juane, tacacho con cecina y camu camu"
+        },
+        "ancash": {
+          "nombre": "Áncash",
+          "enTitular": "a Huaraz",
+          "lema": "Lagunas turquesa bajo la cordillera Blanca",
+          "texto": "Caminatas hacia lagunas de un color imposible, con el Huascarán, la montaña más alta del Perú, siempre a la vista.",
+          "imperdibles": [
+            "Laguna 69",
+            "Laguna Parón",
+            "Huascarán",
+            "Chavín de Huántar"
+          ],
+          "sabores": "Pachamanca y picante de cuy"
+        },
+        "ica": {
+          "nombre": "Ica",
+          "enTitular": "al desierto",
+          "lema": "Dunas, un oasis y el mar del Pacífico",
+          "texto": "Tabla en las dunas de Huacachina, lobos marinos en las islas Ballestas y las líneas de Nasca vistas desde el aire.",
+          "imperdibles": [
+            "Huacachina",
+            "Reserva de Paracas",
+            "Islas Ballestas",
+            "Líneas de Nasca"
+          ],
+          "sabores": "Tejas, pisco y carapulcra con sopa seca"
+        },
+        "lima": {
+          "nombre": "Lima",
+          "enTitular": "a Lima",
+          "lema": "La capital de la cocina peruana",
+          "texto": "Ceviche frente al mar, murales en Barranco y atardeceres desde los acantilados de la Costa Verde.",
+          "imperdibles": [
+            "Barranco",
+            "Centro Histórico",
+            "Costa Verde",
+            "Pachacámac"
+          ],
+          "sabores": "Ceviche, anticuchos y suspiro a la limeña"
+        },
+        "amazonas": {
+          "nombre": "Amazonas",
+          "enTitular": "a Kuélap",
+          "lema": "La fortaleza entre las nubes",
+          "texto": "Kuélap en lo alto de la montaña y Gocta, una de las cataratas más altas del mundo, entre bosques de neblina.",
+          "imperdibles": [
+            "Kuélap",
+            "Catarata de Gocta",
+            "Sarcófagos de Karajía",
+            "Chachapoyas"
+          ],
+          "sabores": "Purtumute y juane de yuca"
+        }
+      }
+    },
+    "credito": "Foto: {autor}, {licencia}",
+    "comoFunciona": {
+      "titulo": "Así se arma el plan",
+      "texto": "De ver una salida a encontrarte con el grupo, en tres pasos.",
+      "pasos": [
+        {
+          "titulo": "Elige a dónde ir",
+          "texto": "Lugares de todo el Perú con fotos reales, su altitud y la gente que va seguido."
+        },
+        {
+          "titulo": "Súmate a una salida",
+          "texto": "Mira quién la arma, sus fotos y lo que cuentan otros. Te sumas solo o con tus amigos, y te responde."
+        },
+        {
+          "titulo": "Conversen y vayan",
+          "texto": "Si te acepta, se abre un chat para acordar el punto de encuentro. A la vuelta, cuentas cómo te fue."
+        }
+      ],
+      "telefono": {
+        "lugares": "Lugares",
+        "cerca": "Para descubrir",
+        "quieroIr": "Quiero ir",
+        "cupos": "{n} cupos libres",
+        "mensajes": [
+          "¡Hola! Ya estás en el grupo del sábado. Vamos cinco.",
+          "¡Genial! ¿Dónde nos encontramos?",
+          "En la plaza, a las 7:30 a. m. Trae abrigo y bloqueador.",
+          "¡Ahí estaré! Voy con una amiga."
+        ],
+        "escribe": "Escribe un mensaje",
+        "enLinea": "En línea"
+      }
+    },
+    "gente": {
+      "titulo": "La gente es el plan",
+      "texto": "Gente verificada que arma salidas a los lugares que más le gustan. Estos son algunos de los que ya están aquí.",
+      "verificado": "Verificado",
+      "verPerfil": "Ver el perfil de {nombre}",
+      "error": "No pudimos cargar a la gente. Intenta de nuevo en un rato.",
+      "vacio": "Muy pronto conocerás a nuestros primeros anfitriones.",
+      "tuTurno": {
+        "titulo": "¿Y tú?",
+        "texto": "¿Siempre tienes un plan? Invita a más gente.",
+        "boton": "Quiero ser anfitrión"
+      }
+    },
+    "experiencias": {
+      "titulo": "Salidas con fecha",
+      "texto": "Con cupos libres y armadas por gente verificada. Súmate solo o con tu grupo.",
+      "verTodas": "Ver todas",
+      "vacio": "Pronto habrá nuevas salidas. Mientras tanto, conoce los lugares.",
+      "error": "No pudimos cargar las salidas."
+    },
+    "confianza": {
+      "titulo": "Ir con gente nueva pide confianza",
+      "texto": "Por eso cuidamos cada parte del camino:",
+      "cifras": {
+        "anfitriones": "anfitriones verificados",
+        "lugares": "lugares elegidos",
+        "salidas": "salidas próximas"
+      },
+      "puntos": [
+        {
+          "titulo": "Anfitriones verificados",
+          "texto": "Nuestro equipo revisa el DNI y una selfie de cada anfitrión antes de que pueda publicar. Lo ves en su insignia."
+        },
+        {
+          "titulo": "Lugares elegidos a mano",
+          "texto": "El catálogo lo arma nuestro equipo: lugares reales, con su altitud, ubicación y fotos."
+        },
+        {
+          "titulo": "Reseñas de quienes fueron",
+          "texto": "Solo puede reseñar quien completó la salida con ese anfitrión."
+        },
+        {
+          "titulo": "Conversas antes de ir",
+          "texto": "Cuando el anfitrión te acepta, se abre un chat para coordinar todo sin dar tu número."
+        },
+        {
+          "titulo": "Costos claros",
+          "texto": "Ves cuánto cuesta ir antes de sumarte, y lo acuerdan directo entre ustedes."
+        },
+        {
+          "titulo": "Reportar es fácil",
+          "texto": "Si algo no está bien, lo reportas desde ahí mismo y nuestro equipo lo revisa."
+        }
+      ]
+    },
+    "serAnfitrion": {
+      "titulo": "¿Siempre tienes un plan? Invita a más gente.",
+      "texto": "¿Vas al lago el domingo, subes a un mirador o no te pierdes la fiesta del pueblo? Publícalo como salida y suma gente: uno, dos o un grupo entero. Subes fotos y conversas con quienes se unen.",
+      "pasos": [
+        {
+          "titulo": "Crea tu cuenta",
+          "texto": "Es gratis, con tu correo."
+        },
+        {
+          "titulo": "Verifica tu identidad",
+          "texto": "Envías tu DNI y una selfie; nuestro equipo los revisa."
+        },
+        {
+          "titulo": "Publica tu primera salida",
+          "texto": "Con fecha, cupos y cuánto cuesta ir."
+        }
+      ],
+      "boton": "Quiero ser anfitrión",
+      "etiquetas": [
+        "Tu caminata",
+        "Tu fiesta",
+        "Tu mirador",
+        "Tu paseo",
+        "Tu ruta"
+      ],
+      "foto": "Atardecer desde el Apu Pachatata, en la isla Amantaní",
+      "dondeEs": "Isla Amantaní, Puno"
+    },
+    "preguntas": {
+      "titulo": "Preguntas frecuentes",
+      "lista": [
+        {
+          "pregunta": "¿Es solo para turistas?",
+          "respuesta": "No. Es para cualquiera que no quiera ir solo. Si vives en Puno y quieres ir a Sillustani el sábado, buscas quién va o armas tu propia salida."
+        },
+        {
+          "pregunta": "¿Quien arma la salida es un guía?",
+          "respuesta": "No necesariamente. Es alguien que va igual y prefiere ir en grupo: puede saber mucho del lugar o solo conocer el camino. Lo que sí revisamos es su identidad."
+        },
+        {
+          "pregunta": "¿Puedo ir con mis amigos?",
+          "respuesta": "Sí. Al sumarte eliges cuántas personas van: solo tú, con un amigo o con tu grupo, mientras haya cupos."
+        },
+        {
+          "pregunta": "¿En qué partes del Perú está turismomach?",
+          "respuesta": "Empezamos en Puno y ya hay salidas en Cusco, Arequipa, la Amazonía y más. Si tu región aún no está, puedes armar las primeras."
+        },
+        {
+          "pregunta": "¿Cuánto cuesta?",
+          "respuesta": "Usar turismomach es gratis. Cada salida muestra cuánto cuesta ir (pasajes, entradas, comida) y eso lo acuerdan entre ustedes."
+        },
+        {
+          "pregunta": "¿Necesito una cuenta para mirar?",
+          "respuesta": "No. Puedes ver lugares, salidas y perfiles sin cuenta. La necesitas para sumarte, conversar o dejar una reseña."
+        },
+        {
+          "pregunta": "¿Cómo sé que es alguien de confianza?",
+          "respuesta": "Quien arma salidas pasó una verificación de identidad (DNI y selfie) que revisa nuestro equipo. En su perfil ves sus fotos, sus salidas y las reseñas de quienes ya fueron."
+        },
+        {
+          "pregunta": "Quiero armar salidas, ¿qué necesito?",
+          "respuesta": "Una cuenta, tu DNI y una selfie. Envías tu solicitud desde la app y, cuando nuestro equipo la aprueba, ya puedes publicar salidas y fotos."
+        },
+        {
+          "pregunta": "¿En qué idiomas está?",
+          "respuesta": "En español e inglés. Cada anfitrión indica en su perfil los idiomas que habla."
+        }
+      ]
+    },
+    "cierre": {
+      "titulo": "¿Vamos?",
+      "texto": "Únete gratis y encuentra con quién ir este fin de semana."
+    },
+    "pie": {
+      "lema": "La red social para no ir solo por el Perú.",
+      "explora": "Explora",
+      "comunidad": "Comunidad",
+      "inicio": "Inicio",
+      "lugares": "Lugares",
+      "experiencias": "Salidas",
+      "serAnfitrion": "Ser anfitrión",
+      "ingresar": "Ingresar",
+      "unete": "Únete",
+      "otroIdioma": "English",
+      "otroIdiomaEtiqueta": "Ver la portada en inglés",
+      "hecho": "Hecho en el Perú.",
+      "creditos": "Fotos de Wikimedia Commons"
     }
   }
 }

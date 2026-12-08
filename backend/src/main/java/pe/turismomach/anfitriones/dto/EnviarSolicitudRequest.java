@@ -17,7 +17,7 @@ import java.util.List;
 public record EnviarSolicitudRequest(
         @NotNull(message = "Sube la foto de tu DNI.") MultipartFile dni,
         @NotNull(message = "Sube una selfie sosteniendo tu DNI.") MultipartFile selfie,
-        @NotBlank(message = "Cuéntanos tu experiencia.") @Size(min = 30, max = 1000, message = "Escribe entre 30 y 1000 caracteres.") String motivo,
+        @NotBlank(message = "Cuéntanos qué salidas quieres armar.") @Size(min = 30, max = 1000, message = "Escribe entre 30 y 1000 caracteres.") String motivo,
         @NotBlank(message = "Escribe tu presentación.") @Size(min = 30, max = 1000, message = "Escribe entre 30 y 1000 caracteres.") String presentacion,
         @NotEmpty(message = "Elige al menos un idioma.") List<String> idiomas
 ) {}

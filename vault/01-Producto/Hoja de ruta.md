@@ -119,6 +119,7 @@ Backend Spring Boot 4.2 + Modulith, frontend Next 16 (es/en), PostgreSQL 17 + Po
 **Hecho cuando:** un viajero reseña al anfitrión y el admin puede atender un reporte de punta a punta.
 
 ## Paso 8: Pulido para lanzar
+- ✅ Portada para quien llega por primera vez, adelantada a pedido del usuario el 2026-12-07 ([[ADR-0011 Portada en la raíz y el inicio en su propia ruta]]). Al hacer las páginas legales, enlazarlas desde su pie.
 - Diseño final de pantallas (prototipo previo), versión móvil impecable y accesibilidad.
 - Rendimiento: imágenes optimizadas, sin consultas N+1 y presupuesto de consultas por endpoint.
 - SEO: sitemap e imágenes para compartir en redes. Traducción completa al inglés.

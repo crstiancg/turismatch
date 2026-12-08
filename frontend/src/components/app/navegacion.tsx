@@ -47,7 +47,7 @@ function useItems(textos: Textos) {
   // El anfitrión elige qué crear en un menú; los demás van a "Ser anfitrión".
   const crear = ruta("/anfitrion");
   const items: Item[] = [
-    { href: ruta(""), texto: textos.inicio, icono: "inicio", exacto: true, ver: true },
+    { href: ruta("/inicio"), texto: textos.inicio, icono: "inicio", exacto: true, ver: true },
     { href: ruta("/ofertas"), texto: textos.explorar, icono: "explorar", ver: true },
     { href: ruta("/lugares"), texto: textos.lugares, icono: "lugares", ver: true },
     { href: ruta("/mensajes"), texto: textos.mensajes, icono: "mensajes", contador: mensajes, ver: autenticado && tienePermiso(cuenta, "chat:usar") },
@@ -86,7 +86,7 @@ export function BarraLateral({ textos }: { textos: Textos }) {
 
   return (
     <aside className="sticky top-0 hidden h-dvh w-[4.75rem] shrink-0 flex-col border-r border-linea px-3 py-6 lg:flex xl:w-64">
-      <Link href={ruta("")} className="mb-8 flex h-10 items-center px-2.5" aria-label="turismomach">
+      <Link href={ruta("/inicio")} className="mb-8 flex h-10 items-center px-2.5" aria-label="turismomach">
         <Marca compacta className="xl:hidden" />
         <Marca className="hidden xl:inline-flex" />
       </Link>
@@ -204,7 +204,7 @@ export function CabeceraMovil({ textos }: { textos: Textos }) {
   const { estado, cuenta, avisos, mensajes, esAdmin } = useItems(textos);
   return (
     <header className="sticky top-0 z-40 flex h-14 items-center gap-1 border-b border-linea bg-fondo/90 px-4 backdrop-blur-xl lg:hidden">
-      <Link href={ruta("")} className="mr-auto" aria-label="turismomach">
+      <Link href={ruta("/inicio")} className="mr-auto" aria-label="turismomach">
         <Marca />
       </Link>
       <BotonTema textos={textos} />
@@ -241,7 +241,7 @@ export function PestanasMovil({ textos }: { textos: Textos }) {
   const activo = useActivo();
   const { estado, cuenta, crear, esAnfitrion } = useItems(textos);
   const pestanas: { href: string; texto: string; icono: NombreIcono; exacto?: boolean }[] = [
-    { href: ruta(""), texto: textos.inicio, icono: "inicio", exacto: true },
+    { href: ruta("/inicio"), texto: textos.inicio, icono: "inicio", exacto: true },
     { href: ruta("/lugares"), texto: textos.lugares, icono: "lugares" },
     { href: crear, texto: textos.crear, icono: "crear" },
     { href: ruta("/planes"), texto: textos.planes, icono: "planes" },

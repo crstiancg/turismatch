@@ -17,13 +17,15 @@ export function Chakana({ className }: { className?: string }) {
 }
 
 /** Logotipo: la chakana y el nombre. `compacta` deja solo la chakana (barra lateral angosta). */
-export function Marca({ compacta = false, className }: { compacta?: boolean; className?: string }) {
+export function Marca({ compacta = false, sobreColor = false, className }: { compacta?: boolean; sobreColor?: boolean; className?: string }) {
+  // Sobre el morado de la marca (portada): chakana y "mach" en el amarillo del inti, "turismo" en blanco.
+  const resalte = sobreColor ? "text-inti-400 dark:text-inti-400" : "text-lago-500 dark:text-lago-400";
   return (
     <span className={cn("inline-flex items-center gap-2.5", className)}>
-      <Chakana />
+      <Chakana className={cn(sobreColor && resalte)} />
       {!compacta && (
-        <span className="text-xl font-bold tracking-[-0.03em] text-tinta font-stretch-[115%]">
-          turismo<span className="text-lago-500 dark:text-lago-400">mach</span>
+        <span className={cn("text-xl font-bold tracking-[-0.03em] font-stretch-[115%]", sobreColor ? "text-white" : "text-tinta")}>
+          turismo<span className={resalte}>mach</span>
         </span>
       )}
     </span>

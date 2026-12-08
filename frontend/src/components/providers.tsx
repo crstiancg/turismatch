@@ -7,6 +7,7 @@ import { ProveedorApp } from "@/components/app/contexto";
 import type { Idioma } from "@/i18n/config";
 import type { Diccionario } from "@/i18n/diccionarios";
 import { renovarSesion } from "@/lib/api/cliente";
+import { recordarQueConoce } from "@/lib/portada";
 import { useSesion } from "@/lib/sesion/almacen";
 
 let queryClientNavegador: QueryClient | undefined;
@@ -20,12 +21,18 @@ function obtenerQueryClient() {
   return queryClientNavegador;
 }
 
-/** Al abrir la app se intenta recuperar la sesión con la cookie; al cerrarla se borra la caché. */
+/**
+ * Al abrir la app se intenta recuperar la sesión con la cookie; al cerrarla se borra la caché.
+ * Con sesión, el navegador queda marcado como "ya conoce turismomach": la próxima vez entra directo al inicio, sin la portada.
+ */
 function CicloDeSesion({ queryClient }: { queryClient: QueryClient }) {
   const estado = useSesion((s) => s.estado);
   useEffect(() => {
     void renovarSesion();
   }, []);
+  useEffect(() => {
+    if (estado === "autenticado") recordarQueConoce();
+  }, [estado]);
   useEffect(() => {
     if (estado === "anonimo") queryClient.removeQueries({ predicate: (q) => q.queryKey[0] !== "publico" });
   }, [estado, queryClient]);

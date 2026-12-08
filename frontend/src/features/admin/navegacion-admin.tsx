@@ -84,7 +84,7 @@ export function BarraAdmin({ textos }: { textos: Textos }) {
             <span className="min-w-0 truncate text-sm font-medium">{cuenta.nombre}</span>
           </div>
         )}
-        <Link href={ruta("")} className="flex items-center gap-2 rounded-xl px-3 py-2 text-sm text-tinta-suave hover:bg-fondo/60 hover:text-tinta">
+        <Link href={ruta("/inicio")} className="flex items-center gap-2 rounded-xl px-3 py-2 text-sm text-tinta-suave hover:bg-fondo/60 hover:text-tinta">
           <ArrowLeft aria-hidden className="size-4" />
           {textos.volver}
         </Link>
@@ -106,7 +106,7 @@ export function CabeceraAdmin({ textos }: { textos: Textos }) {
           <Marca />
           <EtiquetaAdmin texto={textos.etiquetaCorta} />
         </Link>
-        <Link href={ruta("")} className="flex items-center gap-1.5 text-sm text-tinta-suave">
+        <Link href={ruta("/inicio")} className="flex items-center gap-1.5 text-sm text-tinta-suave">
           <ArrowLeft aria-hidden className="size-4" />
           {textos.volverCorto}
         </Link>

@@ -37,6 +37,7 @@ Mapa del vault. Toda sesión de trabajo empieza aquí.
 | [[solicitudes]] | por probar | Viajero pide unirse a una oferta; control de cupos |
 | [[chat]] | por probar | Conversaciones viajero ↔ anfitrión en tiempo real |
 | [[resenas]] | por probar | Calificaciones después de una experiencia |
+| [[publicaciones]] | por probar | Fotos del anfitrión en su perfil, como en Instagram |
 | [[moderacion]] | por probar | Reportes y acciones del admin |
 | [[notificaciones]] | por probar | Correos y avisos a partir de eventos |
 | [[sistema]] | por probar | Estado de la API (paso 0) y tablero del admin (paso 7) |

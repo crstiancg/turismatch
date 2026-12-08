@@ -47,7 +47,7 @@ public class OfertasService {
     private final VistaOfertas vista;
     private final ApplicationEventPublisher eventos;
 
-    public record Busqueda(String lugar, Instant desde, Instant hasta, Double lat, Double lng, Double radioKm) {}
+    public record Busqueda(String lugar, UUID anfitrion, Instant desde, Instant hasta, Double lat, Double lng, Double radioKm) {}
 
     // ───────────── Catálogo público ─────────────
 
@@ -63,6 +63,7 @@ public class OfertasService {
             UUID lugarId = lugares.idPorSlug(b.lugar()).orElseThrow(() -> AppException.notFound("No encontramos ese lugar."));
             filtros.add((r, q, cb) -> cb.equal(r.get("lugarId"), lugarId));
         }
+        if (b.anfitrion() != null) filtros.add((r, q, cb) -> cb.equal(r.get("anfitrionId"), b.anfitrion()));
         if ((b.lat() == null) != (b.lng() == null)) throw AppException.badRequest("Para buscar cerca envía latitud y longitud.");
         if (b.lat() != null) {
             List<UUID> cerca = lugares.idsCerca(b.lat(), b.lng(), b.radioKm() == null ? 50 : Math.clamp(b.radioKm(), 1, 500));

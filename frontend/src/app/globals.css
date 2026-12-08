@@ -1,29 +1,56 @@
 @import "tailwindcss";
 
 /*
- * Tokens de diseño de turismomach: moderno y serio, sin degradados.
- * - Base monocroma: tinta casi negra sobre blanco (o al revés en modo oscuro).
- * - lago: azul ultramar del Titicaca, para acciones, enlaces, foco y lo activo.
- * - acento: cochinilla, el rojo de los tejidos andinos. Escaso: contadores, avisos y detalles.
+ * Tokens de diseño de turismomach: moderno, nítido y sin degradados.
+ * - Base neutra: casi negro (#09090b) sobre blanco, o al revés en modo oscuro.
+ * - lago: azul ultramar eléctrico del Titicaca, para acciones, enlaces, foco y lo activo.
+ * - acento: cochinilla, el rojo de los tejidos andinos. Escaso: contadores, avisos y lo nuevo.
+ * - inti: el ámbar del sol del altiplano. Solo para estrellas y valoraciones.
  * Úsalos por nombre (bg-lago-500, text-tinta-suave…), nunca con colores sueltos.
  */
 @theme {
-  --font-sans: var(--font-instrument-sans);
+  --font-sans: var(--font-mona-sans);
   --font-mono: var(--font-geist-mono);
 
-  --color-lago-50: #eef1fe;
-  --color-lago-100: #dce2fe;
-  --color-lago-400: #8196ff;
-  --color-lago-500: #2b45d9;
-  --color-lago-600: #2236b3;
-  --color-lago-700: #1a2a8a;
+  --color-lago-50: #eef0ff;
+  --color-lago-100: #dfe3ff;
+  --color-lago-400: #8b9bff;
+  --color-lago-500: #3348ff;
+  --color-lago-600: #2a3ce0;
+  --color-lago-700: #1f2cb0;
 
-  --color-acento-100: #fce7ef;
-  --color-acento-500: #c21a55;
-  --color-acento-600: #9c1244;
+  --color-acento-100: #ffe4ec;
+  --color-acento-500: #e11d5c;
+  --color-acento-600: #be124a;
 
-  --color-exito: #127a55;
-  --color-error: #d12b1f;
+  --color-inti-400: #ffc53d;
+  --color-inti-500: #ffb224;
+  --color-inti-600: #b86e00;
+
+  --color-exito: #12805a;
+  --color-error: #dc2626;
+
+  /* Curvas: "resorte" para lo que responde a un toque, "salida" para lo que aparece. */
+  --ease-resorte: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease-salida: cubic-bezier(0.16, 1, 0.3, 1);
+
+  --animate-pop: pop 420ms var(--ease-resorte);
+  --animate-aparecer: aparecer 600ms var(--ease-salida) both;
+  --animate-latido: latido 2s ease-in-out infinite;
+
+  @keyframes pop {
+    0% { transform: scale(0.82); }
+    55% { transform: scale(1.12); }
+    100% { transform: scale(1); }
+  }
+  @keyframes aparecer {
+    from { opacity: 0; transform: translateY(14px); }
+    to { opacity: 1; transform: none; }
+  }
+  @keyframes latido {
+    0%, 100% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.35); opacity: 0.55; }
+  }
 }
 
 /* Colores que cambian con el modo claro/oscuro. */
@@ -31,20 +58,54 @@
   /* Barras de desplazamiento y controles nativos en el modo del sistema (sin esto, blancos en oscuro). */
   color-scheme: light dark;
   --fondo: #ffffff;
-  --superficie: #f4f5f7;
-  --tinta: #0b0d12;
-  --tinta-suave: #5b606b;
-  --linea: #e6e7eb;
+  --superficie: #f4f4f5;
+  --tinta: #09090b;
+  --tinta-suave: #71717a;
+  --linea: #e9e9ec;
 }
 
+/*
+ * Tema: sin elección sigue al sistema; `data-tema="claro"` u `"oscuro"` en <html> lo fija (ver `lib/tema.ts`,
+ * y el script del layout raíz que lo aplica antes de pintar para que no parpadee).
+ */
 @media (prefers-color-scheme: dark) {
-  :root {
-    --fondo: #0a0b0e;
-    --superficie: #15171c;
-    --tinta: #eef0f4;
-    --tinta-suave: #959ba8;
-    --linea: #24272e;
+  :root:not([data-tema="claro"]) {
+    --fondo: #09090b;
+    --superficie: #151518;
+    --tinta: #fafafa;
+    --tinta-suave: #a1a1aa;
+    --linea: #232327;
   }
+}
+:root[data-tema="oscuro"] {
+  color-scheme: dark;
+  --fondo: #09090b;
+  --superficie: #151518;
+  --tinta: #fafafa;
+  --tinta-suave: #a1a1aa;
+  --linea: #232327;
+}
+:root[data-tema="claro"] {
+  color-scheme: light;
+}
+
+/* `dark:` de Tailwind obedece al tema elegido y, si no hay elección, al sistema. */
+@custom-variant dark {
+  &:where([data-tema="oscuro"], [data-tema="oscuro"] *) {
+    @slot;
+  }
+  @media (prefers-color-scheme: dark) {
+    &:where(:root:not([data-tema="claro"]), :root:not([data-tema="claro"]) *) {
+      @slot;
+    }
+  }
+}
+
+/* Cambio de tema: el nuevo se revela en un círculo desde el botón (la animación la pone `lib/tema.ts`). */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
 }
 
 @theme inline {
@@ -58,6 +119,56 @@
 body {
   background: var(--fondo);
   color: var(--tinta);
+  font-feature-settings: "ss01", "cv11";
+}
+
+::selection {
+  background: var(--color-lago-500);
+  color: #fff;
+}
+
+/* Las fotos entran suaves cuando terminan de cargar (ver `FotoSuave`), no de golpe. */
+img[data-foto] {
+  opacity: 0;
+  transform: scale(1.025);
+  transition:
+    opacity 500ms var(--ease-salida),
+    transform 900ms var(--ease-salida),
+    scale 700ms var(--ease-salida);
+}
+img[data-foto][data-cargada] {
+  opacity: 1;
+  transform: none;
+}
+
+/* Transición entre páginas (React ViewTransition con la clase "pagina"). */
+::view-transition-old(.pagina) {
+  animation: 140ms ease-out both salir-pagina;
+}
+::view-transition-new(.pagina) {
+  animation: 360ms var(--ease-salida) 60ms both entrar-pagina;
+}
+@keyframes salir-pagina {
+  to { opacity: 0; }
+}
+@keyframes entrar-pagina {
+  from { opacity: 0; transform: translateY(10px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 1ms !important;
+  }
 }
 
 /* Etiqueta dentro de los popups del mapa (MapLibre crea ese DOM fuera de React). */

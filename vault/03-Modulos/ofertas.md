@@ -26,7 +26,7 @@ Lo que un anfitrión verificado propone en un lugar: fecha y hora, duración, cu
 
 ## API (endpoints)
 Públicos:
-- `GET /api/ofertas?lugar(slug)&desde&hasta&lat&lng&radioKm&pagina&tamano`: solo publicadas que no empezaron, por fecha
+- `GET /api/ofertas?lugar(slug)&anfitrion(id)&desde&hasta&lat&lng&radioKm&pagina&tamano`: solo publicadas que no empezaron, por fecha. `anfitrion` lo usa la pestaña Experiencias del perfil.
 - `GET /api/ofertas/{id}`: publicadas y canceladas; un borrador solo lo ve su anfitrión
 
 Anfitrión (`oferta:publicar`; solo las propias):
@@ -74,3 +74,4 @@ Anfitrión (`oferta:publicar`; solo las propias):
 - 2026-12-07: la publicación del feed pasa a ser un plan con fecha (bloque de fecha, título serif, foto 3:2, datos en mono) para no parecer Instagram
 - 2026-12-07: se probó el feed como agenda por días y se descartó
 - 2026-12-07: el usuario rechazó también la versión editorial; la publicación vuelve a la original (anfitrión arriba, foto vertical 4:5)
+- 2026-12-07: filtro `anfitrion` en la búsqueda (pestaña Experiencias del perfil del anfitrión)

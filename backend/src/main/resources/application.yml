@@ -32,7 +32,8 @@ spring:
   servlet:
     multipart:
       max-file-size: 10MB
-      max-request-size: 12MB
+      # Una publicación lleva hasta 10 fotos en un solo envío (el navegador las reduce antes: ~0.5 MB cada una).
+      max-request-size: 25MB
 
 server:
   port: ${SERVER_PORT:8080}

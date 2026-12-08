@@ -9,7 +9,13 @@ export default async function Anfitrion() {
   return (
     <Contenedor>
       <Suspense fallback={<Cargando texto={t.comun.cargando} />}>
-        <PerfilAnfitrion textos={t.anfitriones} textosResenas={t.resenas} textosReportes={t.reportes} />
+        <PerfilAnfitrion
+          textos={t.anfitriones}
+          textosPublicaciones={t.publicaciones}
+          textosResenas={t.resenas}
+          textosReportes={t.reportes}
+          textosTarjeta={t.ofertas.tarjeta}
+        />
       </Suspense>
     </Contenedor>
   );

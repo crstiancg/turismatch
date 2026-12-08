@@ -16,6 +16,7 @@ import pe.turismomach.demo.ContenidoDemo.Anfitrion;
 import pe.turismomach.demo.ContenidoDemo.Archivo;
 import pe.turismomach.demo.ContenidoDemo.Foto;
 import pe.turismomach.demo.ContenidoDemo.Oferta;
+import pe.turismomach.demo.ContenidoDemo.PublicacionDemo;
 import tools.jackson.core.type.TypeReference;
 import tools.jackson.databind.json.JsonMapper;
 
@@ -32,6 +33,7 @@ import java.time.LocalDate;
 import java.time.ZoneId;
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.UUID;
@@ -43,6 +45,7 @@ import java.util.UUID;
  *   <li>Personas, experiencias pasadas y futuras, solicitudes, chats, reseñas, avisos, verificaciones
  *       pendientes y un reporte (solo si no existen; la marca es la cuenta {@code rosa@demo…}).</li>
  *   <li>Si con el tiempo quedan pocas experiencias futuras, programa más.</li>
+ *   <li>Publicaciones en el perfil de los anfitriones (solo si aún no hay ninguna).</li>
  * </ol>
  * Las cuentas demo usan la misma contraseña que el ADMIN inicial. Para recargar todo desde cero,
  * ver la nota del vault {@code 03-Modulos/demo.md}.
@@ -101,8 +104,9 @@ class DatosDemo implements ApplicationRunner {
                 return true;
             }));
             Integer programadas = tx.execute(s -> programarFuturas(contenido, fotos));
-            log.info("Datos demo listos: {} fotos de lugares nuevas, personas {}, {} experiencias futuras nuevas. Ingreso: sofia{} (viajera) y rosa{} (anfitriona), con la contraseña del ADMIN inicial.",
-                    fotosNuevas, cargado ? "cargadas" : "ya estaban", programadas, DOMINIO, DOMINIO);
+            Integer publicaciones = tx.execute(s -> publicaciones(fotos));
+            log.info("Datos demo listos: {} fotos de lugares nuevas, personas {}, {} experiencias futuras nuevas, {} publicaciones nuevas. Ingreso: sofia{} (viajera) y rosa{} (anfitriona), con la contraseña del ADMIN inicial.",
+                    fotosNuevas, cargado ? "cargadas" : "ya estaban", programadas, publicaciones, DOMINIO, DOMINIO);
         } catch (RuntimeException e) {
             log.warn("No se pudieron cargar los datos demo: {}", e.getMessage(), e);
         }
@@ -147,6 +151,61 @@ class DatosDemo implements ApplicationRunner {
             }
         }
         return creadas;
+    }
+
+    // ---------------------------------------------------------------- publicaciones de los anfitriones
+
+    /**
+     * Las publicaciones de {@code publicaciones.json}, solo si todavía no hay ninguna (no pisa las creadas a mano).
+     * Las fotos son de Wikimedia Commons: el crédito va al final del texto, como se acostumbra en Instagram.
+     */
+    private int publicaciones(Map<String, List<Foto>> fotosDeLugares) {
+        Path archivo = carpeta.resolve("publicaciones.json");
+        if (!Files.isRegularFile(archivo) || contar("select count(*) from publicacion") > 0) return 0;
+        Map<String, List<PublicacionDemo>> porAnfitrion = json.readValue(archivo.toFile(), new TypeReference<>() { });
+        Map<String, Foto> creditos = creditosPorArchivo(fotosDeLugares);
+        Instant ahora = Instant.now();
+        int creadas = 0;
+        for (var entrada : porAnfitrion.entrySet()) {
+            UUID anfitrion = idDe(entrada.getKey());
+            if (anfitrion == null) continue;
+            for (PublicacionDemo p : entrada.getValue()) {
+                // A distintas horas del día, no todas a la misma.
+                Instant cuando = ahora.minus(Duration.ofDays(p.dias())).minus(Duration.ofMinutes(37L + (creadas * 97L) % 600));
+                List<Foto> fotos = p.fotos().stream()
+                        .map(f -> creditos.getOrDefault(f, new Foto(f, "Autor desconocido", "CC BY-SA 4.0", ""))).toList();
+                UUID id = UUID.randomUUID();
+                jdbc.update("""
+                        insert into publicacion (id, anfitrion_id, texto, lugar_id, oculta, created_at, updated_at, version)
+                        values (?, ?, ?, ?, false, ?, ?, 0)""",
+                        id, anfitrion, conCredito(p.texto(), fotos), p.lugar() == null ? null : lugarId(p.lugar()), ts(cuando), ts(cuando));
+                int orden = 0;
+                for (Foto f : fotos) {
+                    jdbc.update("insert into publicacion_foto (id, publicacion_id, clave, orden, created_at) values (?, ?, ?, ?, ?)",
+                            UUID.randomUUID(), id, guardar("publicaciones", f), orden++, ts(cuando));
+                }
+                creadas++;
+            }
+        }
+        return creadas;
+    }
+
+    /** Archivo (relativo a {@code fotos/}) → su crédito: las fotos de lugares y las de {@code creditos-publicaciones.json}. */
+    private Map<String, Foto> creditosPorArchivo(Map<String, List<Foto>> fotosDeLugares) {
+        Map<String, Foto> porArchivo = new LinkedHashMap<>();
+        fotosDeLugares.values().forEach(lista -> lista.forEach(f -> porArchivo.put(f.archivo(), f)));
+        Path archivo = carpeta.resolve("creditos-publicaciones.json");
+        if (Files.isRegularFile(archivo)) {
+            Map<String, Foto> propias = json.readValue(archivo.toFile(), new TypeReference<>() { });
+            propias.forEach((nombre, f) -> porArchivo.put("publicaciones/" + nombre,
+                    new Foto("publicaciones/" + nombre, f.autor(), f.licencia(), f.fuente())));
+        }
+        return porArchivo;
+    }
+
+    private static String conCredito(String texto, List<Foto> fotos) {
+        List<String> autores = fotos.stream().map(f -> f.autor() + " (" + f.licencia() + ")").distinct().toList();
+        return texto + "\n\n" + (autores.size() == 1 ? "Foto: " : "Fotos: ") + String.join(" y ", autores) + ", Wikimedia Commons.";
     }
 
     // ---------------------------------------------------------------- utilidades SQL

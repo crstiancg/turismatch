@@ -9,7 +9,7 @@ import { obtenerDiccionario } from "@/i18n/diccionarios";
 export default async function Inicio() {
   const t = await obtenerDiccionario();
   return (
-    <div className="mx-auto grid w-full max-w-[60rem] gap-16 pt-2 pb-24 sm:px-6 sm:pt-8 lg:grid-cols-[minmax(0,35rem)_19rem] lg:justify-center lg:pb-16">
+    <div className="mx-auto grid w-full max-w-[64rem] gap-16 pt-2 pb-24 sm:px-6 sm:pt-8 lg:grid-cols-[minmax(0,38rem)_19rem] lg:justify-center lg:pb-16">
       <main className="flex min-w-0 flex-col gap-6 sm:gap-8">
         <h1 className="sr-only">{t.feed.titulo}</h1>
         <Suspense>

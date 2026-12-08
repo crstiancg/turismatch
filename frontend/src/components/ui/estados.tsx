@@ -26,6 +26,20 @@ export function Vacio({ titulo, texto, accion }: { titulo: string; texto?: strin
   );
 }
 
+/** Vacío sin caja, con un ícono en un círculo: para las pestañas de un perfil, donde una caja punteada sobra. */
+export function VacioConIcono({ icono, titulo, texto, accion }: { icono: ReactNode; titulo: string; texto?: string; accion?: ReactNode }) {
+  return (
+    <div className="flex flex-col items-center gap-3 px-6 py-16 text-center">
+      <span aria-hidden className="mb-2 flex size-20 items-center justify-center rounded-full border-2 border-tinta [&_svg]:size-9 [&_svg]:stroke-[1.5]">
+        {icono}
+      </span>
+      <p className="text-2xl font-bold tracking-tight text-balance">{titulo}</p>
+      {texto && <p className="max-w-sm text-pretty text-tinta-suave">{texto}</p>}
+      {accion}
+    </div>
+  );
+}
+
 export function ErrorCarga({ mensaje, reintentar, textoReintentar }: { mensaje: string; reintentar?: () => void; textoReintentar: string }) {
   return (
     <div role="alert" className="flex flex-col items-center gap-3 rounded-3xl border border-error/30 px-6 py-10 text-center">

@@ -63,7 +63,9 @@
     },
     "fotoPosicion": "Photo {n} of {total}",
     "fotoAnterior": "Previous photo",
-    "fotoSiguiente": "Next photo"
+    "fotoSiguiente": "Next photo",
+    "verAnteriores": "See previous",
+    "verMas": "See more"
   },
   "nav": {
     "menuPrincipal": "Main menu",
@@ -83,7 +85,17 @@
     "registrarse": "Sign up",
     "panelAdmin": "Admin panel",
     "mas": "More",
-    "salirAdmin": "Go to the app"
+    "salirAdmin": "Go to the app",
+    "tema": "Theme",
+    "temaSistema": "Automatic",
+    "temaClaro": "Light",
+    "temaOscuro": "Dark",
+    "cambiarTema": "Change theme (now: {tema})",
+    "queCrear": "What do you want to create?",
+    "crearPublicacion": "Post",
+    "crearPublicacionAyuda": "Photos for your profile",
+    "crearExperiencia": "Experience",
+    "crearExperienciaAyuda": "An outing with a date and spots"
   },
   "acceso": {
     "campos": {
@@ -329,7 +341,31 @@
       "idiomas": "Speaks",
       "especialidades": "Specialties",
       "lugares": "Places they know",
-      "noEncontrado": "This host doesn't exist or is no longer available"
+      "noEncontrado": "This host doesn't exist or is no longer available",
+      "publicaciones": "posts",
+      "publicacion": "post",
+      "experiencias": "experiences",
+      "experiencia": "experience",
+      "resenas": "reviews",
+      "resena": "review",
+      "cifras": "At a glance",
+      "mas": "more",
+      "verExperiencias": "See experiences",
+      "compartir": "Share",
+      "enlaceCopiado": "Profile link copied.",
+      "editarPerfil": "Edit profile",
+      "nuevaPublicacion": "New post",
+      "pestanas": {
+        "etiqueta": "Profile content",
+        "publicaciones": "Posts",
+        "experiencias": "Experiences",
+        "resenas": "Reviews"
+      },
+      "sinExperiencias": "No upcoming experiences",
+      "sinExperienciasAyuda": "When they publish a new outing, it will show up here.",
+      "sinExperienciasPropio": "You have no upcoming experiences",
+      "sinExperienciasPropioAyuda": "Publish an outing with a date and spots so travelers can join.",
+      "nuevaExperiencia": "New experience"
     },
     "panel": {
       "titulo": "Your host dashboard",
@@ -343,7 +379,10 @@
       "ofertasAyuda": "Create, publish and edit your experiences.",
       "perfil": "Host profile",
       "perfilAyuda": "Your introduction, languages and the places you know.",
-      "verPublico": "See my profile as travelers see it"
+      "verPublico": "See my profile as travelers see it",
+      "nuevaPublicacion": "New post",
+      "publicaciones": "Posts",
+      "publicacionesAyuda": "Photos of your groups, outings and announcements on your profile."
     },
     "serAnfitrion": {
       "titulo": "Share your land as a host",
@@ -395,6 +434,58 @@
       "lugares": "Places you know",
       "lugaresAyuda": "You'll appear on each one's page (up to {max}).",
       "guardado": "Host profile updated."
+    }
+  },
+  "publicaciones": {
+    "titulo": "Posts",
+    "anterior": "Previous post",
+    "siguiente": "Next post",
+    "volver": "Back to profile",
+    "verMas": "See more posts",
+    "fotoDe": "Photo shared by {nombre}",
+    "fotoDeEn": "Photo shared by {nombre} at {lugar}",
+    "variasFotos": "{n} photos",
+    "enlaceCopiado": "Link copied.",
+    "eliminada": "Post deleted.",
+    "actualizada": "Post updated.",
+    "noDisponible": "This post is no longer available.",
+    "opciones": "Post options",
+    "editar": "Edit",
+    "eliminar": "Delete",
+    "compartir": "Share",
+    "guardar": "Save",
+    "confirmarEliminar": "Delete this post?",
+    "confirmarEliminarAyuda": "It will be removed from your profile along with its photos. This can't be undone.",
+    "nueva": "New post",
+    "vacioPropio": "Share your first post",
+    "vacioPropioAyuda": "Photos with your groups, of the places you visit or an announcement: anyone who visits your profile will see them.",
+    "vacio": "No posts yet",
+    "vacioAyuda": "When {nombre} shares photos, they'll show up here.",
+    "formulario": {
+      "titulo": "New post",
+      "subtitulo": "Photos with your groups, of the places you visit or an announcement. They'll show up on your profile.",
+      "fotos": "Photos",
+      "arrastrar": "Drag your photos here",
+      "elegir": "Choose photos",
+      "fotosAyuda": "Up to {max} JPG, PNG or WebP photos. The first one is the cover.",
+      "agregar": "Add photos",
+      "portada": "Cover",
+      "usarComoPortada": "Use photo {n} as the cover",
+      "quitar": "Remove photo {n}",
+      "verFoto": "See photo {n}",
+      "texto": "Text",
+      "textoPlaceholder": "Tell us something: who you went with, what you saw, some news…",
+      "lugar": "Place",
+      "lugarAyuda": "Optional. Link the post to a place in the catalog.",
+      "sinLugar": "No place",
+      "publicar": "Share",
+      "preparando": "Preparing your photos…",
+      "publicada": "Post shared on your profile.",
+      "faltanFotos": "Choose at least one photo.",
+      "maximo": "You can upload up to {max} photos per post.",
+      "noEsFoto": "{nombre} isn't a JPG, PNG or WebP photo.",
+      "muyPesada": "{nombre} is larger than 8 MB.",
+      "demasiadoPeso": "The photos are too large together. Remove some or share them in two posts."
     }
   },
   "solicitudes": {
@@ -475,7 +566,8 @@
       "USUARIO": "Report this person",
       "OFERTA": "Report this experience",
       "RESENA": "Report this review",
-      "MENSAJE": "Report this message"
+      "MENSAJE": "Report this message",
+      "PUBLICACION": "Report this post"
     },
     "motivo": "What's wrong?",
     "motivos": {
@@ -679,7 +771,8 @@
         "USUARIO": "Person",
         "OFERTA": "Offer",
         "RESENA": "Review",
-        "MENSAJE": "Message"
+        "MENSAJE": "Message",
+        "PUBLICACION": "Post"
       },
       "motivos": {
         "SPAM": "Spam",
@@ -696,6 +789,7 @@
       },
       "mismoObjetivo": "{n} reports about the same thing",
       "contenidoNoDisponible": "The content no longer exists.",
+      "foto": "Photo of the reported content",
       "responsable": "Owner",
       "reportante": "Reported by",
       "detalle": "Report details",

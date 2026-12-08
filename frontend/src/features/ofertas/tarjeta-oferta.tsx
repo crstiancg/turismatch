@@ -16,9 +16,9 @@ export function TarjetaOferta({ oferta, href, textos }: { oferta: Esquemas["Ofer
   const agotada = oferta.cuposDisponibles === 0;
   return (
     <Link href={href} className="group flex flex-col gap-3 rounded-3xl focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-lago-500">
-      <div className="relative aspect-[4/3] overflow-hidden rounded-3xl">
+      <div className="relative aspect-[4/3] overflow-hidden rounded-3xl bg-superficie [&_img]:group-hover:scale-[1.04]">
         <FotoLugar url={oferta.fotoUrl ?? oferta.lugar.fotoUrl} alt={oferta.titulo} sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw" />
-        <span className="absolute top-3 left-3 rounded-full bg-fondo/85 px-3 py-1 text-sm font-medium backdrop-blur-md">
+        <span className="absolute top-3 left-3 rounded-full bg-black/35 px-3 py-1 text-sm font-semibold text-white ring-1 ring-white/20 backdrop-blur-xl">
           {fechaHora(oferta.inicio, oferta.lugar.zonaHoraria, idioma)}
         </span>
       </div>

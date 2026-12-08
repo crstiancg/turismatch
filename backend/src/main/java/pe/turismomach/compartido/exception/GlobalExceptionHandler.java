@@ -76,7 +76,7 @@ public class GlobalExceptionHandler {
     public ResponseEntity<ApiResponse<Void>> handleMaxUploadSize(MaxUploadSizeExceededException ex) {
         log.warn("Subida rechazada por tamaño: {}", ex.getMessage());
         return ResponseEntity.status(HttpStatus.CONTENT_TOO_LARGE)
-                .body(ApiResponse.error("El archivo es demasiado grande."));
+                .body(ApiResponse.error("Lo que intentas subir pesa demasiado. Prueba con fotos más livianas o con menos fotos."));
     }
 
     @ExceptionHandler(NoResourceFoundException.class)

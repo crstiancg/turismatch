@@ -39,6 +39,7 @@ class SecurityConfig {
             "/api/anfitriones", "/api/anfitriones/*",
             "/api/ofertas", "/api/ofertas/*",
             "/api/resenas/anfitrion/*", "/api/resenas/anfitrion/*/resumen", "/api/resenas/resumenes",
+            "/api/publicaciones", "/api/publicaciones/*",
     };
 
     private static final String[] RUTAS_PERSONALES_BAJO_COMODIN = {

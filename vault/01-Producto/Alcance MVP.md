@@ -9,6 +9,7 @@ tags: [producto]
 - Catálogo de lugares de Puno administrado desde el panel, con mapa → [[lugares]]
 - Solicitud y verificación de anfitriones → [[anfitriones]]
 - Ofertas de anfitriones ligadas a un lugar (fecha, cupos, precio referencial) → [[ofertas]]
+- Publicaciones de fotos en el perfil del anfitrión (anuncios, sus grupos, sus recorridos) → [[publicaciones]]. Se adelantó de la fase 2 a pedido del usuario; solo en el perfil.
 - Solicitudes de viajeros a ofertas (aceptar o rechazar, control de cupos) → [[solicitudes]]
 - Chat entre viajero y anfitrión → [[chat]]
 - Reseñas tras una experiencia completada → [[resenas]]
@@ -19,7 +20,7 @@ tags: [producto]
 ## No entra todavía
 - **Pagos**: viajero y anfitrión acuerdan el pago directamente; la plataforma conecta y da confianza.
 - App móvil nativa (el MVP es web responsive).
-- Feed social y publicaciones libres, seguir personas.
+- Publicaciones en el inicio, me gusta, comentarios y seguir personas. Los viajeros no publican.
 - Login por OTP de teléfono (cuesta por SMS).
 - Redis, Kafka, buscador dedicado, Kubernetes.
 

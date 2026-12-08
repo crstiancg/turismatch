@@ -27,6 +27,16 @@ final class ContenidoDemo {
     record Resena(int estrellas, String texto) {
     }
 
+    /**
+     * Una publicación de {@code publicaciones.json} ({@code usuario del anfitrión → sus publicaciones}).
+     *
+     * @param dias  hace cuántos días se publicó
+     * @param lugar slug del lugar, o null
+     * @param fotos archivos relativos a {@code fotos/}, en orden (la primera es la portada)
+     */
+    record PublicacionDemo(int dias, String lugar, List<String> fotos, String texto) {
+    }
+
     record Foto(String archivo, String autor, String licencia, String fuente) {
 
         /** Cabe en {@code lugar_foto.credito} (120). */

@@ -48,8 +48,9 @@ Admin (`anfitrion:verificar`):
 ## Frontend
 - `features/anfitriones/`:
   - `verificacion.tsx` (`/anfitrion/verificacion`): DNI y selfie (reducidas en el navegador, sin EXIF), y los estados pendiente, aprobada y rechazada.
-  - `panel-anfitrion.tsx` (`/anfitrion`), `editar-perfil-anfitrion.tsx` (`/anfitrion/perfil`), `perfil-anfitrion.tsx` (`/anfitriones/[id]`, con reseñas y botón de reportar).
-  - `insignia-verificado.tsx` (rombo de inspiración textil), `tarjeta-anfitrion.tsx`.
+  - `panel-anfitrion.tsx` (`/anfitrion`, con "Nueva publicación" y el acceso a sus publicaciones), `editar-perfil-anfitrion.tsx` (`/anfitrion/perfil`).
+  - Perfil público `/anfitriones/[id]`, como un perfil de Instagram: `perfil-anfitrion.tsx` (cifras y pestañas Publicaciones · Experiencias · Reseñas; la pestaña va en `?ver=`), `cabecera-perfil.tsx` (foto, nombre con `MarcaVerificado`, cifras que llevan a su pestaña, presentación con "más", idiomas, especialidades y acciones: el visitante ve experiencias, comparte o reporta; el dueño edita su perfil o publica) con `LugaresQueConoce` en círculos, y `experiencias-anfitrion.tsx`. Las publicaciones son de [[publicaciones]].
+  - `insignia-verificado.tsx` (rombo de inspiración textil; `InsigniaVerificado` con texto y `MarcaVerificado` solo el rombo), `tarjeta-anfitrion.tsx`.
 - Admin: `features/admin/verificaciones-admin.tsx` (`/admin/verificaciones`). Los documentos se piden como blob (`useDocumento`, sin caché) y se muestran con una URL de objeto que se libera al cerrar.
 - `GET /api/anfitriones/solicitud/mia` responde 200 sin `data` si nunca pidió: el hook devuelve `null`.
 - Al aprobar llega el aviso VERIFICACION_APROBADA por WebSocket y el frontend renueva la sesión para ver el rol nuevo sin recargar.
@@ -68,3 +69,4 @@ Admin (`anfitrion:verificar`):
 - 2026-12-07: nota creada con el diseño inicial
 - 2026-12-07: backend del paso 3 hecho y probado
 - 2026-12-07: frontend hecho (typecheck, lint, Vitest y build pasan); falta recorrerlo en el navegador
+- 2026-12-07: perfil público rediseñado como Instagram (cabecera con cifras, lugares en círculos, pestañas y rejilla de publicaciones)

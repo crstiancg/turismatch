@@ -21,12 +21,16 @@ function tono(nombre: string) {
   return TONOS[h % TONOS.length];
 }
 
-export function Avatar({ nombre, fotoUrl, tamano = "md", className }: { nombre: string; fotoUrl?: string | null; tamano?: keyof typeof TAMANOS; className?: string }) {
-  const px = TAMANOS[tamano];
-  const base = cn("shrink-0 rounded-full object-cover", className);
-  if (fotoUrl) return <Image src={fotoUrl} alt={nombre} width={px} height={px} className={base} style={{ width: px, height: px }} />;
+// La cabecera de un perfil: 80 px en el celular y 152 px desde sm. Se resuelve con clases, no con un tamaño fijo.
+const PERFIL = { px: 152, clases: "size-20 text-[1.9rem] sm:size-38 sm:text-[3.6rem]" };
+
+export function Avatar({ nombre, fotoUrl, tamano = "md", className }: { nombre: string; fotoUrl?: string | null; tamano?: keyof typeof TAMANOS | "perfil"; className?: string }) {
+  const px = tamano === "perfil" ? PERFIL.px : TAMANOS[tamano];
+  const estilo = tamano === "perfil" ? undefined : { width: px, height: px, fontSize: px / 2.6 };
+  const base = cn("shrink-0 rounded-full object-cover", tamano === "perfil" && PERFIL.clases, className);
+  if (fotoUrl) return <Image src={fotoUrl} alt={nombre} width={px} height={px} className={base} style={estilo && { width: px, height: px }} />;
   return (
-    <span role="img" aria-label={nombre} className={cn(base, "inline-flex items-center justify-center font-semibold", tono(nombre))} style={{ width: px, height: px, fontSize: px / 2.6 }}>
+    <span role="img" aria-label={nombre} className={cn(base, "inline-flex items-center justify-center font-semibold", tono(nombre))} style={estilo}>
       {iniciales(nombre)}
     </span>
   );

@@ -46,7 +46,7 @@ function Portada({ lugar, textos, anfitriones }: { lugar: Esquemas["LugarDetalle
         <CarruselFotos
           fotos={fotos}
           sizes="(min-width: 1152px) 1152px, 100vw"
-          className="aspect-[4/5] sm:aspect-[16/9] sm:rounded-3xl lg:aspect-[2/1]"
+          className="aspect-[4/3] sm:aspect-[16/9] sm:rounded-3xl lg:aspect-[2/1]"
           textos={{ anterior: comun.fotoAnterior, siguiente: comun.fotoSiguiente, posicion: (n, total) => interpolar(comun.fotoPosicion, { n, total }) }}
           vacio={
             <div aria-hidden className="flex size-full items-center justify-center bg-superficie text-tinta-suave">

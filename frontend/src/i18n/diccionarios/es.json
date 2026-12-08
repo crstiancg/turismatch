@@ -63,7 +63,9 @@
     },
     "fotoPosicion": "Foto {n} de {total}",
     "fotoAnterior": "Foto anterior",
-    "fotoSiguiente": "Foto siguiente"
+    "fotoSiguiente": "Foto siguiente",
+    "verAnteriores": "Ver anteriores",
+    "verMas": "Ver más"
   },
   "nav": {
     "menuPrincipal": "Menú principal",
@@ -83,7 +85,17 @@
     "registrarse": "Crear cuenta",
     "panelAdmin": "Panel admin",
     "mas": "Más",
-    "salirAdmin": "Ir a la app"
+    "salirAdmin": "Ir a la app",
+    "tema": "Tema",
+    "temaSistema": "Automático",
+    "temaClaro": "Claro",
+    "temaOscuro": "Oscuro",
+    "cambiarTema": "Cambiar tema (ahora: {tema})",
+    "queCrear": "¿Qué quieres crear?",
+    "crearPublicacion": "Publicación",
+    "crearPublicacionAyuda": "Fotos para tu perfil",
+    "crearExperiencia": "Experiencia",
+    "crearExperienciaAyuda": "Una salida con fecha y cupos"
   },
   "acceso": {
     "campos": {
@@ -329,7 +341,31 @@
       "idiomas": "Habla",
       "especialidades": "Especialidades",
       "lugares": "Lugares que conoce",
-      "noEncontrado": "Este anfitrión no existe o ya no está disponible"
+      "noEncontrado": "Este anfitrión no existe o ya no está disponible",
+      "publicaciones": "publicaciones",
+      "publicacion": "publicación",
+      "experiencias": "experiencias",
+      "experiencia": "experiencia",
+      "resenas": "reseñas",
+      "resena": "reseña",
+      "cifras": "En cifras",
+      "mas": "más",
+      "verExperiencias": "Ver experiencias",
+      "compartir": "Compartir",
+      "enlaceCopiado": "Enlace del perfil copiado.",
+      "editarPerfil": "Editar perfil",
+      "nuevaPublicacion": "Nueva publicación",
+      "pestanas": {
+        "etiqueta": "Contenido del perfil",
+        "publicaciones": "Publicaciones",
+        "experiencias": "Experiencias",
+        "resenas": "Reseñas"
+      },
+      "sinExperiencias": "No tiene experiencias programadas",
+      "sinExperienciasAyuda": "Cuando publique una nueva salida, aparecerá aquí.",
+      "sinExperienciasPropio": "No tienes experiencias programadas",
+      "sinExperienciasPropioAyuda": "Publica una salida con fecha y cupos para que los viajeros se unan.",
+      "nuevaExperiencia": "Nueva experiencia"
     },
     "panel": {
       "titulo": "Tu panel de anfitrión",
@@ -343,7 +379,10 @@
       "ofertasAyuda": "Crea, publica y edita tus experiencias.",
       "perfil": "Perfil de anfitrión",
       "perfilAyuda": "Tu presentación, idiomas y los lugares que conoces.",
-      "verPublico": "Ver mi perfil como lo ven los viajeros"
+      "verPublico": "Ver mi perfil como lo ven los viajeros",
+      "nuevaPublicacion": "Nueva publicación",
+      "publicaciones": "Publicaciones",
+      "publicacionesAyuda": "Fotos de tus grupos, recorridos y anuncios en tu perfil."
     },
     "serAnfitrion": {
       "titulo": "Comparte tu tierra como anfitrión",
@@ -395,6 +434,58 @@
       "lugares": "Lugares que conoces",
       "lugaresAyuda": "Aparecerás en la página de cada uno (hasta {max}).",
       "guardado": "Perfil de anfitrión actualizado."
+    }
+  },
+  "publicaciones": {
+    "titulo": "Publicaciones",
+    "anterior": "Publicación anterior",
+    "siguiente": "Publicación siguiente",
+    "volver": "Volver al perfil",
+    "verMas": "Ver más publicaciones",
+    "fotoDe": "Foto compartida por {nombre}",
+    "fotoDeEn": "Foto compartida por {nombre} en {lugar}",
+    "variasFotos": "{n} fotos",
+    "enlaceCopiado": "Enlace copiado.",
+    "eliminada": "Publicación eliminada.",
+    "actualizada": "Publicación actualizada.",
+    "noDisponible": "Esta publicación ya no está disponible.",
+    "opciones": "Opciones de la publicación",
+    "editar": "Editar",
+    "eliminar": "Eliminar",
+    "compartir": "Compartir",
+    "guardar": "Guardar",
+    "confirmarEliminar": "¿Eliminar esta publicación?",
+    "confirmarEliminarAyuda": "Se borrará de tu perfil con sus fotos. No se puede deshacer.",
+    "nueva": "Nueva publicación",
+    "vacioPropio": "Comparte tu primera publicación",
+    "vacioPropioAyuda": "Fotos con tus grupos, de los lugares que recorres o un anuncio: las verá quien visite tu perfil.",
+    "vacio": "Aún no hay publicaciones",
+    "vacioAyuda": "Cuando {nombre} comparta fotos, aparecerán aquí.",
+    "formulario": {
+      "titulo": "Nueva publicación",
+      "subtitulo": "Fotos con tus grupos, de los lugares que recorres o un anuncio. Aparecerán en tu perfil.",
+      "fotos": "Fotos",
+      "arrastrar": "Arrastra tus fotos aquí",
+      "elegir": "Elegir fotos",
+      "fotosAyuda": "Hasta {max} fotos JPG, PNG o WebP. La primera es la portada.",
+      "agregar": "Agregar fotos",
+      "portada": "Portada",
+      "usarComoPortada": "Usar la foto {n} como portada",
+      "quitar": "Quitar la foto {n}",
+      "verFoto": "Ver la foto {n}",
+      "texto": "Texto",
+      "textoPlaceholder": "Cuenta algo: con quién fuiste, qué vieron, una novedad…",
+      "lugar": "Lugar",
+      "lugarAyuda": "Opcional. Enlaza la publicación a un lugar del catálogo.",
+      "sinLugar": "Sin lugar",
+      "publicar": "Publicar",
+      "preparando": "Preparando las fotos…",
+      "publicada": "Publicación compartida en tu perfil.",
+      "faltanFotos": "Elige al menos una foto.",
+      "maximo": "Puedes subir hasta {max} fotos por publicación.",
+      "noEsFoto": "{nombre} no es una foto JPG, PNG o WebP.",
+      "muyPesada": "{nombre} pesa más de 8 MB.",
+      "demasiadoPeso": "Las fotos pesan demasiado juntas. Quita alguna o compártelas en dos publicaciones."
     }
   },
   "solicitudes": {
@@ -475,7 +566,8 @@
       "USUARIO": "Reportar a esta persona",
       "OFERTA": "Reportar esta experiencia",
       "RESENA": "Reportar esta reseña",
-      "MENSAJE": "Reportar este mensaje"
+      "MENSAJE": "Reportar este mensaje",
+      "PUBLICACION": "Reportar esta publicación"
     },
     "motivo": "¿Qué pasa?",
     "motivos": {
@@ -679,7 +771,8 @@
         "USUARIO": "Persona",
         "OFERTA": "Oferta",
         "RESENA": "Reseña",
-        "MENSAJE": "Mensaje"
+        "MENSAJE": "Mensaje",
+        "PUBLICACION": "Publicación"
       },
       "motivos": {
         "SPAM": "Spam",
@@ -696,6 +789,7 @@
       },
       "mismoObjetivo": "{n} reportes sobre lo mismo",
       "contenidoNoDisponible": "El contenido ya no existe.",
+      "foto": "Foto del contenido reportado",
       "responsable": "Responsable",
       "reportante": "Reportado por",
       "detalle": "Detalle del reporte",

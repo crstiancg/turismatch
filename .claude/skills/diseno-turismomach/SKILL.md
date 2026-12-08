@@ -28,30 +28,38 @@ Para la dirección creativa general, usa también la skill `frontend-design` del
 ## Tokens (fuente: `frontend/src/app/globals.css`)
 | Token | Uso |
 |---|---|
-| `tinta` / `tinta-suave` | Texto principal / secundario. La base es **monocroma**: tinta casi negra sobre blanco. También botones neutros fuertes (`variante="tinta"`) |
-| `lago-50…700` (+ `lago-400` para texto en modo oscuro) | Azul ultramar del Titicaca: acción principal, enlaces, foco, verificado, lo activo |
+| `tinta` / `tinta-suave` | Texto principal / secundario. La base es **neutra**: casi negro `#09090b` sobre blanco y, en oscuro, al revés (como Layers o Refero). También botones neutros fuertes (`variante="tinta"`) |
+| `lago-50…700` (+ `lago-400` para texto en modo oscuro) | Azul ultramar **eléctrico** del Titicaca (`#3348ff`): acción principal, enlaces, foco, verificado, lo activo |
 | `acento-100…600` | Cochinilla: **muy escaso**. Contadores de no leídos y pendientes, estado "pendiente" y algún detalle. Nunca en botones de acción |
+| `inti-400…600` | Ámbar del sol del altiplano: **solo estrellas y valoraciones** |
 | `fondo` / `superficie` / `linea` | Fondo de página / zonas grises (campos, marcadores de foto, barra del admin) / bordes y separadores |
 | `exito` / `error` | Solo para estados, nunca como decoración |
 
-- Estrellas de valoración en tinta (no en color).
-- **Sin degradados**, ni en fondos ni para oscurecer fotos: el texto va **debajo** de la foto, no encima. Sobre una foto solo caben chips sólidos pequeños (`bg-black/55`, `bg-fondo`).
+- Estrellas de valoración en ámbar `inti-500` (llenas) y tinta al 25 % (vacías).
+- **Sin degradados**, ni en fondos ni para oscurecer fotos: el texto va **debajo** de la foto, no encima. Sobre una foto solo caben chips de cristal pequeños (`bg-black/35 ring-1 ring-white/20 backdrop-blur-xl`, texto blanco).
 - Todos los pares de texto cumplen AA en ambos modos (medido al elegir la paleta).
 
-- Modo claro y oscuro automáticos (`prefers-color-scheme`). Todo color nuevo se define como token y tiene sus dos versiones.
+- Modo claro y oscuro: por defecto sigue al sistema y la persona puede fijarlo con el selector de tema (Automático · Claro · Oscuro) en la barra lateral, o con el botón de sol/luna en la cabecera del celular. `data-tema` en `<html>` manda; `dark:` de Tailwind lo respeta (variante propia en `globals.css`). Todo color nuevo se define como token y tiene sus dos versiones, y se revisa en ambos modos.
 - Antes de agregar un color, comprueba si uno existente cumple la función. La paleta se mantiene corta.
 
 ## Tipografía
-- **Instrument Sans** para todo (interfaz, titulares, texto). Geist Mono solo para datos técnicos del admin (auditoría).
+- **Mona Sans** (variable, con eje de ancho) para todo. Titulares en `font-bold`, `tracking-[-0.02em]`…`[-0.03em]` y algo más anchos (`font-stretch-[105%]`–`[115%]`: títulos de página 110 %, logotipo 115 %). Geist Mono solo para datos técnicos del admin (auditoría).
+- Se cambió desde Instrument Sans a pedido del usuario ("la de ahora ta horrible"), mirando Layers, Refero y Dribbble.
 - **Sin serif editorial**: se probó Instrument Serif para titulares y monoespaciada para datos en el feed, y al usuario le pareció horrible. No volver a proponerla.
-- Escala: titulares grandes y de peso medio (`text-5xl`–`text-7xl`, `tracking-tight`); cuerpo `text-base`/`text-lg`; líneas de menos de 80 caracteres; `text-balance` en titulares y `text-pretty` en párrafos.
+- Escala: titulares grandes y gruesos; cuerpo `text-base`/`text-lg`; líneas de menos de 80 caracteres; `text-balance` en titulares y `text-pretty` en párrafos.
 - Sin mayúsculas sostenidas en etiquetas, y sin resaltar una sola palabra del titular con otro color o cursiva.
 
 ## Forma, profundidad y movimiento
 - **Pocas tarjetas.** El contenido se separa con espacio y líneas (`border-b border-linea`, `divide-y`), no con recuadros. Las publicaciones del feed no llevan recuadro. Solo llevan borde los paneles que agrupan una acción (p. ej. "Quiero unirme") y las listas densas del admin.
+- **Las fotos con su forma real.** En el feed cada foto usa su proporción (`useProporcion` en `lib/proporcion.ts`), acotada entre 4:5 y 1.91:1: una horizontal se ve horizontal. En rejillas y portadas de detalle, recorte parejo horizontal (4:3, 3:2, 16:9); no forzar 4:5 vertical, porque las fotos de lugares son casi todas horizontales.
 - El radio depende de la jerarquía: fotos `rounded-2xl`/`rounded-3xl`, campos `rounded-xl`, y **botones, chips y avatares completamente redondos** (los botones son píldoras por defecto).
 - Profundidad sobria: borde `linea` o desenfoque tipo vidrio en barras flotantes (sobre mapa o foto). Sin sombras grises repetidas en cada tarjeta.
-- Movimiento solo como respuesta a una acción (abrir, confirmar, cambiar de pestaña), más **un** momento orquestado por pantalla como máximo. Nada de animar cada sección al hacer scroll. Respetar `prefers-reduced-motion`.
+- Movimiento (tokens en `globals.css`): curvas `ease-resorte` (lo que responde a un toque) y `ease-salida` (lo que aparece); animaciones `animate-pop` (ícono que se activa), `animate-aparecer` (publicación que entra, historias en cascada) y `animate-latido` (punto "en vivo"). Botones y pestañas se hunden al presionar (`active:scale-[0.96]`), las fotos entran con fundido al cargar (`FotoSuave`) y se acercan un 3–4 % al pasar el mouse, y al navegar el contenido cambia con una transición de vista (`ViewTransition default="pagina"` en el layout). Todo se apaga con `prefers-reduced-motion`.
+- Nada de animar cada sección al hacer scroll.
+
+## Íconos
+- **Propios** para la navegación y la marca: `components/ui/iconos.tsx` (`<Icono nombre="lugares" activo />`). Cuadrícula de 24, trazo 1.75, puntas redondas; activos, rellenos con detalles calados (puerta, cordillera, corte del boleto, puntos del chat) y un "pop".
+- Detalles andinos: **el anfitrión es un chullo** y el pin de lugares lleva la cordillera. Un ícono nuevo de navegación se dibuja en el mismo estilo; lucide queda para íconos chicos dentro de las páginas.
 
 ## Evitar (delatan un diseño genérico)
 - Interfaces hechas de tarjetas idénticas con la misma sombra, y **cualquier degradado** (también como anillo de historias o para oscurecer fotos).

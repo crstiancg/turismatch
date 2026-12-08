@@ -3,7 +3,8 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Mountain } from "lucide-react";
-import { useRuta } from "@/components/app/contexto";
+import { useComun, useRuta } from "@/components/app/contexto";
+import { FilaDesplazable } from "@/components/ui/fila-desplazable";
 import { useLugaresDelMapa } from "@/features/lugares/use-lugares";
 
 /**
@@ -12,6 +13,7 @@ import { useLugaresDelMapa } from "@/features/lugares/use-lugares";
  */
 export function HistoriasLugares({ etiqueta }: { etiqueta: string }) {
   const ruta = useRuta();
+  const comun = useComun();
   const { data, isPending } = useLugaresDelMapa();
 
   if (isPending) {
@@ -29,23 +31,29 @@ export function HistoriasLugares({ etiqueta }: { etiqueta: string }) {
   if (!data?.length) return null;
 
   return (
-    <nav aria-label={etiqueta} className="relative">
-      <ul className="flex snap-x scroll-px-4 gap-5 overflow-x-auto px-4 pt-2 pb-3 sm:scroll-px-0 [scrollbar-width:none] sm:px-0 [&::-webkit-scrollbar]:hidden">
-        {data.map((l) => (
-          <li key={l.id} className="snap-start">
+    <nav aria-label={etiqueta}>
+      {/* Las flechas quedan a la altura del centro de los círculos (pt-2 + 32 px), no de los nombres. */}
+      <FilaDesplazable
+        textos={{ anterior: comun.verAnteriores, siguiente: comun.verMas }}
+        className="snap-x scroll-px-4 gap-5 px-4 pt-2 pb-3 sm:scroll-px-0 sm:px-0"
+        posicionFlechas="top-6"
+      >
+        {data.map((l, i) => (
+          // Entran en cascada una sola vez: el único momento orquestado del inicio.
+          <li key={l.id} className="animate-aparecer snap-start" style={{ animationDelay: `${Math.min(i, 8) * 45}ms` }}>
             <Link href={ruta(`/lugares/${l.slug}`)} className="group flex w-[4.5rem] flex-col items-center gap-1.5 focus-visible:outline-none">
-              <span className="relative block size-16 overflow-hidden rounded-full bg-superficie ring-2 ring-lago-500 ring-offset-2 ring-offset-fondo transition-transform group-hover:scale-105 group-focus-visible:ring-tinta motion-reduce:transition-none">
+              <span className="relative block size-16 overflow-hidden rounded-full bg-superficie ring-[2.5px] ring-lago-500 ring-offset-[3px] ring-offset-fondo transition-shadow duration-300 group-hover:ring-acento-500 group-focus-visible:ring-tinta dark:ring-lago-400">
                 {l.fotoUrl ? (
-                  <Image src={l.fotoUrl} alt="" fill sizes="64px" className="object-cover" />
+                  <Image src={l.fotoUrl} alt="" fill sizes="64px" className="object-cover transition-transform duration-500 ease-salida group-hover:scale-115" />
                 ) : (
                   <Mountain aria-hidden className="absolute inset-0 m-auto size-6 text-tinta-suave" />
                 )}
               </span>
-              <span className="mt-1 w-full truncate text-center text-xs text-tinta">{nombreCorto(l.nombre)}</span>
+              <span className="mt-1 w-full truncate text-center text-xs font-medium text-tinta">{nombreCorto(l.nombre)}</span>
             </Link>
           </li>
         ))}
-      </ul>
+      </FilaDesplazable>
     </nav>
   );
 }

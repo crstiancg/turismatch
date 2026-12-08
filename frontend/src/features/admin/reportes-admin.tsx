@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
 import { toast } from "sonner";
 import { useComun, useIdioma } from "@/components/app/contexto";
 import { Avatar } from "@/components/ui/avatar";
@@ -34,7 +35,15 @@ function Reporte({ r, textos }: { r: Esquemas["ReporteAdmin"]; textos: Textos })
         {r.reportesDelMismo > 1 && <Chip>{interpolar(textos.mismoObjetivo, { n: r.reportesDelMismo })}</Chip>}
         <span className="ml-auto text-sm text-tinta-suave">{momento(r.creadoEn, idioma)}</span>
       </div>
-      <blockquote className="rounded-2xl bg-black/[0.03] px-4 py-3 whitespace-pre-line text-pretty dark:bg-white/5">{r.contenido ?? textos.contenidoNoDisponible}</blockquote>
+      <div className="flex items-start gap-4">
+        {r.fotoUrl && (
+          // La foto del contenido (una publicación), para decidir sin salir del panel. Abre en grande en otra pestaña.
+          <a href={r.fotoUrl} target="_blank" rel="noreferrer" className="relative size-24 shrink-0 overflow-hidden rounded-2xl bg-superficie focus-visible:outline-2 focus-visible:outline-lago-500 sm:size-28">
+            <Image src={r.fotoUrl} alt={textos.foto} fill sizes="112px" className="object-cover" />
+          </a>
+        )}
+        <blockquote className="min-w-0 flex-1 rounded-2xl bg-black/[0.03] px-4 py-3 whitespace-pre-line text-pretty dark:bg-white/5">{r.contenido ?? textos.contenidoNoDisponible}</blockquote>
+      </div>
       <dl className="grid gap-3 text-sm sm:grid-cols-2">
         <div>
           <dt className="text-tinta-suave">{textos.responsable}</dt>

@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { ChevronRight, CalendarPlus, Inbox, LayoutList, UserRoundPen } from "lucide-react";
+import { ChevronRight, CalendarPlus, Grid3x3, ImagePlus, Inbox, LayoutList, UserRoundPen } from "lucide-react";
 import type { ReactNode } from "react";
 import { useRuta } from "@/components/app/contexto";
 import { Protegido } from "@/components/app/protegido";
@@ -44,10 +44,16 @@ function PanelVerificado({ textos }: { textos: Textos }) {
         titulo={textos.panel.titulo}
         subtitulo={textos.panel.subtitulo}
         accion={
-          <Link href={ruta("/anfitrion/ofertas/nueva")} className={botonVariantes()}>
-            <CalendarPlus aria-hidden className="size-4" />
-            {textos.panel.nuevaOferta}
-          </Link>
+          <div className="flex flex-wrap gap-2">
+            <Link href={ruta("/anfitrion/publicaciones/nueva")} className={botonVariantes({ variante: "suave" })}>
+              <ImagePlus aria-hidden className="size-4" />
+              {textos.panel.nuevaPublicacion}
+            </Link>
+            <Link href={ruta("/anfitrion/ofertas/nueva")} className={botonVariantes()}>
+              <CalendarPlus aria-hidden className="size-4" />
+              {textos.panel.nuevaOferta}
+            </Link>
+          </div>
         }
       />
       <div className="flex max-w-3xl flex-col divide-y divide-linea border-y border-linea">
@@ -59,6 +65,9 @@ function PanelVerificado({ textos }: { textos: Textos }) {
           destacado={n > 0 ? interpolar(n === 1 ? textos.panel.unaPendiente : textos.panel.pendientes, { n }) : undefined}
         />
         <Acceso href={ruta("/anfitrion/ofertas")} icono={<LayoutList className="size-5" />} titulo={textos.panel.ofertas} texto={textos.panel.ofertasAyuda} />
+        {cuentaId && (
+          <Acceso href={ruta(`/anfitriones/${cuentaId}`)} icono={<Grid3x3 className="size-5" />} titulo={textos.panel.publicaciones} texto={textos.panel.publicacionesAyuda} />
+        )}
         <Acceso href={ruta("/anfitrion/perfil")} icono={<UserRoundPen className="size-5" />} titulo={textos.panel.perfil} texto={textos.panel.perfilAyuda} />
       </div>
       {cuentaId && (

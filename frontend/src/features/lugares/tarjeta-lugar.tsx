@@ -1,11 +1,23 @@
-import Image from "next/image";
 import Link from "next/link";
 import { Mountain } from "lucide-react";
 import { Esqueleto } from "@/components/ui/estados";
+import { FotoSuave } from "@/components/ui/foto-suave";
 import type { Esquemas } from "@/lib/api/cliente";
 
-export function FotoLugar({ url, alt, sizes, prioridad = false }: { url?: string | null; alt: string; sizes: string; prioridad?: boolean }) {
-  if (url) return <Image src={url} alt={alt} fill sizes={sizes} priority={prioridad} className="object-cover" />;
+export function FotoLugar({
+  url,
+  alt,
+  sizes,
+  prioridad = false,
+  alCargar,
+}: {
+  url?: string | null;
+  alt: string;
+  sizes: string;
+  prioridad?: boolean;
+  alCargar?: (e: React.SyntheticEvent<HTMLImageElement>) => void;
+}) {
+  if (url) return <FotoSuave src={url} alt={alt} fill sizes={sizes} priority={prioridad} className="object-cover" onLoad={alCargar} />;
   return (
     <div aria-hidden className="flex size-full items-center justify-center bg-superficie text-tinta-suave">
       <Mountain className="size-10" strokeWidth={1.25} />
@@ -23,7 +35,7 @@ export function MosaicoLugaresCargando({ n = 9 }: { n?: number }) {
     <MosaicoLugares>
       {Array.from({ length: n }, (_, i) => (
         <li key={i} className="flex flex-col gap-3">
-          <Esqueleto className="aspect-[4/5] rounded-2xl" />
+          <Esqueleto className="aspect-[4/3] rounded-2xl" />
           <Esqueleto className="h-4 w-2/3" />
         </li>
       ))}
@@ -35,7 +47,7 @@ export function TarjetaLugar({ lugar, href, categoria, distancia, prioridad }: {
   return (
     <li>
       <Link href={href} className="group flex flex-col gap-3 rounded-2xl focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-lago-500">
-        <div className="relative aspect-[4/5] overflow-hidden rounded-2xl bg-superficie">
+        <div className="relative aspect-[4/3] overflow-hidden rounded-2xl bg-superficie">
           <div className="absolute inset-0 transition-transform duration-500 ease-out group-hover:scale-[1.03] motion-reduce:transition-none motion-reduce:group-hover:scale-100">
             <FotoLugar url={lugar.fotoUrl} alt="" sizes="(min-width: 1536px) 300px, (min-width: 1024px) 33vw, 50vw" prioridad={prioridad} />
           </div>

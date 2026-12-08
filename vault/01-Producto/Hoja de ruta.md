@@ -141,7 +141,7 @@ Backend Spring Boot 4.2 + Modulith, frontend Next 16 (es/en), PostgreSQL 17 + Po
 ## Después del MVP (fase 2)
 - **Pagos** (Culqi / Mercado Pago / Niubiz, con Yape), después de la revisión legal.
 - Login con Google, y app móvil (Expo / React Native).
-- Feed social: publicaciones, fotos y seguir personas y lugares.
+- Feed social: publicaciones en el inicio, me gusta, comentarios y seguir personas y lugares. (Las publicaciones en el perfil del anfitrión ya están: [[publicaciones]].)
 - Chat grupal por oferta. Reseñas en ambos sentidos.
 - Más ciudades y regiones. Quechua y aimara.
 - Escala cuando haga falta: Redis, buscador dedicado y réplicas de lectura.
@@ -149,3 +149,4 @@ Backend Spring Boot 4.2 + Modulith, frontend Next 16 (es/en), PostgreSQL 17 + Po
 ## Historial
 - 2026-12-07: backend de los pasos 1–7 hecho y probado (33 tests de integración y límites de módulos). Sin código de verificación de correo ni Google en el MVP; chat por WebSocket; solo PEN; el anfitrión marca la experiencia como completada.
 - 2026-12-07: frontend de los pasos 1–7 (todas las pantallas, chat y avisos en vivo, panel admin). Typecheck, lint, Vitest (18) y build pasan; falta el recorrido en el navegador.
+- 2026-12-07: adelantado de la fase 2, a pedido del usuario: publicaciones de fotos en el perfil del anfitrión ([[publicaciones]]) y perfil al estilo de Instagram.

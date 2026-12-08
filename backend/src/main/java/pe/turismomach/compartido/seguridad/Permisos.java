@@ -17,6 +17,7 @@ public final class Permisos {
     public static final String REPORTE_CREAR = "reporte:crear";
     public static final String REPORTE_RESOLVER = "reporte:resolver";
     public static final String USUARIO_GESTIONAR = "usuario:gestionar";
+    public static final String PUBLICACION_CREAR = "publicacion:crear";
 
     private Permisos() {}
 }

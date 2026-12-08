@@ -74,6 +74,7 @@ public class ModeracionService {
             return new ReporteAdmin(r.getId(), r.getTipo(), r.getObjetivoId(), r.getMotivo(), r.getDetalle(), r.getEstado(),
                     resumenes.getOrDefault(r.getReportanteId(), PersonaResumen.desconocida(r.getReportanteId())),
                     o.contenido(r.getObjetivoId()).orElse(null),
+                    o.foto(r.getObjetivoId()).orElse(null),
                     responsable == null ? null : resumenes.getOrDefault(responsable, PersonaResumen.desconocida(responsable)),
                     o.accionesPosibles(),
                     reportes.countByTipoAndObjetivoIdAndEstado(r.getTipo(), r.getObjetivoId(), EstadoReporte.PENDIENTE),

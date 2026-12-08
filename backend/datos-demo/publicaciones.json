@@ -1,0 +1,357 @@
+{
+  "rosa": [
+    {
+      "dias": 1,
+      "lugar": "isla-taquile",
+      "fotos": [
+        "publicaciones/trucha-5.jpg",
+        "publicaciones/trucha-6.jpg"
+      ],
+      "texto": "Almuerzo con el grupo de hoy: trucha del lago y papas nativas. Gracias, familia de Arequipa, por las ganas de aprender a tejer. ¡Vuelvan pronto!"
+    },
+    {
+      "dias": 4,
+      "lugar": "isla-taquile",
+      "fotos": [
+        "publicaciones/mercado-13.jpg"
+      ],
+      "texto": "Llegó lana de alpaca para el telar. El sábado la hilamos juntos y la teñimos con plantas: chilca para el verde y cochinilla para el rojo."
+    },
+    {
+      "dias": 9,
+      "lugar": "isla-taquile",
+      "fotos": [
+        "isla-taquile-2.jpg",
+        "isla-taquile-3.jpg"
+      ],
+      "texto": "Camino a la plaza con el grupo del jueves. Siempre nos quedamos un rato mirando el lago."
+    },
+    {
+      "dias": 23,
+      "lugar": "isla-taquile",
+      "fotos": [
+        "publicaciones/atardecer-6.jpg"
+      ],
+      "texto": "Aviso: desde diciembre la salida de los sábados es a las 7:30, no a las 7. Abríguense, que en el lago corre viento."
+    },
+    {
+      "dias": 38,
+      "lugar": "isla-amantani",
+      "fotos": [
+        "isla-amantani-1.jpg"
+      ],
+      "texto": "Noche en Amantaní con mis primos. Todavía quedan dos cupos para el próximo viernes."
+    },
+    {
+      "dias": 55,
+      "lugar": "isla-taquile",
+      "fotos": [
+        "isla-taquile-1.jpg"
+      ],
+      "texto": "Taquile en temporada seca: cielo limpio y el lago de un azul que no se cree."
+    }
+  ],
+  "juan": [
+    {
+      "dias": 2,
+      "lugar": "islas-flotantes-de-los-uros",
+      "fotos": [
+        "publicaciones/totora-11.jpg",
+        "publicaciones/totora-9.jpg"
+      ],
+      "texto": "Así quedó la balsa nueva después de tres semanas de trabajo. El grupo de ayer fue el primero en subir."
+    },
+    {
+      "dias": 6,
+      "lugar": "islas-flotantes-de-los-uros",
+      "fotos": [
+        "publicaciones/atardecer-4.jpg"
+      ],
+      "texto": "Atardecer de hoy desde la isla. Vale la pena quedarse hasta el final."
+    },
+    {
+      "dias": 12,
+      "lugar": "islas-flotantes-de-los-uros",
+      "fotos": [
+        "publicaciones/totora-6.jpg",
+        "publicaciones/totora-4.jpg"
+      ],
+      "texto": "La totora se corta, se seca y se teje. Cada dos semanas renovamos el piso de la isla."
+    },
+    {
+      "dias": 19,
+      "lugar": "islas-flotantes-de-los-uros",
+      "fotos": [
+        "publicaciones/totora-10.jpg"
+      ],
+      "texto": "Nuestra casa de totora. Los visitantes del sábado durmieron aquí y dicen que no pasaron frío."
+    },
+    {
+      "dias": 27,
+      "lugar": null,
+      "fotos": [
+        "publicaciones/trucha-0.jpg"
+      ],
+      "texto": "Pesca de la mañana: trucha frita para todos."
+    },
+    {
+      "dias": 44,
+      "lugar": "islas-flotantes-de-los-uros",
+      "fotos": [
+        "islas-flotantes-de-los-uros-2.jpg"
+      ],
+      "texto": "Temporada de aves en el lago. Si vienes, trae binoculares."
+    }
+  ],
+  "valentin": [
+    {
+      "dias": 3,
+      "lugar": "isla-amantani",
+      "fotos": [
+        "publicaciones/pachatata-0.jpg",
+        "publicaciones/pachatata-3.jpg"
+      ],
+      "texto": "Subida a Pachatata con el grupo de Lima. Arriba dejamos la ofrenda a la Pachamama."
+    },
+    {
+      "dias": 8,
+      "lugar": "isla-amantani",
+      "fotos": [
+        "publicaciones/pachatata-2.jpg"
+      ],
+      "texto": "El atardecer desde el templo. Nadie quería bajar."
+    },
+    {
+      "dias": 17,
+      "lugar": null,
+      "fotos": [
+        "publicaciones/papas-0.jpg",
+        "publicaciones/papas-1.jpg"
+      ],
+      "texto": "Así se hace el chuño: helada de noche, sol de día y pisarlo para sacarle el agua. Este año salió bueno."
+    },
+    {
+      "dias": 29,
+      "lugar": "isla-amantani",
+      "fotos": [
+        "publicaciones/terrazas-0.jpg"
+      ],
+      "texto": "El lago desde las terrazas, después de la cosecha de habas."
+    },
+    {
+      "dias": 50,
+      "lugar": "isla-amantani",
+      "fotos": [
+        "isla-amantani-2.jpg"
+      ],
+      "texto": "Amantaní después de la lluvia. Mañana subimos con el grupo a Pachamama."
+    }
+  ],
+  "lucia": [
+    {
+      "dias": 2,
+      "lugar": "llachon",
+      "fotos": [
+        "publicaciones/kayak-0.jpg"
+      ],
+      "texto": "Primera salida en kayak de la temporada. El lago estaba como espejo."
+    },
+    {
+      "dias": 7,
+      "lugar": null,
+      "fotos": [
+        "publicaciones/mercado-11.jpg",
+        "publicaciones/mercado-4.jpg"
+      ],
+      "texto": "Hierbas secas y especias de la feria del domingo. En la caminata te enseño a reconocerlas frescas en el cerro."
+    },
+    {
+      "dias": 14,
+      "lugar": null,
+      "fotos": [
+        "publicaciones/kayak-1.jpg"
+      ],
+      "texto": "Así de azul estaba el lago esta mañana."
+    },
+    {
+      "dias": 21,
+      "lugar": "llachon",
+      "fotos": [
+        "llachon-3.jpg"
+      ],
+      "texto": "Llachón desde el camino de la península. Las caminatas de plantas medicinales salen de aquí."
+    },
+    {
+      "dias": 40,
+      "lugar": "llachon",
+      "fotos": [
+        "llachon-2.jpg"
+      ],
+      "texto": "Bienvenida al grupo del domingo en la casa de la familia."
+    }
+  ],
+  "marco": [
+    {
+      "dias": 1,
+      "lugar": "chullpas-de-sillustani",
+      "fotos": [
+        "publicaciones/umayo-1.jpg",
+        "publicaciones/umayo-0.jpg"
+      ],
+      "texto": "Sillustani y la laguna Umayo con el grupo del domingo. La luz de las cinco no falla."
+    },
+    {
+      "dias": 10,
+      "lugar": null,
+      "fotos": [
+        "publicaciones/llamas-0.jpg"
+      ],
+      "texto": "Compañía inesperada a orillas del lago."
+    },
+    {
+      "dias": 18,
+      "lugar": "chullpas-de-cutimbo",
+      "fotos": [
+        "chullpas-de-cutimbo-1.jpg"
+      ],
+      "texto": "Cutimbo al mediodía. En la visita te muestro los relieves de pumas y serpientes de las chullpas."
+    },
+    {
+      "dias": 33,
+      "lugar": "aramu-muru",
+      "fotos": [
+        "aramu-muru-2.jpg"
+      ],
+      "texto": "La puerta de Aramu Muru. Cada quien trae su historia; yo te cuento la arqueológica."
+    }
+  ],
+  "elena": [
+    {
+      "dias": 1,
+      "lugar": null,
+      "fotos": [
+        "publicaciones/diablada-1.jpg",
+        "publicaciones/diablada-2.jpg"
+      ],
+      "texto": "Faltan dos meses para la Candelaria y los talleres de máscaras ya no paran. ¿Te animas a ver uno por dentro?"
+    },
+    {
+      "dias": 5,
+      "lugar": null,
+      "fotos": [
+        "publicaciones/mercado-7.jpg",
+        "publicaciones/mercado-3.jpg"
+      ],
+      "texto": "Recorrido de mercado con el grupo de hoy: oca, ajíes y verduras de mil colores."
+    },
+    {
+      "dias": 11,
+      "lugar": null,
+      "fotos": [
+        "publicaciones/papas-2.jpg"
+      ],
+      "texto": "Maíz, chuño y ají de carne: el almuerzo que más gustó esta semana."
+    },
+    {
+      "dias": 20,
+      "lugar": null,
+      "fotos": [
+        "publicaciones/ceramica-13.jpg"
+      ],
+      "texto": "Los trajes de caporales ya se están preparando para la Candelaria."
+    },
+    {
+      "dias": 31,
+      "lugar": "mirador-kuntur-wasi",
+      "fotos": [
+        "mirador-kuntur-wasi-1.jpg"
+      ],
+      "texto": "Desde el Kuntur Wasi se ve todo el lago. Lleven agua, que la subida cansa."
+    },
+    {
+      "dias": 46,
+      "lugar": null,
+      "fotos": [
+        "publicaciones/papas-10.jpg"
+      ],
+      "texto": "La moraya, el chuño blanco, en el mercado. Va en la sopa y en el chairo."
+    },
+    {
+      "dias": 60,
+      "lugar": "catedral-de-puno",
+      "fotos": [
+        "catedral-de-puno-2.jpg"
+      ],
+      "texto": "La Catedral de Puno, punto de partida del recorrido nocturno."
+    }
+  ],
+  "teodoro": [
+    {
+      "dias": 6,
+      "lugar": null,
+      "fotos": [
+        "publicaciones/ceramica-5.jpg",
+        "publicaciones/ceramica-8.jpg"
+      ],
+      "texto": "Los toritos de Pucará sobre los techos cuidan la casa y traen prosperidad. En Chucuito todavía se ven muchos."
+    },
+    {
+      "dias": 16,
+      "lugar": "juli-la-pequena-roma-de-america",
+      "fotos": [
+        "juli-la-pequena-roma-de-america-1.jpg"
+      ],
+      "texto": "Juli, la pequeña Roma de América: cuatro iglesias coloniales en un mismo pueblo."
+    },
+    {
+      "dias": 26,
+      "lugar": "templo-de-la-fertilidad-inca-uyo",
+      "fotos": [
+        "templo-de-la-fertilidad-inca-uyo-2.jpg"
+      ],
+      "texto": "Inca Uyo esta mañana, antes de que lleguen los buses."
+    },
+    {
+      "dias": 42,
+      "lugar": null,
+      "fotos": [
+        "publicaciones/llamas-11.jpg"
+      ],
+      "texto": "Una alpaca y, al fondo, la isla Challeca."
+    }
+  ],
+  "nilda": [
+    {
+      "dias": 3,
+      "lugar": null,
+      "fotos": [
+        "publicaciones/alpacas-3.jpg"
+      ],
+      "texto": "Una alpaca suri en la feria ganadera de Juliaca. ¡Mira ese vellón!"
+    },
+    {
+      "dias": 13,
+      "lugar": "lampa-la-ciudad-rosada",
+      "fotos": [
+        "lampa-la-ciudad-rosada-1.jpg"
+      ],
+      "texto": "Lampa, la ciudad rosada, un domingo en la mañana."
+    },
+    {
+      "dias": 22,
+      "lugar": null,
+      "fotos": [
+        "publicaciones/ceramica-7.jpg"
+      ],
+      "texto": "Toritos de Pucará, a una hora de Lampa: el regalo que todos se llevan."
+    },
+    {
+      "dias": 37,
+      "lugar": null,
+      "fotos": [
+        "publicaciones/llamas-3.jpg"
+      ],
+      "texto": "En los caminos del altiplano siempre hay que frenar por las llamas."
+    }
+  ]
+}

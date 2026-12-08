@@ -22,6 +22,25 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/publicaciones/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Una publicación (público) */
+        get: operations["detalle"];
+        /** Cambiar el texto o el lugar de una publicación propia */
+        put: operations["editar"];
+        post?: never;
+        /** Eliminar una publicación propia */
+        delete: operations["eliminar"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/ofertas/{id}": {
         parameters: {
             query?: never;
@@ -30,7 +49,7 @@ export interface paths {
             cookie?: never;
         };
         /** Detalle de una oferta (público; un borrador solo lo ve su anfitrión) */
-        get: operations["detalle"];
+        get: operations["detalle_1"];
         /** Editar una oferta propia */
         put: operations["actualizar_1"];
         post?: never;
@@ -83,12 +102,12 @@ export interface paths {
             cookie?: never;
         };
         /** Detalle de un lugar (también borradores) */
-        get: operations["detalle_1"];
+        get: operations["detalle_2"];
         /** Editar un lugar */
         put: operations["actualizar_3"];
         post?: never;
         /** Eliminar un lugar en borrador */
-        delete: operations["eliminar"];
+        delete: operations["eliminar_1"];
         options?: never;
         head?: never;
         patch?: never;
@@ -248,6 +267,24 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/publicaciones": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Publicaciones del perfil de un anfitrión, de la más nueva a la más antigua (público) */
+        get: operations["delAnfitrion"];
+        put?: never;
+        /** Compartir una publicación en mi perfil (de 1 a 10 fotos; texto y lugar opcionales) */
+        post: operations["crear_2"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/ofertas": {
         parameters: {
             query?: never;
@@ -255,11 +292,11 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** Próximas ofertas publicadas, por lugar, fechas o cercanía (público) */
+        /** Próximas ofertas publicadas, por lugar, anfitrión, fechas o cercanía (público) */
         get: operations["buscar"];
         put?: never;
         /** Crear una oferta (queda en borrador) */
-        post: operations["crear_2"];
+        post: operations["crear_3"];
         delete?: never;
         options?: never;
         head?: never;
@@ -635,7 +672,7 @@ export interface paths {
         get: operations["buscar_1"];
         put?: never;
         /** Crear un lugar (queda en borrador) */
-        post: operations["crear_3"];
+        post: operations["crear_4"];
         delete?: never;
         options?: never;
         head?: never;
@@ -956,7 +993,7 @@ export interface paths {
             cookie?: never;
         };
         /** Detalle de un lugar publicado */
-        get: operations["detalle_2"];
+        get: operations["detalle_3"];
         put?: never;
         post?: never;
         delete?: never;
@@ -1264,6 +1301,50 @@ export interface components {
             /** Format: date-time */
             miembroDesde: string;
         };
+        EditarPublicacionRequest: {
+            texto?: string;
+            /** Format: uuid */
+            lugarId?: string;
+        };
+        ApiResponsePublicacionDetalle: {
+            success: boolean;
+            message?: string;
+            data?: components["schemas"]["PublicacionDetalle"];
+        };
+        FotoPublicacion: {
+            /** Format: uuid */
+            id: string;
+            url: string;
+        };
+        LugarResumen: {
+            /** Format: uuid */
+            id: string;
+            slug: string;
+            nombre: string;
+            ciudad: string;
+            zonaHoraria: string;
+            fotoUrl?: string;
+            /** Format: double */
+            latitud: number;
+            /** Format: double */
+            longitud: number;
+        };
+        PersonaResumen: {
+            /** Format: uuid */
+            id: string;
+            nombre: string;
+            fotoUrl?: string;
+        };
+        PublicacionDetalle: {
+            /** Format: uuid */
+            id: string;
+            anfitrion: components["schemas"]["PersonaResumen"];
+            texto?: string;
+            lugar?: components["schemas"]["LugarResumen"];
+            fotos: components["schemas"]["FotoPublicacion"][];
+            /** Format: date-time */
+            creadaEn: string;
+        };
         GuardarOfertaRequest: {
             /** Format: uuid */
             lugarId: string;
@@ -1283,19 +1364,6 @@ export interface components {
             success: boolean;
             message?: string;
             data?: components["schemas"]["OfertaDetalle"];
-        };
-        LugarResumen: {
-            /** Format: uuid */
-            id: string;
-            slug: string;
-            nombre: string;
-            ciudad: string;
-            zonaHoraria: string;
-            fotoUrl?: string;
-            /** Format: double */
-            latitud: number;
-            /** Format: double */
-            longitud: number;
         };
         OfertaDetalle: {
             /** Format: uuid */
@@ -1325,12 +1393,6 @@ export interface components {
             /** Format: uuid */
             id: string;
             url: string;
-        };
-        PersonaResumen: {
-            /** Format: uuid */
-            id: string;
-            nombre: string;
-            fotoUrl?: string;
         };
         ActualizarAnfitrionRequest: {
             presentacion: string;
@@ -1501,12 +1563,18 @@ export interface components {
         };
         CrearReporteRequest: {
             /** @enum {string} */
-            tipo: "USUARIO" | "OFERTA" | "RESENA" | "MENSAJE";
+            tipo: "USUARIO" | "OFERTA" | "RESENA" | "MENSAJE" | "PUBLICACION";
             /** Format: uuid */
             objetivoId: string;
             /** @enum {string} */
             motivo: "SPAM" | "FRAUDE" | "ACOSO" | "INAPROPIADO" | "OTRO";
             detalle?: string;
+        };
+        CrearPublicacionRequest: {
+            fotos: string[];
+            texto?: string;
+            /** Format: uuid */
+            lugarId?: string;
         };
         CancelarOfertaRequest: {
             motivo: string;
@@ -1725,6 +1793,23 @@ export interface components {
             success: boolean;
             message?: string;
             data?: components["schemas"]["RegionDto"][];
+        };
+        ApiResponsePageResponsePublicacionDetalle: {
+            success: boolean;
+            message?: string;
+            data?: components["schemas"]["PageResponsePublicacionDetalle"];
+        };
+        PageResponsePublicacionDetalle: {
+            content: components["schemas"]["PublicacionDetalle"][];
+            /** Format: int32 */
+            page: number;
+            /** Format: int32 */
+            size: number;
+            /** Format: int64 */
+            totalElements: number;
+            /** Format: int32 */
+            totalPages: number;
+            last: boolean;
         };
         ApiResponsePageResponseOfertaTarjeta: {
             success: boolean;
@@ -2042,7 +2127,7 @@ export interface components {
             /** Format: uuid */
             id: string;
             /** @enum {string} */
-            tipo: "USUARIO" | "OFERTA" | "RESENA" | "MENSAJE";
+            tipo: "USUARIO" | "OFERTA" | "RESENA" | "MENSAJE" | "PUBLICACION";
             /** Format: uuid */
             objetivoId: string;
             /** @enum {string} */
@@ -2052,6 +2137,7 @@ export interface components {
             estado: "PENDIENTE" | "RESUELTO" | "DESCARTADO";
             reportante: components["schemas"]["PersonaResumen"];
             contenido?: string;
+            fotoUrl?: string;
             responsable?: components["schemas"]["PersonaResumen"];
             accionesPosibles: ("NINGUNA" | "OCULTAR_CONTENIDO" | "CANCELAR_OFERTA" | "SUSPENDER_CUENTA")[];
             /** Format: int64 */
@@ -2146,6 +2232,76 @@ export interface operations {
         };
     };
     detalle: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ApiResponsePublicacionDetalle"];
+                };
+            };
+        };
+    };
+    editar: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["EditarPublicacionRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ApiResponsePublicacionDetalle"];
+                };
+            };
+        };
+    };
+    eliminar: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ApiResponseVoid"];
+                };
+            };
+        };
+    };
+    detalle_1: {
         parameters: {
             query?: never;
             header?: never;
@@ -2263,7 +2419,7 @@ export interface operations {
             };
         };
     };
-    detalle_1: {
+    detalle_2: {
         parameters: {
             query?: never;
             header?: never;
@@ -2311,7 +2467,7 @@ export interface operations {
             };
         };
     };
-    eliminar: {
+    eliminar_1: {
         parameters: {
             query?: never;
             header?: never;
@@ -2574,10 +2730,59 @@ export interface operations {
             };
         };
     };
+    delAnfitrion: {
+        parameters: {
+            query: {
+                anfitrion: string;
+                pagina?: number;
+                tamano?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ApiResponsePageResponsePublicacionDetalle"];
+                };
+            };
+        };
+    };
+    crear_2: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "multipart/form-data": components["schemas"]["CrearPublicacionRequest"];
+            };
+        };
+        responses: {
+            /** @description Created */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ApiResponsePublicacionDetalle"];
+                };
+            };
+        };
+    };
     buscar: {
         parameters: {
             query?: {
                 lugar?: string | null;
+                anfitrion?: string | null;
                 desde?: string | null;
                 hasta?: string | null;
                 lat?: number | null;
@@ -2603,7 +2808,7 @@ export interface operations {
             };
         };
     };
-    crear_2: {
+    crear_3: {
         parameters: {
             query?: never;
             header?: never;
@@ -3179,7 +3384,7 @@ export interface operations {
             };
         };
     };
-    crear_3: {
+    crear_4: {
         parameters: {
             query?: never;
             header?: never;
@@ -3616,7 +3821,7 @@ export interface operations {
             };
         };
     };
-    detalle_2: {
+    detalle_3: {
         parameters: {
             query?: never;
             header?: never;

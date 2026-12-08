@@ -22,7 +22,7 @@ export function Marca({ compacta = false, className }: { compacta?: boolean; cla
     <span className={cn("inline-flex items-center gap-2.5", className)}>
       <Chakana />
       {!compacta && (
-        <span className="text-xl font-semibold tracking-tight text-tinta">
+        <span className="text-xl font-bold tracking-[-0.03em] text-tinta font-stretch-[115%]">
           turismo<span className="text-lago-500 dark:text-lago-400">mach</span>
         </span>
       )}

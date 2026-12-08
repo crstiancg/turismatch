@@ -1,4 +1,4 @@
-import { Suspense } from "react";
+import { Suspense, ViewTransition } from "react";
 import { BarraLateral, CabeceraMovil, PestanasMovil } from "@/components/app/navegacion";
 import { MensajesAcoplados } from "@/features/chat/mensajes-acoplados";
 import { obtenerDiccionario } from "@/i18n/diccionarios";
@@ -20,9 +20,12 @@ export default async function LayoutApp({ children }: LayoutProps<"/[lang]">) {
         <Suspense fallback={<div className="h-14 border-b border-linea lg:hidden" />}>
           <CabeceraMovil textos={t.nav} />
         </Suspense>
-        <div id="contenido" className="flex flex-1 flex-col">
-          {children}
-        </div>
+        {/* Al navegar, el contenido sale rápido y el nuevo entra subiendo un poco (la navegación queda quieta). */}
+        <ViewTransition default="pagina">
+          <div id="contenido" className="flex flex-1 flex-col">
+            {children}
+          </div>
+        </ViewTransition>
         <Suspense>
           <PestanasMovil textos={t.nav} />
         </Suspense>

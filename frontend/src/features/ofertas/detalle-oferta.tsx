@@ -210,7 +210,7 @@ export function DetalleOferta({
               <CarruselFotos
                 fotos={fotos}
                 sizes="(min-width: 1024px) 720px, 100vw"
-                className="aspect-[4/5] sm:aspect-[3/2] sm:rounded-3xl"
+                className="aspect-[4/3] sm:aspect-[3/2] sm:rounded-3xl"
                 textos={{
                   anterior: comun.fotoAnterior,
                   siguiente: comun.fotoSiguiente,

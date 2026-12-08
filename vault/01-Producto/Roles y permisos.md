@@ -22,6 +22,7 @@ A futuro, sin cambiar el modelo: roles más finos para el equipo, como `MODERADO
 | Ver lugares, ofertas, perfiles y reseñas (lectura pública, sin permiso) | ✅ | ✅ | ✅ | ✅ |
 | `lugar:gestionar` | | | | ✅ |
 | `oferta:publicar` (propias) | | | ✅ | |
+| `publicacion:crear` (fotos en su perfil; edita y borra solo las suyas) | | | ✅ | |
 | `anfitrion:solicitar` | | ✅ | | |
 | `anfitrion:verificar` | | | | ✅ |
 | `solicitud:crear` (el anfitrión lo tiene porque conserva VIAJERO) | | ✅ | ✅ | |
@@ -33,7 +34,7 @@ A futuro, sin cambiar el modelo: roles más finos para el equipo, como `MODERADO
 | `usuario:gestionar` (suspender, asignar roles) | | | | ✅ |
 
 ## Implementación
-- Tablas: `rol`, `permiso`, `rol_permiso`, `cuenta_rol` (módulo [[identidad]], `V3__identidad.sql`). Los permisos de cada rol viven en la base de datos, así se ajustan sin redeploy. Son 11 permisos.
+- Tablas: `rol`, `permiso`, `rol_permiso`, `cuenta_rol` (módulo [[identidad]], `V3__identidad.sql`). Los permisos de cada rol viven en la base de datos, así se ajustan sin redeploy. Son 12 permisos (`publicacion:crear` llegó en `V13__publicaciones.sql`).
 - El JWT lleva **solo** el id de la cuenta (`sub`) y la fecha de emisión. Roles, permisos y estado se leen en cada petición desde `CuentasEnCache` (Caffeine, 1 minuto), que se invalida en cada cambio: suspender o quitar un rol tiene efecto inmediato, sin esperar a que venza el token.
 - *Authorities* de Spring: los permisos y además `ROLE_<rol>` (para `hasRole('ADMIN')`).
 - Endpoints protegidos con `@PreAuthorize("hasAuthority('oferta:publicar')")`.
@@ -42,3 +43,4 @@ A futuro, sin cambiar el modelo: roles más finos para el equipo, como `MODERADO
 
 ## Historial
 - 2026-12-07: tabla corregida con lo implementado (11 permisos; las lecturas públicas no son permisos) y cómo se cargan las authorities
+- 2026-12-07: `publicacion:crear` para el anfitrión ([[publicaciones]])

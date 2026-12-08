@@ -9,6 +9,7 @@ import { FotoLugar } from "@/features/lugares/tarjeta-lugar";
 import type { Diccionario } from "@/i18n/diccionarios";
 import type { Esquemas } from "@/lib/api/cliente";
 import { duracion, fechaHora, interpolar, relativo } from "@/lib/formato";
+import { useProporcion } from "@/lib/proporcion";
 
 export type TextosPublicacion = Diccionario["feed"]["publicacion"];
 
@@ -32,15 +33,18 @@ export function Publicacion({
   const href = ruta(`/ofertas/${oferta.id}`);
   const van = oferta.cuposTotales - oferta.cuposDisponibles;
   const agotada = oferta.cuposDisponibles === 0;
+  const foto = oferta.fotoUrl ?? oferta.lugar.fotoUrl;
+  // La foto se muestra con su forma real (horizontal o vertical), acotada entre 4:5 y 1.91:1.
+  const [proporcion, alCargarFoto] = useProporcion(foto);
 
   return (
-    <article className="flex flex-col gap-3 border-b border-linea pb-8">
+    <article className="group/pub flex animate-aparecer flex-col gap-3.5 border-b border-linea pb-9">
       <header className="flex items-center gap-3 px-4 sm:px-0">
-        <Link href={ruta(`/anfitriones/${oferta.anfitrion.id}`)} className="shrink-0 rounded-full focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lago-500">
+        <Link href={ruta(`/anfitriones/${oferta.anfitrion.id}`)} className="shrink-0 rounded-full ring-1 ring-linea ring-offset-2 ring-offset-fondo transition-transform duration-300 ease-resorte hover:scale-105 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lago-500">
           <Avatar nombre={oferta.anfitrion.nombre} fotoUrl={oferta.anfitrion.fotoUrl} tamano="md" />
         </Link>
         <div className="min-w-0 flex-1">
-          <p className="flex items-center gap-1 text-sm font-semibold">
+          <p className="flex items-center gap-1 text-[0.95rem] font-semibold tracking-tight">
             <Link href={ruta(`/anfitriones/${oferta.anfitrion.id}`)} className="truncate hover:underline">
               {oferta.anfitrion.nombre}
             </Link>
@@ -52,19 +56,28 @@ export function Publicacion({
           </Link>
         </div>
         {valoracion && valoracion.total > 0 ? (
-          <span className="flex shrink-0 items-center gap-1 text-sm font-medium" title={interpolar(textos.resenas, { n: valoracion.total })}>
-            <Star aria-hidden className="size-4 fill-tinta text-tinta" />
+          <span className="flex shrink-0 items-center gap-1 rounded-full bg-superficie py-1 pr-2.5 pl-2 text-sm font-semibold tabular-nums" title={interpolar(textos.resenas, { n: valoracion.total })}>
+            <Star aria-hidden className="size-4 fill-inti-500 text-inti-500" />
             {valoracion.promedio.toFixed(1)}
             <span className="font-normal text-tinta-suave">({valoracion.total})</span>
           </span>
         ) : (
-          <span className="shrink-0 rounded-full bg-superficie px-2.5 py-0.5 text-xs font-medium text-tinta">{textos.nuevo}</span>
+          <span className="shrink-0 rounded-full bg-acento-500/10 px-2.5 py-1 text-xs font-semibold text-acento-600 dark:text-acento-100">{textos.nuevo}</span>
         )}
       </header>
 
-      <Link href={href} className="relative block aspect-[4/5] overflow-hidden bg-superficie sm:rounded-2xl">
-        <FotoLugar url={oferta.fotoUrl ?? oferta.lugar.fotoUrl} alt={oferta.titulo} sizes="(min-width: 640px) 560px, 100vw" prioridad={prioridad} />
-        <span className="absolute top-3 left-3 rounded-full bg-black/55 px-3 py-1 text-xs font-medium text-white backdrop-blur-md">
+      <Link
+        href={href}
+        style={{ aspectRatio: proporcion }}
+        className="relative block overflow-hidden bg-superficie transition-[aspect-ratio] duration-500 ease-salida sm:rounded-[1.75rem] [&_img]:group-hover/pub:scale-[1.035] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-lago-500"
+      >
+        <FotoLugar url={foto} alt={oferta.titulo} sizes="(min-width: 640px) 608px, 100vw" prioridad={prioridad} alCargar={alCargarFoto} />
+        {/* Cristal sobre la foto: se lee sobre cielo o lago sin oscurecer la imagen con un degradado. */}
+        <span className="absolute top-3.5 left-3.5 inline-flex items-center gap-1.5 rounded-full bg-black/35 py-1.5 pr-3 pl-2.5 text-xs font-semibold text-white ring-1 ring-white/20 backdrop-blur-xl">
+          <span aria-hidden className="relative flex size-2">
+            <span className="absolute inset-0 animate-latido rounded-full bg-white/70" />
+            <span className="relative size-2 rounded-full bg-white" />
+          </span>
           {relativo(oferta.inicio, idioma)}
         </span>
         {agotada && (
@@ -74,10 +87,10 @@ export function Publicacion({
 
       <div className="flex flex-col gap-2.5 px-4 pt-1 sm:px-0">
         <Link href={href}>
-          <h2 className="text-xl leading-snug font-semibold tracking-tight text-balance hover:underline">{oferta.titulo}</h2>
+          <h2 className="text-[1.4rem] leading-tight font-bold tracking-[-0.02em] text-balance font-stretch-[105%] decoration-2 underline-offset-4 hover:underline">{oferta.titulo}</h2>
         </Link>
 
-        <ul className="flex flex-wrap gap-x-4 gap-y-1 text-sm text-tinta-suave">
+        <ul className="flex flex-wrap gap-x-4 gap-y-1 text-sm text-tinta-suave [&_svg]:text-tinta">
           <li className="flex items-center gap-1.5">
             <CalendarDays aria-hidden className="size-4" />
             {fechaHora(oferta.inicio, oferta.lugar.zonaHoraria, idioma)}
@@ -117,7 +130,7 @@ function Verificado({ etiqueta }: { etiqueta: string }) {
 
 export function PublicacionCargando() {
   return (
-    <div aria-hidden className="flex flex-col gap-3 border-b border-linea pb-8">
+    <div aria-hidden className="flex flex-col gap-3.5 border-b border-linea pb-9">
       <div className="flex items-center gap-3 px-4 sm:px-0">
         <div className="size-11 animate-pulse rounded-full bg-linea" />
         <div className="flex flex-col gap-1.5">
@@ -125,7 +138,7 @@ export function PublicacionCargando() {
           <div className="h-2.5 w-20 animate-pulse rounded bg-linea" />
         </div>
       </div>
-      <div className="aspect-[4/5] animate-pulse bg-superficie sm:rounded-2xl" />
+      <div className="aspect-[4/3] animate-pulse bg-superficie sm:rounded-[1.75rem]" />
       <div className="flex flex-col gap-2 px-4 pt-1 sm:px-0">
         <div className="h-4 w-3/4 animate-pulse rounded bg-linea" />
         <div className="h-3 w-1/2 animate-pulse rounded bg-linea" />

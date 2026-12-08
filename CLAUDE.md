@@ -20,8 +20,8 @@ Después de cambiar un módulo:
 - Backend: Java 21, Spring Boot, Spring Modulith; paquete base `pe.turismomach` → `backend/`
 - Frontend: Next.js (App Router, TypeScript) → `frontend/`
 - Datos: PostgreSQL + PostGIS con migraciones Flyway; imágenes en almacenamiento compatible con S3 (MinIO en local)
-- Desarrollo 100 % local, **sin Docker**: PostgreSQL 17 + PostGIS instalado (localhost:5432, base `turismomach`), archivos en disco (`backend/almacenamiento-local/`). Secretos locales en `backend/config/application-dev.yml` (gitignored).
-- Producción: Docker + S3. Docker solo se usa en desarrollo para Testcontainers.
+- Desarrollo local: PostgreSQL 17 + PostGIS instalado (localhost:5432, base `turismomach`) u opcionalmente en Docker (`deploy/local/docker-compose.yml`, ADR-0014); backend y frontend siempre fuera de Docker; archivos en disco (`backend/almacenamiento-local/`). Secretos locales en `backend/config/application-dev.yml` (gitignored). Guía para desarrolladores: `INSTALACION.md`.
+- Producción: Docker + S3. Entorno demo en Dokploy: `deploy/demo/` (ADR-0013).
 
 ## Comandos
 

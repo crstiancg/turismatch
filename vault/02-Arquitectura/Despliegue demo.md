@@ -6,6 +6,7 @@ tags: [arquitectura, despliegue]
 El entorno para mostrarle la app al cliente. La decisión y sus límites están en [[ADR-0013 Entorno demo para el cliente]].
 
 ## Dónde está
+- **URL**: https://turismomach.209-145-61-241.sslip.io (desplegado el 2026-12-08).
 - Dokploy del usuario, proyecto **`turismomach-demo`**, servicio de tipo Compose. Es un proyecto aparte: los demás proyectos del servidor no se tocan.
 - Código:
   - `deploy/demo/docker-compose.yml`;
@@ -48,3 +49,5 @@ Las de `deploy/demo/.env.example`. Viven solo en Dokploy. Las contraseñas gener
 - La primera vez, el backend tarda en arrancar porque `DatosDemo` sube unas 160 fotos a MinIO.
 - Los correos no se envían: quedan en el log del backend (`CorreoEnLog`).
 - Para empezar de cero, borra los dos volúmenes del compose desde Dokploy y vuelve a desplegar.
+- La primera vez se construyó en dos pasos para no saturar el servidor (8 GB, compartido): primero el backend (campo *Command* con `... up -d --build turismomach-api`) y luego todo con el comando por defecto. Ahora el *Command* está vacío (por defecto). Un redespliegue normal reusa la caché del backend.
+- Swagger queda abierto con `prod` (`/v3/api-docs`, `/swagger-ui.html`): hay que cerrarlo antes del entorno público.

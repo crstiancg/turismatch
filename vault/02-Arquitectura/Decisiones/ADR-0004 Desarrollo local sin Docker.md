@@ -15,3 +15,5 @@ fecha: 2026-12-07
 - Docker sigue haciendo falta solo para los tests de integración (Testcontainers) y para producción.
 
 **Consecuencias.** Arranque inmediato y sin contenedores. A cambio, cada desarrollador instala PostgreSQL + PostGIS. Como el almacenamiento local no sirve en producción, `application-prod.yml` fija `tipo: s3`.
+
+> Ampliada por [[ADR-0014 Base de datos en Docker como opción de desarrollo]]: la base también puede correr en Docker, como opción.

@@ -12,6 +12,7 @@ Mapa del vault. Toda sesión de trabajo empieza aquí.
 - [[Hoja de ruta]]: los 10 pasos hasta el piloto en Puno, y la fase 2
 
 ## Arquitectura
+- Instalación para desarrolladores: `INSTALACION.md`, en la raíz del repositorio
 - [[Stack]]
 - [[Estructura del repositorio]]
 - [[Convenciones backend]]
@@ -31,6 +32,7 @@ Mapa del vault. Toda sesión de trabajo empieza aquí.
   - [[ADR-0011 Portada en la raíz y el inicio en su propia ruta]]
   - [[ADR-0012 Paleta de identidad de la portada]]
   - [[ADR-0013 Entorno demo para el cliente]]
+  - [[ADR-0014 Base de datos en Docker como opción de desarrollo]]
 
 ## Módulos
 

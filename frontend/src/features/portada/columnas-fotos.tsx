@@ -9,8 +9,11 @@ type Ficha =
   | { tipo: "foto"; foto: ClaveFoto; region: ClaveRegion; forma: string }
   | { tipo: "color"; texto: number; clase: string };
 
-/** Tres columnas que suben y bajan sin parar: fotos de todo el Perú con su región, y fichas de color con lo esencial. */
-const COLUMNAS: { fichas: Ficha[]; animacion: string }[] = [
+/**
+ * Columnas que suben y bajan sin parar: fotos de todo el Perú con su región, y fichas de color con lo esencial.
+ * La cuarta solo aparece en pantallas anchas (`2xl`), para que las fichas no crezcan de más.
+ */
+const COLUMNAS: { fichas: Ficha[]; animacion: string; soloAncho?: boolean }[] = [
   {
     animacion: "animate-columna",
     fichas: [
@@ -38,17 +41,31 @@ const COLUMNAS: { fichas: Ficha[]; animacion: string }[] = [
       { tipo: "foto", foto: "cuscoVinicunca", region: "cusco", forma: "aspect-[4/5]" },
     ],
   },
+  {
+    animacion: "animate-columna-inversa",
+    soloAncho: true,
+    fichas: [
+      { tipo: "foto", foto: "punoUros", region: "puno", forma: "aspect-[4/5]" },
+      { tipo: "foto", foto: "amazonasKuelap", region: "amazonas", forma: "aspect-square" },
+      { tipo: "foto", foto: "arequipaCondor", region: "arequipa", forma: "aspect-[3/4]" },
+      { tipo: "foto", foto: "icaParacas", region: "ica", forma: "aspect-square" },
+    ],
+  },
 ];
 
 type Props = { fichas: readonly string[]; regiones: Record<ClaveRegion, string> };
 
-/** Escritorio: el collage inclinado a la derecha del titular, hasta el borde. Decorativo (lo que dice ya está en el texto). */
+/**
+ * Escritorio: el collage inclinado a la derecha del titular. Decorativo (lo que dice ya está en el texto).
+ * Sin recorte propio: las fichas se ven enteras y el final del titular pasa por encima (el texto va en z-10).
+ * Llega al borde derecho (sin pasarse: las fichas son chicas) y solo lo recorta la sección, arriba y abajo.
+ */
 export function ColumnasFotos({ fichas, regiones }: Props) {
   return (
-    <div aria-hidden className="absolute inset-y-0 right-0 hidden w-[45vw] overflow-hidden lg:block">
-      <div className="absolute -inset-y-24 -right-10 -left-4 grid rotate-[-6deg] grid-cols-3 gap-4">
+    <div aria-hidden className="pointer-events-none absolute inset-y-0 right-0 hidden lg:block lg:w-[54vw] xl:w-[58vw]">
+      <div className="absolute -inset-y-24 right-0 left-0 grid rotate-[-6deg] grid-cols-3 gap-4 2xl:grid-cols-4">
         {COLUMNAS.map((c, i) => (
-          <div key={i} className={cn("flex flex-col", c.animacion)}>
+          <div key={i} className={cn("flex flex-col", c.animacion, c.soloAncho && "hidden 2xl:flex")}>
             {/* Dos veces la misma lista: la animación sube media altura y vuelve a empezar sin que se note el corte. */}
             {[...c.fichas, ...c.fichas].map((f, j) => (
               <FichaCollage key={j} ficha={f} fichas={fichas} regiones={regiones} className="mb-4" />
@@ -86,7 +103,7 @@ function FichaCollage({ ficha, fichas, regiones, fija = false, className }: { fi
   const foto = FOTOS[ficha.foto];
   return (
     <div className={cn("relative overflow-hidden rounded-[1.75rem] bg-chicha-800", !fija && ficha.forma, className)}>
-      <Image src={foto.imagen} alt="" placeholder="blur" sizes="(min-width: 1024px) 16vw, 13rem" className="size-full object-cover" />
+      <Image src={foto.imagen} alt="" placeholder="blur" sizes="(min-width: 1536px) 14vw, (min-width: 1024px) 18vw, 13rem" className="size-full object-cover" />
       <span className="absolute bottom-3 left-3 inline-flex items-center gap-1 rounded-full bg-white px-2.5 py-1 text-xs font-semibold text-chicha-950">
         <MapPin className="size-3" strokeWidth={2.5} />
         {regiones[ficha.region]}

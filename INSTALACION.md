@@ -12,6 +12,8 @@ Hay dos formas de tener la base de datos. Elige una:
 
 En las dos opciones, el backend y el frontend corren fuera de Docker. Así tienes recarga en caliente y depuras con tu editor.
 
+**Puertos en desarrollo**: app en 3000, API en 8080 y PostgreSQL en 5432. Si tienes otro proyecto que usa los mismos, mira «Cambiar los puertos» (paso 9). PostgreSQL sí se comparte: cada proyecto usa su propia base dentro del mismo servidor.
+
 ---
 
 ## 1. Lo que necesitas
@@ -207,12 +209,42 @@ npm run build
 | `password authentication failed for user "postgres"` | La contraseña del archivo de configuración no es la de tu PostgreSQL | Corrige `spring.datasource.password` |
 | `extension "postgis" is not available` | PostGIS no está instalado para PostgreSQL 17 | Opción A, paso 1 (o usa la opción B) |
 | `Connection refused` a `localhost:5432` | PostgreSQL apagado, o el contenedor no está arriba | Enciende el servicio, o ejecuta `docker compose -f deploy/local/docker-compose.yml ps` |
-| `Port 8080 was already in use` (o el 3000) | Otro programa usa el puerto | Ciérralo, o usa `SERVER_PORT=8081` en el backend y `BACKEND_URL` en `frontend/.env.local` |
+| `Port 8080 was already in use` (o el 3000) | Otro programa (u otro proyecto) usa el puerto | Ver «Cambiar los puertos», abajo |
 | No aparecen fotos ni personas demo | El backend no arrancó desde `backend/`, o la cuenta `rosa@demo…` ya existía | Arranca desde `backend/`; para recargar todo, sigue el paso 8 |
 | `./mvnw: Permission denied` | Falta el permiso de ejecución (macOS / Linux) | `chmod +x mvnw` |
 | La app dice que no hay conexión, o `/api` da 500 | El backend no está corriendo | Arranca el backend (paso 5) |
 | `npm install` se queja de la versión de Node | Node menor que 24 | Actualiza Node |
+| Inicias sesión y te saca enseguida, o el chat no conecta | Cambiaste el puerto de la app o de la API sin avisarle al otro lado | Ver «Cambiar los puertos», abajo |
 | Tildes rotas al ejecutar SQL con `psql` en Windows | Codificación de la consola | Antes de `psql`: `$env:PGCLIENTENCODING = "UTF8"` (PowerShell) o `set PGCLIENTENCODING=UTF8` (CMD). Ejecuta el SQL desde un archivo con `-f` |
+
+### Cambiar los puertos
+
+Sirve, por ejemplo, para trabajar en paralelo con otro proyecto que usa el 3000 y el 8080. Se hace con archivos locales que no se suben a Git, así que el repositorio no cambia. Hay que cambiar los dos lados, porque la app y la API tienen que saber una de la otra. Ejemplo con la API en 8100 y la app en 3100:
+
+1. **API**, en `backend/config/application-dev.yml`:
+   ```yaml
+   ---
+   # Puertos alternos. Para volver a 8080/3000, borra desde la línea "---".
+   server:
+     port: 8100
+   app:
+     identidad:
+       frontend-url: http://localhost:3100
+     cors:
+       allowed-origins: http://localhost:3100
+   ```
+   El `---` abre un segundo bloque dentro del mismo archivo. Así no hay que tocar lo que ya tenías.
+2. **App**, en `frontend/.env.local`:
+   ```bash
+   BACKEND_URL=http://localhost:8100
+   NEXT_PUBLIC_WS_URL=ws://localhost:8100/ws
+   ```
+3. **Arranca la app** con `npm run dev -- -p 3100`.
+
+**Para volver a la normalidad**:
+1. Borra el bloque del paso 1.
+2. Borra `frontend/.env.local`.
+3. Arranca la app con `npm run dev` de siempre.
 
 ## 10. Para seguir
 

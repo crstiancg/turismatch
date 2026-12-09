@@ -3,7 +3,6 @@ import { CabeceraPortada } from "@/features/portada/cabecera-portada";
 import { Cierre } from "@/features/portada/cierre";
 import { Cintas } from "@/features/portada/cintas";
 import { ComoFunciona } from "@/features/portada/como-funciona";
-import { Confianza } from "@/features/portada/confianza";
 import { GentePortada } from "@/features/portada/gente-portada";
 import { ParaAnfitriones } from "@/features/portada/para-anfitriones";
 import { PiePortada } from "@/features/portada/pie-portada";
@@ -21,8 +20,8 @@ export async function generateMetadata(): Promise<Metadata> {
 /**
  * Portada: qué es turismomach, para quien llega por primera vez. Fuera del marco de la app (sin barra ni pestañas).
  * Quien ya la conoce no la ve: el proxy lo lleva directo al inicio (`/inicio`). Ver `lib/portada.ts`.
- * Ritmo de fondos: morado de la marca → cintas → región (cambia de color) → teñido → neutro → teñido → morado →
- * amarillo → neutro → cochinilla → morado oscuro.
+ * Ritmo de fondos: morado de la marca → cintas → región (cambia de color) → teñido → neutro → teñido → amarillo →
+ * neutro → cochinilla → morado oscuro.
  */
 export default async function Portada() {
   const t = await obtenerDiccionario();
@@ -39,7 +38,6 @@ export default async function Portada() {
         <ComoFunciona textos={p.comoFunciona} />
         <GentePortada textos={p.gente} />
         <ProximasExperiencias textos={p.experiencias} textosTarjeta={t.ofertas.tarjeta} />
-        <Confianza textos={p.confianza} />
         <ParaAnfitriones textos={p.serAnfitrion} credito={p.credito} />
         <Preguntas textos={p.preguntas} />
         <Cierre textos={p.cierre} textosAcciones={acciones} />

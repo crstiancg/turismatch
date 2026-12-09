@@ -1125,41 +1125,6 @@
       "vacio": "New outings are coming soon. Meanwhile, discover the places.",
       "error": "We couldn't load the outings."
     },
-    "confianza": {
-      "titulo": "Going with new people takes trust",
-      "texto": "That's why we look after every part of the way:",
-      "cifras": {
-        "anfitriones": "verified hosts",
-        "lugares": "chosen places",
-        "salidas": "upcoming outings"
-      },
-      "puntos": [
-        {
-          "titulo": "Verified hosts",
-          "texto": "Our team reviews each host's ID and a selfie before they can post. You see it on their badge."
-        },
-        {
-          "titulo": "Hand-picked places",
-          "texto": "Our team builds the catalog: real places, with their altitude, location and photos."
-        },
-        {
-          "titulo": "Reviews from people who went",
-          "texto": "Only travelers who completed the outing with that host can review it."
-        },
-        {
-          "titulo": "Chat before you go",
-          "texto": "When the host accepts you, a chat opens to coordinate everything without sharing your number."
-        },
-        {
-          "titulo": "Clear costs",
-          "texto": "You see what it costs before joining, and you sort it out directly between you."
-        },
-        {
-          "titulo": "Easy to report",
-          "texto": "If something isn't right, report it right there and our team reviews it."
-        }
-      ]
-    },
     "serAnfitrion": {
       "titulo": "Always got a plan? Invite more people.",
       "texto": "Heading to the lake on Sunday, hiking up to a viewpoint or never missing the town festival? Post it as an outing and bring people along: one, two or a whole group. Share photos and chat with whoever joins.",

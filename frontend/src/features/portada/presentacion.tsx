@@ -13,6 +13,8 @@ type TextosRegiones = Diccionario["portada"]["regiones"]["lista"];
 /**
  * Lo primero que ve quien llega, sobre el morado de la marca: "Conoce [Cusco] con quien vive ahí", con la región
  * cambiando de color; las dos puertas; las caras de los anfitriones; y un collage de todo el Perú que no para de moverse.
+ * En escritorio el collage pasa por debajo del final del titular, que lleva sombra para leerse encima de las fotos. El párrafo
+ * es más angosto para no pisarlas: letra chica sobre una foto no se lee.
  */
 export function Presentacion({
   textos,
@@ -38,7 +40,7 @@ export function Presentacion({
             {textos.aviso}
           </p>
 
-          <h1 className="animate-subir text-[clamp(2.25rem,11.2vw,6.4rem)] leading-[0.9] lg:text-[clamp(4rem,6.4vw,6.4rem)] font-extrabold tracking-[-0.05em] font-stretch-[120%] [animation-delay:80ms]">
+          <h1 className="animate-subir text-[clamp(2.25rem,11.2vw,6.4rem)] leading-[0.9] lg:text-[clamp(4rem,6.4vw,6.4rem)] font-extrabold tracking-[-0.05em] font-stretch-[120%] text-shadow-lg text-shadow-chicha-950/60 [animation-delay:80ms]">
             <span className="sr-only">{textos.tituloCompleto}</span>
             <span aria-hidden className="flex flex-col items-start gap-[0.06em]">
               <span>{textos.antes}</span>
@@ -47,7 +49,7 @@ export function Presentacion({
             </span>
           </h1>
 
-          <p className="max-w-xl animate-subir text-lg text-pretty text-white/75 [animation-delay:160ms] sm:text-xl">{textos.texto}</p>
+          <p className="max-w-xl animate-subir text-lg text-pretty text-white/80 lg:max-w-[26rem] text-shadow-md text-shadow-chicha-950/80 [animation-delay:160ms] sm:text-xl">{textos.texto}</p>
           <AccionesPortada textos={textosAcciones} className="w-full animate-subir [animation-delay:240ms] sm:w-auto" />
           <div className="animate-subir [animation-delay:320ms]">
             <PruebaSocial textos={textos} />

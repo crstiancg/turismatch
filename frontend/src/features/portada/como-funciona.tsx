@@ -23,7 +23,7 @@ const COLORES = [
 export function ComoFunciona({ textos }: { textos: Textos }) {
   const [paso, setPaso] = useState(0);
   return (
-    <section id="como-funciona" aria-labelledby="como-funciona-titulo" className="scroll-mt-16 bg-fondo-marca py-20 sm:py-28">
+    <section id="como-funciona" aria-labelledby="como-funciona-titulo" className="scroll-mt-16 overflow-x-clip bg-fondo-marca py-20 sm:py-28">
       <div className={cn(ANCHO, "grid items-center gap-16 lg:grid-cols-[minmax(0,1fr)_auto] lg:gap-24")}>
         <div className="flex flex-col gap-10">
           <div data-revelar className="flex flex-col gap-5">

@@ -79,13 +79,12 @@ export default async function Pagina() {
 ## Diseño
 - **Portada** (`features/portada/`, `/es`): es de **todo el Perú** y tiene identidad propia, más viva que la app (ver [[ADR-0012 Paleta de identidad de la portada]]). En orden:
   - Cabecera morada fija.
-  - Presentación: morado `chicha-900`, titular "Conoce [región] con quien vive ahí" donde la región gira con el color de su región (`PalabraGiratoria`), las dos puertas, las caras de los anfitriones y un collage de fotos en columnas inclinadas que se mueven (en el celular, una tira horizontal).
+  - Presentación: morado `chicha-900`, titular "¿Quién va [a la región] este finde?" donde la región gira con el color de su región (`PalabraGiratoria`), las dos puertas, las caras de los anfitriones y un collage de fotos en columnas inclinadas que se mueven (en el celular, una tira horizontal). En escritorio, el collage llega al borde derecho, las fichas se ven enteras (3 columnas, 4 en `2xl`) y el final del titular pasa por encima de las fotos.
   - Dos cintas cruzadas con lugares y vivencias.
   - Regiones: el fondo de toda la sección cambia al color de cada región. Avanza sola cada 7 s, con pausa y pausa al pasar el mouse o con el foco. Muestra el mapa del Perú con su punto, imperdibles, sabores y un collage. Si la región ya tiene lugares (`useRegiones()`), "Ver lugares"; si no, "Muy pronto" e invitación a ser anfitrión.
   - Cómo funciona, con el celular dibujado y stickers que flotan.
   - Anfitriones en afiches de color (foto o iniciales) y una casilla "¿Y tú?".
   - Próximas salidas.
-  - Confianza con cifras en vivo que cuentan al aparecer.
   - Parte para anfitriones en amarillo.
   - Preguntas.
   - Cierre "¿Vamos?" en cochinilla.

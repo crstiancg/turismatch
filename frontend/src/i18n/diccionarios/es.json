@@ -1125,41 +1125,6 @@
       "vacio": "Pronto habrá nuevas salidas. Mientras tanto, conoce los lugares.",
       "error": "No pudimos cargar las salidas."
     },
-    "confianza": {
-      "titulo": "Ir con gente nueva pide confianza",
-      "texto": "Por eso cuidamos cada parte del camino:",
-      "cifras": {
-        "anfitriones": "anfitriones verificados",
-        "lugares": "lugares elegidos",
-        "salidas": "salidas próximas"
-      },
-      "puntos": [
-        {
-          "titulo": "Anfitriones verificados",
-          "texto": "Nuestro equipo revisa el DNI y una selfie de cada anfitrión antes de que pueda publicar. Lo ves en su insignia."
-        },
-        {
-          "titulo": "Lugares elegidos a mano",
-          "texto": "El catálogo lo arma nuestro equipo: lugares reales, con su altitud, ubicación y fotos."
-        },
-        {
-          "titulo": "Reseñas de quienes fueron",
-          "texto": "Solo puede reseñar quien completó la salida con ese anfitrión."
-        },
-        {
-          "titulo": "Conversas antes de ir",
-          "texto": "Cuando el anfitrión te acepta, se abre un chat para coordinar todo sin dar tu número."
-        },
-        {
-          "titulo": "Costos claros",
-          "texto": "Ves cuánto cuesta ir antes de sumarte, y lo acuerdan directo entre ustedes."
-        },
-        {
-          "titulo": "Reportar es fácil",
-          "texto": "Si algo no está bien, lo reportas desde ahí mismo y nuestro equipo lo revisa."
-        }
-      ]
-    },
     "serAnfitrion": {
       "titulo": "¿Siempre tienes un plan? Invita a más gente.",
       "texto": "¿Vas al lago el domingo, subes a un mirador o no te pierdes la fiesta del pueblo? Publícalo como salida y suma gente: uno, dos o un grupo entero. Subes fotos y conversas con quienes se unen.",

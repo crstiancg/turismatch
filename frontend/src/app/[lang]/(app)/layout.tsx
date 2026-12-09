@@ -1,6 +1,7 @@
-import { Suspense, ViewTransition } from "react";
+import { Suspense } from "react";
 import { BarraLateral, CabeceraMovil, PestanasMovil, VolverEscritorio } from "@/components/app/navegacion";
 import { PuertaApp } from "@/components/app/puerta-app";
+import { TransicionPagina } from "@/components/app/transicion-pagina";
 import { AvisosAcoplados } from "@/features/avisos/avisos-acoplados";
 import { MensajesAcoplados } from "@/features/chat/mensajes-acoplados";
 import { obtenerDiccionario } from "@/i18n/diccionarios";
@@ -28,12 +29,12 @@ export default async function LayoutApp({ children }: LayoutProps<"/[lang]">) {
           <Suspense>
             <VolverEscritorio textos={t.nav} />
           </Suspense>
-          {/* Al navegar, el contenido sale rápido y el nuevo entra subiendo un poco (la navegación queda quieta). */}
-          <ViewTransition default="pagina">
+          {/* Al cambiar de página, el contenido sale rápido y el nuevo entra subiendo un poco (la navegación queda quieta). */}
+          <TransicionPagina>
             <div id="contenido" className="flex flex-1 flex-col">
               {children}
             </div>
-          </ViewTransition>
+          </TransicionPagina>
           <Suspense>
             <PestanasMovil textos={t.nav} />
           </Suspense>

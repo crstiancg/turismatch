@@ -77,3 +77,4 @@ Que cada anfitrión tenga su propio perfil de fotos, como en Instagram: anuncios
 - 2026-12-09: `GET /api/publicaciones/portadas` para mostrar el trabajo de cada anfitrión en `/anfitriones`
 - 2026-12-09: el inicio sin pestañas usa solo `/para-ti`; `/siguiendo` queda sin uso en el frontend
 - 2026-12-09: El lugar al publicar y al editar una publicación se elige con `Desplegable` (fotos, buscador, por región) en vez del `<select>` nativo.
+- 2026-12-09: Abrir el visor (`?p=`) ya no hace el fundido de página entera (se veía encimado en el celular): `TransicionPagina` solo anima cuando cambia la ruta.

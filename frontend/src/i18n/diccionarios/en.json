@@ -94,13 +94,13 @@
     "temaSistema": "Automatic",
     "temaClaro": "Light",
     "temaOscuro": "Dark",
-    "cambiarTema": "Change theme (now: {tema})",
     "queCrear": "What do you want to create?",
     "crearPublicacion": "Post",
     "crearPublicacionAyuda": "Photos for your profile",
     "crearExperiencia": "Outing",
     "crearExperienciaAyuda": "A plan with a date and spots",
-    "volver": "Back"
+    "volver": "Back",
+    "ajustes": "Settings"
   },
   "acceso": {
     "campos": {
@@ -208,7 +208,22 @@
       "boton": "Become a host"
     },
     "correo": "Your email",
-    "mas": "more"
+    "mas": "more",
+    "apariencia": "Appearance",
+    "aparienciaAyuda": "Automatic follows your phone or computer setting.",
+    "idioma": "Language",
+    "tuCuenta": "Your account",
+    "editarAyuda": "Photo, name, bio and the languages you speak",
+    "gustosFilaAyuda": "We use them to build your home feed",
+    "seguridadFila": "Change password",
+    "filaAnfitrion": "Host",
+    "filaSerAnfitrion": "Become a host",
+    "filaSerAnfitrionAyuda": "Plan your own outings and bring people along",
+    "perfilAnfitrionAyuda": "How people who join your outings see you",
+    "nombresIdioma": {
+      "es": "Español",
+      "en": "English"
+    }
   },
   "lugares": {
     "titulo": "Places",

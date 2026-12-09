@@ -7,7 +7,6 @@ import { CalendarPlus, ImagePlus } from "lucide-react";
 import { BotonVolver } from "@/components/app/boton-volver";
 import { useRuta } from "@/components/app/contexto";
 import { Marca } from "@/components/app/marca";
-import { BotonTema, SelectorTema } from "@/components/app/selector-tema";
 import { Avatar } from "@/components/ui/avatar";
 import { botonVariantes } from "@/components/ui/boton";
 import { Icono, type NombreIcono } from "@/components/ui/iconos";
@@ -86,6 +85,7 @@ export function BarraLateral({ textos }: { textos: Textos }) {
   const ruta = useRuta();
   const activo = useActivo();
   const { items, cuenta, estado, esAdmin, esAnfitrion } = useItems(textos);
+  const enAjustes = activo(ruta("/perfil/ajustes"));
 
   return (
     <aside className="sticky top-0 hidden h-dvh w-[4.75rem] shrink-0 flex-col border-r border-linea bg-fondo px-3 py-6 lg:flex xl:w-64">
@@ -135,8 +135,13 @@ export function BarraLateral({ textos }: { textos: Textos }) {
       </nav>
 
       <div className="flex flex-col gap-1 border-t border-linea pt-4">
-        <SelectorTema textos={textos} className="mb-2 hidden bg-chicha-100 xl:grid dark:bg-white/5" />
-        <BotonTema textos={textos} className="mx-auto mb-1 xl:hidden" />
+        {/* Configuración (con el tema claro u oscuro) va aquí abajo, junto a tu perfil, como en Instagram. */}
+        {estado === "autenticado" && (
+          <EnlaceLateral href={ruta("/perfil/ajustes")} activo={enAjustes} etiqueta={textos.ajustes}>
+            <Icono nombre="ajustes" activo={enAjustes} className="transition-transform duration-300 ease-resorte group-hover:scale-110" />
+            <span className="hidden xl:inline">{textos.ajustes}</span>
+          </EnlaceLateral>
+        )}
         {esAdmin && (
           <EnlaceLateral href={ruta("/admin")} activo={false} etiqueta={textos.panelAdmin}>
             <Icono nombre="admin" className="transition-transform duration-300 ease-resorte group-hover:scale-110" />
@@ -144,7 +149,7 @@ export function BarraLateral({ textos }: { textos: Textos }) {
           </EnlaceLateral>
         )}
         {estado === "autenticado" && cuenta ? (
-          <EnlaceLateral href={ruta("/perfil")} activo={activo(ruta("/perfil"))} etiqueta={textos.perfil}>
+          <EnlaceLateral href={ruta("/perfil")} activo={activo(ruta("/perfil")) && !enAjustes} etiqueta={textos.perfil}>
             <Avatar nombre={cuenta.nombre} fotoUrl={cuenta.fotoUrl} tamano="xs" />
             <span className="hidden min-w-0 truncate xl:inline">{cuenta.nombre}</span>
           </EnlaceLateral>
@@ -208,7 +213,8 @@ function BotonIcono({ href, etiqueta, contador, contadorEtiqueta, children }: { 
  */
 export function CabeceraMovil({ textos }: { textos: Textos }) {
   const ruta = useRuta();
-  const vuelta = destinoDeVuelta(usePathname());
+  const camino = usePathname();
+  const vuelta = destinoDeVuelta(camino);
   const { estado, cuenta, avisos, mensajes, esAdmin } = useItems(textos);
   return (
     <header className="sticky top-0 z-40 flex h-14 items-center gap-1 border-b border-linea bg-fondo/90 px-4 backdrop-blur-xl lg:hidden">
@@ -216,7 +222,12 @@ export function CabeceraMovil({ textos }: { textos: Textos }) {
       <Link href={ruta("/inicio")} className="mr-auto" aria-label="turismomach">
         <Marca />
       </Link>
-      <BotonTema textos={textos} />
+      {/* En tu perfil, la configuración arriba a la derecha (como el ☰ de Instagram). */}
+      {estado === "autenticado" && camino === ruta("/perfil") && (
+        <BotonIcono href={ruta("/perfil/ajustes")} etiqueta={textos.ajustes} contadorEtiqueta={textos.sinLeer}>
+          <Icono nombre="ajustes" />
+        </BotonIcono>
+      )}
       <BotonIcono href={ruta("/ofertas")} etiqueta={textos.explorar} contadorEtiqueta={textos.sinLeer}>
         <Icono nombre="buscar" />
       </BotonIcono>

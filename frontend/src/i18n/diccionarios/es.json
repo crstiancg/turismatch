@@ -94,13 +94,13 @@
     "temaSistema": "Automático",
     "temaClaro": "Claro",
     "temaOscuro": "Oscuro",
-    "cambiarTema": "Cambiar tema (ahora: {tema})",
     "queCrear": "¿Qué quieres crear?",
     "crearPublicacion": "Publicación",
     "crearPublicacionAyuda": "Fotos para tu perfil",
     "crearExperiencia": "Salida",
     "crearExperienciaAyuda": "Un plan con fecha y cupos",
-    "volver": "Volver"
+    "volver": "Volver",
+    "ajustes": "Configuración"
   },
   "acceso": {
     "campos": {
@@ -208,7 +208,22 @@
       "boton": "Ser anfitrión"
     },
     "correo": "Tu correo",
-    "mas": "más"
+    "mas": "más",
+    "apariencia": "Apariencia",
+    "aparienciaAyuda": "Automático sigue el modo de tu celular o computadora.",
+    "idioma": "Idioma",
+    "tuCuenta": "Tu cuenta",
+    "editarAyuda": "Foto, nombre, presentación e idiomas que hablas",
+    "gustosFilaAyuda": "Con esto armamos tu inicio",
+    "seguridadFila": "Cambiar contraseña",
+    "filaAnfitrion": "Anfitrión",
+    "filaSerAnfitrion": "Ser anfitrión",
+    "filaSerAnfitrionAyuda": "Arma tus propias salidas y suma gente",
+    "perfilAnfitrionAyuda": "Cómo te ven quienes se suman a tus salidas",
+    "nombresIdioma": {
+      "es": "Español",
+      "en": "English"
+    }
   },
   "lugares": {
     "titulo": "Lugares",

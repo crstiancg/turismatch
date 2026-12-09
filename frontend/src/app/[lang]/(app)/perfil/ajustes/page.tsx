@@ -14,7 +14,7 @@ export default async function Pagina() {
   return (
     <Contenedor>
       <Suspense fallback={<Cargando texto={t.comun.cargando} />}>
-        <AjustesCuenta textos={t.perfil} validacion={t.acceso.validacion} />
+        <AjustesCuenta textos={t.perfil} textosTema={t.nav} validacion={t.acceso.validacion} />
       </Suspense>
     </Contenedor>
   );

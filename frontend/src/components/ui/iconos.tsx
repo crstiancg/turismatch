@@ -7,7 +7,7 @@ import { cn } from "@/lib/utils";
  * Llevan detalles andinos donde suma: el anfitrión es un chullo y los lugares tienen cordillera.
  * Al activarse hacen un pequeño "pop" (respeta prefers-reduced-motion por la regla global).
  */
-export type NombreIcono = "inicio" | "explorar" | "lugares" | "mensajes" | "avisos" | "planes" | "anfitrion" | "crear" | "buscar" | "admin" | "perfil" | "sol" | "luna" | "auto";
+export type NombreIcono = "inicio" | "explorar" | "lugares" | "mensajes" | "avisos" | "planes" | "anfitrion" | "crear" | "buscar" | "admin" | "perfil" | "sol" | "luna" | "auto" | "ajustes";
 
 type Dibujo = (lleno: boolean) => ReactNode;
 
@@ -100,6 +100,13 @@ const DIBUJOS: Record<NombreIcono, Dibujo> = {
     <>
       <path d={circulo(12, 12, 8.25)} />
       <path fill="currentColor" stroke="none" d="M12 3.75a8.25 8.25 0 0 1 0 16.5Z" />
+    </>
+  ),
+  // Configuración: tres reguladores; activo, las perillas se rellenan.
+  ajustes: (lleno) => (
+    <>
+      <path d="M4 7h3M11.5 7H20M4 12h8.5M17 12h3M4 17h2M10.5 17H20" />
+      <path fill={relleno(lleno)} d={circulo(9.25, 7, 2.25) + circulo(14.75, 12, 2.25) + circulo(8.25, 17, 2.25)} />
     </>
   ),
   perfil: (lleno) => (

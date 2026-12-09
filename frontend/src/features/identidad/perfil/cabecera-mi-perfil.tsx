@@ -2,12 +2,13 @@
 
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { MapPin, Settings } from "lucide-react";
+import { MapPin } from "lucide-react";
 import { useIdioma, useRuta } from "@/components/app/contexto";
 import { useNombresIdiomas } from "@/components/app/elegir-idiomas";
 import { Avatar } from "@/components/ui/avatar";
 import { botonVariantes } from "@/components/ui/boton";
 import { Esqueleto } from "@/components/ui/estados";
+import { Icono } from "@/components/ui/iconos";
 import { MarcaVerificado } from "@/features/anfitriones/insignia-verificado";
 import { Presentacion } from "@/features/anfitriones/cabecera-perfil";
 import { ChipsCategorias } from "@/features/categorias/chips-categorias";
@@ -100,8 +101,9 @@ export function CabeceraMiPerfil({
             {t.perfilAnfitrion}
           </Link>
         )}
-        <Link href={ruta("/perfil/ajustes")} aria-label={t.ajustes} title={t.ajustes} className={cn(botonVariantes({ variante: "suave" }), "shrink-0 px-3.5")}>
-          <Settings aria-hidden className="size-5" />
+        {/* En el celular la configuración va en la cabecera; aquí, solo en escritorio (junto a "Editar perfil"). */}
+        <Link href={ruta("/perfil/ajustes")} aria-label={t.ajustes} title={t.ajustes} className={cn(botonVariantes({ variante: "suave" }), "hidden shrink-0 px-3.5 lg:inline-flex")}>
+          <Icono nombre="ajustes" className="size-5" />
         </Link>
       </div>
     </header>

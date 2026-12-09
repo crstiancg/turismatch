@@ -72,7 +72,7 @@ Admin (`usuario:gestionar`):
 - Perfil propio, como una red social (`features/identidad/perfil/`):
   - `/perfil` (`mi-perfil.tsx`, `cabecera-mi-perfil.tsx`): foto con anillo amarillo, nombre (con la marca de verificado si es anfitrión), cifras (salidas a las que fue, próximas y reseñas escritas), presentación con "más", de dónde es, idiomas, gustos y "desde"; botones Editar perfil, Mi perfil de anfitrión (si lo es) y ⚙. A quien no es anfitrión, una línea amarilla para serlo. Debajo, pestañas Próximas · Fuiste con sus salidas en rejilla de fotos (`rejilla-salidas.tsx`, con el `MosaicoSalida` de [[ofertas]]), repartidas por `repartir-salidas.ts` (con test) a partir de la primera página (20) de `GET /api/solicitudes/mias`.
   - `/perfil/editar` (`editar-perfil.tsx`): foto, nombre, presentación, ciudad, idiomas y gustos.
-  - `/perfil/ajustes` (`ajustes-cuenta.tsx`): correo, contraseña y cerrar sesión.
+  - `/perfil/ajustes` (`ajustes-cuenta.tsx`), «Configuración» como la de Instagram: Apariencia (`ElegirTema`), Idioma (es/en, enlaza a la misma página en el otro idioma), Tu cuenta (editar perfil, cambiar gustos con `?volver=/perfil/ajustes`, correo, cambiar contraseña desplegable ahí mismo), Anfitrión (su perfil público o «Ser anfitrión») y cerrar sesión. Se llega desde la barra lateral (ícono `ajustes`, sobre tu perfil), desde el ícono arriba a la derecha de la cabecera del celular cuando estás en `/perfil`, y en escritorio también desde el botón junto a «Editar perfil».
 - Otras páginas: admin `/admin/usuarios` (`features/admin/usuarios-admin.tsx`). Ingresar y registrarse respetan `?volver=` (registro: por defecto `/lugares`; ingreso: `/inicio`).
 
 ## Notas no obvias
@@ -100,3 +100,4 @@ Admin (`usuario:gestionar`):
 - 2026-12-09: gustos (país, región e intereses con [[categorias]]), `bienvenidaPendiente`, páginas de acceso rediseñadas en `(acceso)` y puerta de la app ([[ADR-0016 Acceso solo con cuenta, bienvenida y categorías]])
 - 2026-12-09: ojo para ver la contraseña (`EntradaContrasena`) en todos los formularios con contraseña
 - 2026-12-09: `/perfil` pasa de formulario a perfil tipo red social (cifras, rejilla de salidas Próximas · Fuiste); editar y configuración en `/perfil/editar` y `/perfil/ajustes`
+- 2026-12-09: Configuración rediseñada (apariencia, idioma, cuenta, anfitrión, salir) y el tema claro/oscuro se mudó ahí desde la barra lateral y la cabecera

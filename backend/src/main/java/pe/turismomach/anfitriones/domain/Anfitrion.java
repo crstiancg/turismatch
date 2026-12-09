@@ -11,12 +11,15 @@ import jakarta.persistence.Table;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
+import org.hibernate.annotations.BatchSize;
 import pe.turismomach.compartido.domain.BaseEntity;
 import pe.turismomach.compartido.domain.ListaTextoConverter;
 
 import java.time.Instant;
 import java.util.ArrayList;
+import java.util.Collection;
 import java.util.HashSet;
+import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Set;
 import java.util.UUID;
@@ -39,9 +42,12 @@ public class Anfitrion extends BaseEntity {
     @Column(nullable = false, length = 60)
     private List<String> idiomas = List.of();
 
-    @Convert(converter = ListaTextoConverter.class)
-    @Column(length = 300)
-    private List<String> especialidades = List.of();
+    /** Lo que le gusta mostrar: códigos del módulo categorías (antes "especialidades" en texto libre). */
+    @ElementCollection
+    @CollectionTable(name = "anfitrion_categoria", joinColumns = @JoinColumn(name = "cuenta_id"))
+    @Column(name = "categoria", length = 40)
+    @BatchSize(size = 50)
+    private Set<String> categorias = new LinkedHashSet<>();
 
     @Column(nullable = false)
     private boolean activo;
@@ -54,18 +60,20 @@ public class Anfitrion extends BaseEntity {
     @Column(name = "lugar_id")
     private Set<UUID> lugares = new HashSet<>();
 
-    public Anfitrion(UUID cuentaId, String presentacion, List<String> idiomas) {
+    public Anfitrion(UUID cuentaId, String presentacion, List<String> idiomas, Collection<String> categorias) {
         this.cuentaId = cuentaId;
         this.presentacion = presentacion.trim();
         this.idiomas = new ArrayList<>(idiomas);
+        this.categorias.addAll(categorias);
         this.activo = true;
         this.verificadoEn = Instant.now();
     }
 
-    public void actualizar(String presentacion, List<String> idiomas, List<String> especialidades, Set<UUID> lugares) {
+    public void actualizar(String presentacion, List<String> idiomas, List<String> categorias, Set<UUID> lugares) {
         this.presentacion = presentacion.trim();
         this.idiomas = new ArrayList<>(idiomas);
-        this.especialidades = new ArrayList<>(especialidades);
+        this.categorias.clear();
+        this.categorias.addAll(categorias);
         this.lugares.clear();
         this.lugares.addAll(lugares);
     }

@@ -5,6 +5,7 @@ import { api, type Esquemas } from "@/lib/api/cliente";
 import { confirmar, datos } from "@/lib/api/errores";
 import { formulario } from "@/lib/api/multipart";
 import { useSesion } from "@/lib/sesion/almacen";
+import type { DatosPersonales, Presentacion, SobreSalidas } from "./solicitud/datos-solicitud";
 
 export const clavesAnfitriones = {
   busqueda: (lugar: string | undefined, pagina: number) => ["publico", "anfitriones", "busqueda", lugar ?? "", pagina] as const,
@@ -56,16 +57,16 @@ export function useMiSolicitudVerificacion() {
   });
 }
 
-export type EnvioVerificacion = { dni: File; selfie: File; motivo: string; presentacion: string; idiomas: string[] };
+export type EnvioVerificacion = DatosPersonales & SobreSalidas & Presentacion & { dni: File; selfie: File };
 
 export function useEnviarVerificacion() {
   const qc = useQueryClient();
   return useMutation({
-    mutationFn: async ({ dni, selfie, motivo, presentacion, idiomas }: EnvioVerificacion) =>
+    mutationFn: async ({ dni, selfie, ...campos }: EnvioVerificacion) =>
       datos(
         await api.POST("/api/anfitriones/solicitud", {
-          body: { dni: "", selfie: "", motivo, presentacion, idiomas },
-          bodySerializer: () => formulario({ dni, selfie, motivo, presentacion, idiomas }),
+          body: { ...campos, dni: "", selfie: "" },
+          bodySerializer: () => formulario({ ...campos, dni, selfie }),
         }),
       ),
     onSuccess: (s) => qc.setQueryData(clavesAnfitriones.miSolicitud, s),

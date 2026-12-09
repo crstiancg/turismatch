@@ -8,6 +8,7 @@ import pe.turismomach.compartido.auditoria.Auditoria;
 import pe.turismomach.compartido.exception.AppException;
 import pe.turismomach.compartido.seguridad.UsuarioAutenticado;
 import pe.turismomach.identidad.CuentaSuspendida;
+import pe.turismomach.identidad.GustosDePersona;
 import pe.turismomach.identidad.IdentidadApi;
 import pe.turismomach.identidad.PersonaResumen;
 import pe.turismomach.identidad.domain.Cuenta;
@@ -48,6 +49,11 @@ class IdentidadApiImpl implements IdentidadApi {
     @Override
     public Optional<String> email(UUID cuentaId) {
         return cache.obtener(cuentaId).map(CuentasEnCache.Entrada::email);
+    }
+
+    @Override
+    public GustosDePersona gustos(UUID cuentaId) {
+        return perfiles.gustosDePersona(cuentaId);
     }
 
     @Override

@@ -16,10 +16,12 @@ import pe.turismomach.compartido.seguridad.Roles;
 import pe.turismomach.identidad.IdentidadApi;
 import pe.turismomach.soporte.ClienteDePrueba;
 import pe.turismomach.soporte.ClienteDePrueba.Sesion;
+import pe.turismomach.soporte.Escenarios;
 
 import java.time.Duration;
 import java.util.List;
 
+import static org.assertj.core.api.Assertions.assertThat;
 import static org.awaitility.Awaitility.await;
 import static org.hamcrest.Matchers.hasItem;
 import static org.springframework.security.test.web.servlet.setup.SecurityMockMvcConfigurers.springSecurity;
@@ -59,7 +61,16 @@ class AnfitrionesTest {
                 .file(new MockMultipartFile("selfie", "selfie.jpg", "image/jpeg", JPEG))
                 .param("motivo", "Soy guía en Taquile desde hace diez años y conozco a todas las familias tejedoras.")
                 .param("presentacion", "Hola, soy de Taquile. Te muestro la isla, sus tejidos y sus mejores miradores.")
-                .param("idiomas", "es", "qu", "en");
+                .param("idiomas", "es", "qu", "en")
+                .param("nombres", "Juana")
+                .param("apellidos", "Quispe Mamani")
+                .param("tipoDocumento", "DNI")
+                .param("numeroDocumento", Escenarios.dniAlAzar())
+                .param("fechaNacimiento", "1990-05-12")
+                .param("celular", "+51 987 654 321")
+                .param("region", "puno")
+                .param("ciudad", "Puno")
+                .param("categorias", "cultura", "comunidades");
     }
 
     @Test
@@ -91,14 +102,14 @@ class AnfitrionesTest {
         mvc.perform(get("/api/yo").with(viajero.auth())).andExpect(jsonPath("$.data.roles", hasItem("ANFITRION")));
         mvc.perform(json(put("/api/anfitriones/yo"), """
                         {"presentacion":"Hola, soy de Taquile. Te muestro la isla, sus tejidos y sus miradores.",
-                         "idiomas":["es","qu"],"especialidades":["Textiles","Caminatas"],"lugarIds":["%s"]}""".formatted(TAQUILE))
+                         "idiomas":["es","qu"],"categorias":["arte","montana"],"lugarIds":["%s"]}""".formatted(TAQUILE))
                         .with(viajero.auth()))
                 .andExpect(status().isOk());
 
         mvc.perform(get("/api/anfitriones/" + viajero.id()))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.data.lugares[0].slug").value("isla-taquile"))
-                .andExpect(jsonPath("$.data.especialidades", hasItem("Textiles")));
+                .andExpect(jsonPath("$.data.categorias", hasItem("arte")));
         mvc.perform(get("/api/anfitriones").param("lugar", "isla-taquile").param("tamano", "50"))
                 .andExpect(jsonPath("$.data.content[*].id", hasItem(viajero.id().toString())));
 
@@ -106,6 +117,56 @@ class AnfitrionesTest {
         identidad.suspender(viajero.id(), "Prueba", admin.id());
         await().atMost(Duration.ofSeconds(5)).untilAsserted(() ->
                 mvc.perform(get("/api/anfitriones/" + viajero.id())).andExpect(status().isNotFound()));
+    }
+
+    @Test
+    void losDatosPersonalesSeRevisanYElMismoDocumentoNoVerificaDosCuentas() throws Exception {
+        Sesion admin = ClienteDePrueba.registrar(mvc, "Admin datos");
+        identidad.asignarRol(admin.id(), Roles.ADMIN, admin.id());
+        Sesion juana = ClienteDePrueba.registrar(mvc, "Juana");
+        Sesion otra = ClienteDePrueba.registrar(mvc, "Otra");
+        String dni = Escenarios.dniAlAzar();
+
+        mvc.perform(solicitud().param("numeroDocumento", "123").with(juana.auth())).andExpect(status().isBadRequest());
+        mvc.perform(solicitud().param("fechaNacimiento", java.time.LocalDate.now().minusYears(16).toString()).with(juana.auth()))
+                .andExpect(status().isBadRequest());
+        mvc.perform(solicitud().param("region", "narnia").with(juana.auth())).andExpect(status().isBadRequest());
+        mvc.perform(solicitud().param("categorias", "inventada").with(juana.auth())).andExpect(status().isBadRequest());
+
+        String creada = mvc.perform(conDocumento(dni).with(juana.auth()))
+                .andExpect(status().isCreated()).andReturn().getResponse().getContentAsString();
+        String id = JsonPath.read(creada, "$.data.id");
+
+        String cola = mvc.perform(get("/api/admin/verificaciones").param("tamano", "50").with(admin.auth()))
+                .andReturn().getResponse().getContentAsString();
+        assertThat(JsonPath.<List<String>>read(cola, "$.data.content[?(@.id == '" + id + "')].datos.numeroDocumento")).containsExactly(dni);
+        assertThat(JsonPath.<List<String>>read(cola, "$.data.content[?(@.id == '" + id + "')].datos.celular")).containsExactly("+51987654321");
+        assertThat(JsonPath.<List<Integer>>read(cola, "$.data.content[?(@.id == '" + id + "')].datos.edad")).isNotEmpty();
+
+        mvc.perform(post("/api/admin/verificaciones/" + id + "/aprobar").with(admin.auth())).andExpect(status().isOk());
+        // Al aprobar, sus categorías pasan al perfil público.
+        mvc.perform(get("/api/anfitriones/" + juana.id())).andExpect(jsonPath("$.data.categorias", hasItem("comunidades")));
+        // Otra cuenta no puede verificarse con el mismo documento.
+        mvc.perform(conDocumento(dni).with(otra.auth())).andExpect(status().isConflict());
+    }
+
+    /** La solicitud de siempre, pero con un DNI fijo (los parámetros repetidos se agregan; aquí va uno solo). */
+    static MockMultipartHttpServletRequestBuilder conDocumento(String dni) {
+        return (MockMultipartHttpServletRequestBuilder) multipart("/api/anfitriones/solicitud")
+                .file(new MockMultipartFile("dni", "dni.jpg", "image/jpeg", JPEG))
+                .file(new MockMultipartFile("selfie", "selfie.jpg", "image/jpeg", JPEG))
+                .param("motivo", "Soy guía en Taquile desde hace diez años y conozco a todas las familias tejedoras.")
+                .param("presentacion", "Hola, soy de Taquile. Te muestro la isla, sus tejidos y sus mejores miradores.")
+                .param("idiomas", "es")
+                .param("nombres", "Juana")
+                .param("apellidos", "Quispe Mamani")
+                .param("tipoDocumento", "DNI")
+                .param("numeroDocumento", dni)
+                .param("fechaNacimiento", "1990-05-12")
+                .param("celular", "+51 987 654 321")
+                .param("region", "puno")
+                .param("ciudad", "Puno")
+                .param("categorias", "cultura", "comunidades");
     }
 
     @Test
@@ -125,7 +186,7 @@ class AnfitrionesTest {
         mvc.perform(solicitud().with(viajero.auth())).andExpect(status().isCreated());
         mvc.perform(json(put("/api/anfitriones/yo"), """
                         {"presentacion":"Todavía no soy anfitrión, pero quiero editar este perfil igual.",
-                         "idiomas":["es"],"especialidades":[],"lugarIds":[]}""").with(viajero.auth()))
+                         "idiomas":["es"],"categorias":[],"lugarIds":[]}""").with(viajero.auth()))
                 .andExpect(status().isForbidden());
         mvc.perform(put("/api/anfitriones/yo").with(viajero.auth())).andExpect(status().isBadRequest());
     }

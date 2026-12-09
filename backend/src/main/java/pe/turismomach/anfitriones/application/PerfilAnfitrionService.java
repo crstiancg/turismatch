@@ -12,6 +12,7 @@ import pe.turismomach.anfitriones.dto.ActualizarAnfitrionRequest;
 import pe.turismomach.anfitriones.dto.AnfitrionPublico;
 import pe.turismomach.anfitriones.dto.AnfitrionTarjeta;
 import pe.turismomach.anfitriones.infrastructure.AnfitrionRepository;
+import pe.turismomach.categorias.CategoriasApi;
 import pe.turismomach.compartido.exception.AppException;
 import pe.turismomach.compartido.response.PageResponse;
 import pe.turismomach.compartido.texto.Idiomas;
@@ -37,6 +38,7 @@ public class PerfilAnfitrionService {
     private final AnfitrionRepository anfitriones;
     private final IdentidadApi identidad;
     private final LugaresApi lugares;
+    private final CategoriasApi categorias;
 
     @Transactional(readOnly = true)
     public AnfitrionPublico publico(UUID cuentaId) {
@@ -65,7 +67,7 @@ public class PerfilAnfitrionService {
         return PageResponse.of(page.map(a -> {
             PersonaResumen p = personas.getOrDefault(a.getCuentaId(), PersonaResumen.desconocida(a.getCuentaId()));
             return new AnfitrionTarjeta(a.getCuentaId(), p.nombre(), p.fotoUrl(), a.getPresentacion(), a.getIdiomas(),
-                    a.getEspecialidades(), a.getVerificadoEn());
+                    List.copyOf(a.getCategorias()), a.getVerificadoEn());
         }));
     }
 
@@ -79,9 +81,8 @@ public class PerfilAnfitrionService {
         if (lugares.resumenes(lugarIds).size() != lugarIds.size()) {
             throw AppException.badRequest("Alguno de los lugares elegidos no existe.");
         }
-        List<String> especialidades = req.especialidades().stream().map(String::trim).filter(e -> !e.isEmpty())
-                .map(e -> e.replace(",", " ")).distinct().toList();
-        a.actualizar(req.presentacion(), idiomas, especialidades, lugarIds);
+        List<String> categoriasElegidas = categorias.validar(req.categorias(), a.getCategorias());
+        a.actualizar(req.presentacion(), idiomas, categoriasElegidas, lugarIds);
         return publico(a);
     }
 
@@ -100,6 +101,6 @@ public class PerfilAnfitrionService {
         List<LugarResumen> conoce = lugares.resumenes(a.getLugares()).values().stream()
                 .sorted(Comparator.comparing(LugarResumen::nombre)).toList();
         return new AnfitrionPublico(a.getCuentaId(), p.nombre(), p.fotoUrl(), a.getPresentacion(), a.getIdiomas(),
-                a.getEspecialidades(), conoce, a.getVerificadoEn());
+                List.copyOf(a.getCategorias()), conoce, a.getVerificadoEn());
     }
 }

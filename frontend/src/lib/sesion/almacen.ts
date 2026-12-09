@@ -11,7 +11,7 @@ type Estado = {
   token: string | null;
   cuenta: CuentaActual | null;
   abrir: (sesion: SesionResponse) => void;
-  actualizarCuenta: (cambios: Partial<Pick<CuentaActual, "nombre" | "fotoUrl">>) => void;
+  actualizarCuenta: (cambios: Partial<Pick<CuentaActual, "nombre" | "fotoUrl" | "bienvenidaPendiente">>) => void;
   quedarAnonimo: () => void;
 };
 

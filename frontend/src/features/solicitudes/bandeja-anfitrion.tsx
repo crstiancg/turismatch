@@ -18,6 +18,7 @@ import { fechaHora, interpolar } from "@/lib/formato";
 import { DialogoMotivo } from "./dialogo-motivo";
 import { ChipEstado } from "./estado-solicitud";
 import { useAccionesSolicitud, useSolicitudesRecibidas, type EstadoSolicitud } from "./use-solicitudes";
+import { CHAT_ACTIVO } from "@/lib/funciones";
 
 type Textos = Diccionario["solicitudes"];
 type Pestana = "pendientes" | "confirmadas" | "historial";
@@ -68,9 +69,11 @@ function Fila({ s, textos }: { s: Esquemas["SolicitudVista"]; textos: Textos }) 
         )}
         {s.estado === "ACEPTADA" && (
           <>
-            <Link href={ruta("/mensajes")} className="inline-flex min-h-11 items-center justify-center rounded-xl px-4 text-sm font-medium text-lago-600 hover:bg-lago-50 dark:text-lago-100 dark:hover:bg-white/5">
-              {b.escribir}
-            </Link>
+            {CHAT_ACTIVO && (
+              <Link href={ruta("/mensajes")} className="inline-flex min-h-11 items-center justify-center rounded-xl px-4 text-sm font-medium text-lago-600 hover:bg-lago-50 dark:text-lago-100 dark:hover:bg-white/5">
+                {b.escribir}
+              </Link>
+            )}
             <Boton variante="secundario" cargando={completar.isPending} onClick={() => completar.mutate({ id: s.id }, { onSuccess: () => toast.success(b.completada), onError: alError })}>
               {b.completar}
             </Boton>

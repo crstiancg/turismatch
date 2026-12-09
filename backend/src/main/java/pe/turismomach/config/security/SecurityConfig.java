@@ -40,10 +40,11 @@ class SecurityConfig {
             "/api/ofertas", "/api/ofertas/*",
             "/api/resenas/anfitrion/*", "/api/resenas/anfitrion/*/resumen", "/api/resenas/resumenes",
             "/api/publicaciones", "/api/publicaciones/*",
+            "/api/categorias",
     };
 
     private static final String[] RUTAS_PERSONALES_BAJO_COMODIN = {
-            "/api/anfitriones/yo", "/api/ofertas/mias",
+            "/api/anfitriones/yo", "/api/ofertas/mias", "/api/ofertas/para-ti",
     };
 
     private static final String[] RUTAS_PUBLICAS = {

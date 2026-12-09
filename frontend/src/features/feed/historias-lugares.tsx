@@ -6,10 +6,12 @@ import { Mountain } from "lucide-react";
 import { useComun, useRuta } from "@/components/app/contexto";
 import { FilaDesplazable } from "@/components/ui/fila-desplazable";
 import { useLugaresDelMapa } from "@/features/lugares/use-lugares";
+import { anilloMarca } from "@/lib/colores-marca";
+import { cn } from "@/lib/utils";
 
 /**
- * Los lugares como "historias": el gesto más reconocible de una red social, con un anillo sólido
- * del azul de la marca (sin degradados).
+ * Los lugares como "historias": el gesto más reconocible de una red social. Cada anillo es sólido (sin degradados)
+ * y de un color de las regiones de la portada, uno distinto por lugar.
  */
 export function HistoriasLugares({ etiqueta }: { etiqueta: string }) {
   const ruta = useRuta();
@@ -42,7 +44,7 @@ export function HistoriasLugares({ etiqueta }: { etiqueta: string }) {
           // Entran en cascada una sola vez: el único momento orquestado del inicio.
           <li key={l.id} className="animate-aparecer snap-start" style={{ animationDelay: `${Math.min(i, 8) * 45}ms` }}>
             <Link href={ruta(`/lugares/${l.slug}`)} className="group flex w-[4.5rem] flex-col items-center gap-1.5 focus-visible:outline-none">
-              <span className="relative block size-16 overflow-hidden rounded-full bg-superficie ring-[2.5px] ring-lago-500 ring-offset-[3px] ring-offset-fondo transition-shadow duration-300 group-hover:ring-acento-500 group-focus-visible:ring-tinta dark:ring-lago-400">
+              <span className={cn("relative block size-16 overflow-hidden rounded-full bg-superficie ring-[3px] ring-offset-[3px] ring-offset-fondo transition-[box-shadow,scale] duration-300 ease-resorte group-hover:scale-105 group-focus-visible:ring-tinta", anilloMarca(i))}>
                 {l.fotoUrl ? (
                   <Image src={l.fotoUrl} alt="" fill sizes="64px" className="object-cover transition-transform duration-500 ease-salida group-hover:scale-115" />
                 ) : (

@@ -3,15 +3,15 @@
 import Image from "next/image";
 import Link from "next/link";
 import { BadgeCheck } from "lucide-react";
-import { useRuta } from "@/components/app/contexto";
 import { useNombresIdiomas } from "@/components/app/elegir-idiomas";
 import { Chakana } from "@/components/app/marca";
 import { useAnfitriones } from "@/features/anfitriones/use-anfitriones";
+import { useNombresCategorias } from "@/features/categorias/use-categorias";
 import type { Diccionario } from "@/i18n/diccionarios";
 import type { Esquemas } from "@/lib/api/cliente";
 import { iniciales, interpolar } from "@/lib/formato";
 import { cn } from "@/lib/utils";
-import { useEnlaceSerAnfitrion } from "./acciones-portada";
+import { useEnlaceApp, useEnlaceSerAnfitrion } from "./acciones-portada";
 import { COLORES_PERSONA } from "./colores";
 import { ANCHO, Seccion } from "./partes";
 
@@ -53,13 +53,14 @@ export function GentePortada({ textos }: { textos: Textos }) {
 }
 
 function Persona({ anfitrion: a, color, textos }: { anfitrion: Anfitrion; color: string; textos: Textos }) {
-  const ruta = useRuta();
+  const href = useEnlaceApp(`/anfitriones/${a.id}`);
   const nombresIdiomas = useNombresIdiomas();
+  const categorias = useNombresCategorias();
   const nombre = a.nombre.split(/\s+/).slice(0, 2).join(" ");
   return (
     <li data-revelar>
       <Link
-        href={ruta(`/anfitriones/${a.id}`)}
+        href={href}
         aria-label={interpolar(textos.verPerfil, { nombre: a.nombre })}
         className="group flex flex-col gap-3.5 rounded-[1.75rem] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-chicha-500"
       >
@@ -86,7 +87,7 @@ function Persona({ anfitrion: a, color, textos }: { anfitrion: Anfitrion; color:
           <p className="text-lg leading-tight font-bold tracking-tight">{nombre}</p>
           <p className="line-clamp-2 text-sm text-pretty text-tinta-suave">{a.presentacion}</p>
           <p className="flex flex-wrap gap-1.5 pt-1">
-            {a.especialidades.slice(0, 2).map((e) => (
+            {categorias(a.categorias).slice(0, 2).map((e) => (
               <span key={e} className="rounded-full bg-fondo-marca px-2.5 py-1 text-xs font-semibold text-chicha-700 dark:text-chicha-200">
                 {e}
               </span>

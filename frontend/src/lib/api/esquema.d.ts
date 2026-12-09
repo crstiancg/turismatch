@@ -22,6 +22,24 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/yo/gustos": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** De dónde soy y qué me gusta */
+        get: operations["gustos"];
+        /** Guardar de dónde soy y qué me gusta (responde las preguntas de bienvenida) */
+        put: operations["guardarGustos"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/publicaciones/{id}": {
         parameters: {
             query?: never;
@@ -123,6 +141,23 @@ export interface paths {
         get?: never;
         /** Ordenar las fotos (la primera es la portada) */
         put: operations["ordenarFotos"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/admin/categorias/{codigo}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Editar una categoría (nombre, color, orden o esconderla) */
+        put: operations["actualizar_4"];
         post?: never;
         delete?: never;
         options?: never;
@@ -747,6 +782,42 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/admin/categorias": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Todas las categorías (también las escondidas) */
+        get: operations["todas"];
+        put?: never;
+        /** Crear una categoría (el código sale del nombre) */
+        post: operations["crear_5"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/admin/categorias/{codigo}/foto": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Subir o cambiar la foto de una categoría (JPG, PNG o WebP, hasta 8 MB) */
+        post: operations["foto_1"];
+        /** Quitar la foto de una categoría */
+        delete: operations["quitarFoto_1"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/yo": {
         parameters: {
             query?: never;
@@ -790,6 +861,23 @@ export interface paths {
         };
         /** Bandeja del anfitrión: solicitudes a mis ofertas */
         get: operations["recibidas"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/solicitudes/oferta/{ofertaId}/grupo": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Quiénes van a una salida y cómo va mi pedido */
+        get: operations["grupo"];
         put?: never;
         post?: never;
         delete?: never;
@@ -909,6 +997,23 @@ export interface paths {
         };
         /** Regiones con sus ciudades */
         get: operations["regiones"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/ofertas/para-ti": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Próximas salidas para mí: primero las que van con mis gustos y mi región */
+        get: operations["paraTi"];
         put?: never;
         post?: never;
         delete?: never;
@@ -1045,6 +1150,23 @@ export interface paths {
         };
         /** Total de mensajes sin leer */
         get: operations["noLeidos"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/categorias": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Categorías para elegir (público): solo las activas, en el orden del panel */
+        get: operations["activas"];
         put?: never;
         post?: never;
         delete?: never;
@@ -1297,9 +1419,27 @@ export interface components {
             bio?: string;
             idiomas: string[];
             ciudad?: string;
+            pais?: string;
+            region?: string;
+            intereses: string[];
             esAnfitrion: boolean;
             /** Format: date-time */
             miembroDesde: string;
+        };
+        GuardarGustosRequest: {
+            pais: string;
+            region?: string;
+            intereses: string[];
+        };
+        ApiResponseGustos: {
+            success: boolean;
+            message?: string;
+            data?: components["schemas"]["Gustos"];
+        };
+        Gustos: {
+            pais?: string;
+            region?: string;
+            intereses: string[];
         };
         EditarPublicacionRequest: {
             texto?: string;
@@ -1359,6 +1499,7 @@ export interface components {
             precioPen: number;
             puntoEncuentro: string;
             idiomas: string[];
+            categorias: string[];
         };
         ApiResponseOfertaDetalle: {
             success: boolean;
@@ -1381,6 +1522,7 @@ export interface components {
             cuposDisponibles: number;
             puntoEncuentro: string;
             idiomas: string[];
+            categorias: string[];
             /** @enum {string} */
             estado: "BORRADOR" | "PUBLICADA" | "CANCELADA";
             motivoCancelacion?: string;
@@ -1397,7 +1539,7 @@ export interface components {
         ActualizarAnfitrionRequest: {
             presentacion: string;
             idiomas: string[];
-            especialidades: string[];
+            categorias: string[];
             lugarIds: string[];
         };
         AnfitrionPublico: {
@@ -1407,7 +1549,7 @@ export interface components {
             fotoUrl?: string;
             presentacion: string;
             idiomas: string[];
-            especialidades: string[];
+            categorias: string[];
             lugares: components["schemas"]["LugarResumen"][];
             /** Format: date-time */
             verificadoEn: string;
@@ -1485,6 +1627,35 @@ export interface components {
         };
         OrdenFotosRequest: {
             fotoIds: string[];
+        };
+        GuardarCategoriaRequest: {
+            nombre: string;
+            nombreEn: string;
+            detalle?: string;
+            detalleEn?: string;
+            /** @enum {string} */
+            color: "CHICHA" | "VIOLETA" | "INTI" | "LAGO" | "SELVA" | "NARANJA" | "TURQUESA" | "MUSGO" | "ACENTO";
+            /** Format: int32 */
+            orden: number;
+            activa: boolean;
+        };
+        ApiResponseCategoriaDto: {
+            success: boolean;
+            message?: string;
+            data?: components["schemas"]["CategoriaDto"];
+        };
+        CategoriaDto: {
+            codigo: string;
+            nombre: string;
+            nombreEn: string;
+            detalle?: string;
+            detalleEn?: string;
+            /** @enum {string} */
+            color: "CHICHA" | "VIOLETA" | "INTI" | "LAGO" | "SELVA" | "NARANJA" | "TURQUESA" | "MUSGO" | "ACENTO";
+            fotoUrl?: string;
+            /** Format: int32 */
+            orden: number;
+            activa: boolean;
         };
         CrearSolicitudRequest: {
             /** Format: uuid */
@@ -1617,6 +1788,7 @@ export interface components {
             fotoUrl?: string;
             roles: string[];
             permisos: string[];
+            bienvenidaPendiente: boolean;
         };
         SesionResponse: {
             accessToken: string;
@@ -1641,6 +1813,17 @@ export interface components {
             password: string;
         };
         EnviarSolicitudRequest: {
+            nombres: string;
+            apellidos: string;
+            /** @enum {string} */
+            tipoDocumento: "DNI" | "CE" | "PASAPORTE";
+            numeroDocumento: string;
+            /** Format: date */
+            fechaNacimiento: string;
+            celular: string;
+            region: string;
+            ciudad: string;
+            categorias: string[];
             /** Format: binary */
             dni: string;
             /** Format: binary */
@@ -1730,6 +1913,30 @@ export interface components {
             /** Format: int32 */
             totalPages: number;
             last: boolean;
+        };
+        ApiResponseGrupoSalida: {
+            success: boolean;
+            message?: string;
+            data?: components["schemas"]["GrupoSalida"];
+        };
+        GrupoSalida: {
+            van: components["schemas"]["IntegranteSalida"][];
+            /** Format: int32 */
+            personas: number;
+            mia?: components["schemas"]["MiSolicitudEnSalida"];
+        };
+        IntegranteSalida: {
+            persona: components["schemas"]["PersonaResumen"];
+            /** Format: int32 */
+            personas: number;
+        };
+        MiSolicitudEnSalida: {
+            /** Format: uuid */
+            id: string;
+            /** @enum {string} */
+            estado: "PENDIENTE" | "ACEPTADA" | "RECHAZADA" | "CANCELADA" | "COMPLETADA";
+            /** Format: int32 */
+            personas: number;
         };
         ApiResponseEstadoSistemaResponse: {
             success: boolean;
@@ -1830,6 +2037,7 @@ export interface components {
             /** Format: int32 */
             cuposDisponibles: number;
             idiomas: string[];
+            categorias: string[];
             /** @enum {string} */
             estado: "BORRADOR" | "PUBLICADA" | "CANCELADA";
             finalizada: boolean;
@@ -1976,6 +2184,11 @@ export interface components {
             /** Format: int64 */
             noLeidos: number;
         };
+        ApiResponseListCategoriaDto: {
+            success: boolean;
+            message?: string;
+            data?: components["schemas"]["CategoriaDto"][];
+        };
         AnfitrionTarjeta: {
             /** Format: uuid */
             id: string;
@@ -1983,7 +2196,7 @@ export interface components {
             fotoUrl?: string;
             presentacion: string;
             idiomas: string[];
-            especialidades: string[];
+            categorias: string[];
             /** Format: date-time */
             verificadoEn: string;
         };
@@ -2009,6 +2222,20 @@ export interface components {
             message?: string;
             data?: components["schemas"]["PageResponseVerificacionAdmin"];
         };
+        DatosSolicitante: {
+            nombres: string;
+            apellidos: string;
+            /** @enum {string} */
+            tipoDocumento: "DNI" | "CE" | "PASAPORTE";
+            numeroDocumento: string;
+            /** Format: date */
+            fechaNacimiento: string;
+            /** Format: int32 */
+            edad: number;
+            celular: string;
+            region: string;
+            ciudad: string;
+        };
         PageResponseVerificacionAdmin: {
             content: components["schemas"]["VerificacionAdmin"][];
             /** Format: int32 */
@@ -2026,6 +2253,8 @@ export interface components {
             id: string;
             persona: components["schemas"]["PersonaResumen"];
             email?: string;
+            datos?: components["schemas"]["DatosSolicitante"];
+            categorias: string[];
             motivo: string;
             presentacion: string;
             idiomas: string[];
@@ -2227,6 +2456,50 @@ export interface operations {
                 };
                 content: {
                     "*/*": components["schemas"]["ApiResponsePerfilPublico"];
+                };
+            };
+        };
+    };
+    gustos: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ApiResponseGustos"];
+                };
+            };
+        };
+    };
+    guardarGustos: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["GuardarGustosRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ApiResponseGustos"];
                 };
             };
         };
@@ -2511,6 +2784,32 @@ export interface operations {
                 };
                 content: {
                     "*/*": components["schemas"]["ApiResponseLugarDetalle"];
+                };
+            };
+        };
+    };
+    actualizar_4: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                codigo: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["GuardarCategoriaRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ApiResponseCategoriaDto"];
                 };
             };
         };
@@ -3507,6 +3806,101 @@ export interface operations {
             };
         };
     };
+    todas: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ApiResponseListCategoriaDto"];
+                };
+            };
+        };
+    };
+    crear_5: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["GuardarCategoriaRequest"];
+            };
+        };
+        responses: {
+            /** @description Created */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ApiResponseCategoriaDto"];
+                };
+            };
+        };
+    };
+    foto_1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                codigo: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "multipart/form-data": {
+                    /** Format: binary */
+                    foto: string;
+                };
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ApiResponseCategoriaDto"];
+                };
+            };
+        };
+    };
+    quitarFoto_1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                codigo: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ApiResponseCategoriaDto"];
+                };
+            };
+        };
+    };
     yo: {
         parameters: {
             query?: never;
@@ -3569,6 +3963,28 @@ export interface operations {
                 };
                 content: {
                     "*/*": components["schemas"]["ApiResponsePageResponseSolicitudVista"];
+                };
+            };
+        };
+    };
+    grupo: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                ofertaId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ApiResponseGrupoSalida"];
                 };
             };
         };
@@ -3722,6 +4138,29 @@ export interface operations {
                 };
                 content: {
                     "*/*": components["schemas"]["ApiResponseListRegionDto"];
+                };
+            };
+        };
+    };
+    paraTi: {
+        parameters: {
+            query?: {
+                pagina?: number;
+                tamano?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ApiResponsePageResponseOfertaTarjeta"];
                 };
             };
         };
@@ -3902,6 +4341,26 @@ export interface operations {
                 };
                 content: {
                     "*/*": components["schemas"]["ApiResponseContadorMensajes"];
+                };
+            };
+        };
+    };
+    activas: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ApiResponseListCategoriaDto"];
                 };
             };
         };

@@ -11,7 +11,16 @@ export const clavesSolicitudes = {
   todo: ["solicitudes"] as const,
   mias: (estados: EstadoSolicitud[], pagina: number) => ["solicitudes", "mias", estados, pagina] as const,
   recibidas: (estados: EstadoSolicitud[], pagina: number) => ["solicitudes", "recibidas", estados, pagina] as const,
+  grupo: (ofertaId: string) => ["solicitudes", "grupo", ofertaId] as const,
 };
+
+/** Quiénes van a una salida y cómo va mi pedido. Cuelga de "solicitudes": al pedir, aceptar o cancelar se refresca solo. */
+export function useGrupoSalida(ofertaId: string) {
+  return useQuery({
+    queryKey: clavesSolicitudes.grupo(ofertaId),
+    queryFn: async () => datos(await api.GET("/api/solicitudes/oferta/{ofertaId}/grupo", { params: { path: { ofertaId } } })),
+  });
+}
 
 export function useMisSolicitudes(estados: EstadoSolicitud[], pagina: number) {
   return useQuery({

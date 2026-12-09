@@ -5,6 +5,7 @@ import { useRuta } from "@/components/app/contexto";
 import { useBuscarOfertas } from "@/features/ofertas/use-ofertas";
 import type { Diccionario } from "@/i18n/diccionarios";
 import { cn } from "@/lib/utils";
+import { useEnlaceApp } from "./acciones-portada";
 import { ANCHO, Seccion } from "./partes";
 import { SalidaDestacada, SalidaFila } from "./salidas-portada";
 
@@ -19,6 +20,7 @@ const REJILLA = "mt-10 grid gap-5 lg:min-h-[36rem] lg:grid-cols-[minmax(0,1.35fr
  */
 export function ProximasExperiencias({ textos, textosTarjeta }: { textos: Textos; textosTarjeta: Diccionario["ofertas"]["tarjeta"] }) {
   const ruta = useRuta();
+  const verTodas = useEnlaceApp("/ofertas");
   // El mismo filtro que el celular de "Cómo funciona": una sola petición para los dos.
   const ofertas = useBuscarOfertas({ pagina: 0, tamano: 3 });
   const [primera, ...siguientes] = ofertas.data?.content ?? [];
@@ -32,7 +34,7 @@ export function ProximasExperiencias({ textos, textosTarjeta }: { textos: Textos
       texto={textos.texto}
       accion={
         <Link
-          href={ruta("/ofertas")}
+          href={verTodas}
           className="inline-flex min-h-12 items-center self-start rounded-full bg-chicha-950 px-6 font-semibold text-white transition-[scale] duration-200 ease-resorte hover:scale-[1.03] active:scale-95 sm:self-auto dark:bg-white dark:text-chicha-950"
         >
           {textos.verTodas}

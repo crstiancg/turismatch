@@ -110,11 +110,114 @@ class DatosDemo implements ApplicationRunner {
             Integer programadas = tx.execute(s -> programarFuturas(contenido, fotos));
             Integer publicaciones = tx.execute(s -> publicaciones(fotos));
             Integer retratos = tx.execute(s -> fotosDePerfil(contenido));
-            log.info("Datos demo listos: {} fotos de lugares nuevas, personas {}, {} anfitriones agregados, {} experiencias futuras nuevas, {} publicaciones nuevas, {} fotos de perfil nuevas. Ingreso: sofia{} (viajera) y rosa{} (anfitriona), con la contraseña del ADMIN inicial.",
-                    fotosNuevas, cargado ? "cargadas" : "ya estaban", anfitrionesNuevos, programadas, publicaciones, retratos, DOMINIO, DOMINIO);
+            Integer gustos = tx.execute(s -> gustos(contenido));
+            Integer categorias = tx.execute(s -> fotosDeCategorias());
+            log.info("Datos demo listos: {} fotos de lugares nuevas, personas {}, {} anfitriones agregados, {} experiencias futuras nuevas, {} publicaciones nuevas, {} fotos de perfil nuevas, {} personas con gustos, {} fotos de categorías. Ingreso: sofia{} (viajera) y rosa{} (anfitriona), con la contraseña del ADMIN inicial.",
+                    fotosNuevas, cargado ? "cargadas" : "ya estaban", anfitrionesNuevos, programadas, publicaciones, retratos, gustos, categorias, DOMINIO, DOMINIO);
         } catch (RuntimeException e) {
             log.warn("No se pudieron cargar los datos demo: {}", e.getMessage(), e);
         }
+    }
+
+    // ---------------------------------------------------------------- gustos y categorías
+
+    /** Foto de cada categoría sembrada en V16 (de las fotos demo), si el admin aún no le puso una. */
+    private static final Map<String, String> FOTO_DE_CATEGORIA = Map.ofEntries(
+            Map.entry("montana", "laguna-69-1.jpg"), Map.entry("playa", "reserva-nacional-de-paracas-1.jpg"),
+            Map.entry("gastronomia", "publicaciones/ceviche-1.jpg"), Map.entry("cultura", "machu-picchu-1.jpg"),
+            Map.entry("fiestas", "publicaciones/diablada-1.jpg"), Map.entry("naturaleza", "islas-ballestas-1.jpg"),
+            Map.entry("aventura", "oasis-de-huacachina-1.jpg"), Map.entry("fotografia", "publicaciones/atardecer-4.jpg"),
+            Map.entry("arte", "publicaciones/ceramica-5.jpg"), Map.entry("relax", "llachon-1.jpg"),
+            Map.entry("deporte", "publicaciones/kayak-0.jpg"), Map.entry("noche", "barranco-1.jpg"),
+            Map.entry("comunidades", "isla-taquile-1.jpg"), Map.entry("selva", "reserva-nacional-pacaya-samiria-1.jpg"));
+
+    /**
+     * Las solicitudes demo para ser anfitrión (camila y diego), con los datos personales y las categorías que el
+     * formulario pide desde V17. Los DNI son de mentira a propósito (00000001…), para no usar el de nadie.
+     */
+    private void completarVerificaciones() {
+        record Datos(String usuario, String nombres, String apellidos, String dni, String nacimiento, String celular,
+                     String region, String ciudad, List<String> categorias) {
+        }
+        for (Datos d : List.of(
+                new Datos("camila", "Camila", "Rojas Vega", "00000001", "1999-03-21", "+51900000001", "cusco", "Cusco",
+                        List.of("arte", "comunidades", "cultura")),
+                new Datos("diego", "Diego", "Vargas Ruiz", "00000002", "1994-11-02", "+51900000002", "puno", "Puno",
+                        List.of("gastronomia", "cultura")))) {
+            UUID id = idDe(d.usuario());
+            if (id == null) continue;
+            jdbc.update("""
+                    update solicitud_verificacion
+                    set nombres = ?, apellidos = ?, tipo_documento = 'DNI', numero_documento = ?, fecha_nacimiento = ?,
+                        celular = ?, region = ?, ciudad = ?
+                    where cuenta_id = ? and estado = 'PENDIENTE' and nombres is null""",
+                    d.nombres(), d.apellidos(), d.dni(), java.sql.Date.valueOf(d.nacimiento()), d.celular(), d.region(),
+                    d.ciudad(), id);
+            for (UUID solicitud : jdbc.queryForList("""
+                    select v.id from solicitud_verificacion v
+                    where v.cuenta_id = ? and v.estado = 'PENDIENTE'
+                      and not exists (select 1 from solicitud_verificacion_categoria c where c.solicitud_id = v.id)""",
+                    UUID.class, id)) {
+                for (String c : d.categorias()) {
+                    jdbc.update("insert into solicitud_verificacion_categoria (solicitud_id, categoria) values (?, ?)", solicitud, c);
+                }
+            }
+        }
+    }
+
+    private int fotosDeCategorias() {
+        int nuevas = 0;
+        for (var e : FOTO_DE_CATEGORIA.entrySet()) {
+            if (!Files.isRegularFile(carpeta.resolve("fotos").resolve(e.getValue()))
+                    || contar("select count(*) from categoria where codigo = ? and foto_clave is null", e.getKey()) == 0) continue;
+            jdbc.update("update categoria set foto_clave = ? where codigo = ?", guardar("categorias", e.getValue()), e.getKey());
+            nuevas++;
+        }
+        return nuevas;
+    }
+
+    /**
+     * Gustos de las personas demo que aún no respondieron la bienvenida (así no se la pide al entrar), categorías de
+     * los anfitriones que no tengan, y las de sus salidas (las del anfitrión, hasta 3). Funciona también sobre una
+     * base cargada antes de que existieran las categorías.
+     */
+    private int gustos(Archivo contenido) {
+        int personas = 0;
+        for (Anfitrion a : contenido.anfitriones()) {
+            UUID id = idDe(a.usuario());
+            if (id == null) continue;
+            if (marcarGustos(id, "PE", a.region(), a.categorias())) personas++;
+            if (contar("select count(*) from anfitrion_categoria where cuenta_id = ?", id) == 0) {
+                for (String c : a.categorias()) {
+                    jdbc.update("insert into anfitrion_categoria (cuenta_id, categoria) values (?, ?)", id, c);
+                }
+            }
+            List<String> deSalida = a.categorias().subList(0, Math.min(3, a.categorias().size()));
+            for (UUID oferta : jdbc.queryForList("""
+                    select o.id from oferta o
+                    where o.anfitrion_id = ? and not exists (select 1 from oferta_categoria oc where oc.oferta_id = o.id)""",
+                    UUID.class, id)) {
+                for (String c : deSalida) {
+                    jdbc.update("insert into oferta_categoria (oferta_id, categoria) values (?, ?)", oferta, c);
+                }
+            }
+        }
+        for (ContenidoDemo.Viajero v : contenido.viajeros()) {
+            UUID id = idDe(v.usuario());
+            if (id != null && marcarGustos(id, v.pais(), v.region(), v.intereses())) personas++;
+        }
+        completarVerificaciones();
+        return personas;
+    }
+
+    private boolean marcarGustos(UUID cuentaId, String pais, String region, List<String> intereses) {
+        if (contar("select count(*) from perfil where cuenta_id = ? and bienvenida_en is null", cuentaId) == 0) return false;
+        jdbc.update("update perfil set pais = ?, region = ?, bienvenida_en = now() where cuenta_id = ?", pais, region, cuentaId);
+        jdbc.update("delete from perfil_interes where cuenta_id = ?", cuentaId);
+        for (String c : intereses) {
+            jdbc.update("insert into perfil_interes (cuenta_id, categoria) values (?, ?)", cuentaId, c);
+        }
+        return true;
     }
 
     // ---------------------------------------------------------------- fotos de perfil
@@ -362,10 +465,10 @@ class DatosDemo implements ApplicationRunner {
                     UUID.randomUUID(), id, "Quiero armar salidas desde " + a.ciudad() + ".", a.presentacion(), a.idiomas(),
                     ts(verificado), ts(verificado.minus(Duration.ofDays(2))), ts(verificado));
             jdbc.update("""
-                    insert into anfitrion (cuenta_id, presentacion, idiomas, especialidades, activo, verificado_en,
+                    insert into anfitrion (cuenta_id, presentacion, idiomas, activo, verificado_en,
                                            created_at, updated_at, version)
-                    values (?, ?, ?, ?, true, ?, ?, ?, 0)""",
-                    id, a.presentacion(), a.idiomas(), a.especialidades(), ts(verificado), ts(verificado), ts(verificado));
+                    values (?, ?, ?, true, ?, ?, ?, 0)""",
+                    id, a.presentacion(), a.idiomas(), ts(verificado), ts(verificado), ts(verificado));
             for (String slug : a.lugares()) {
                 UUID lugar = lugarId(slug);
                 if (lugar != null) jdbc.update("insert into anfitrion_lugar (cuenta_id, lugar_id) values (?, ?)", id, lugar);

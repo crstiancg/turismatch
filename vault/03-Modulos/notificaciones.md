@@ -61,3 +61,4 @@ WebSocket: cada aviso nuevo se empuja a `/user/queue/notificaciones` (ver [[chat
 - 2026-12-07: backend hecho con el paso 5 (bandeja, correos, listeners)
 - 2026-12-07: el empuje por WebSocket pasa a hacerse después del commit (`DespuesDelCommit`)
 - 2026-12-07: frontend hecho (typecheck, lint, Vitest y build pasan); falta recorrerlo en el navegador
+- 2026-12-09: con el chat apagado, los avisos ocupan la columna de la derecha en escritorio (`features/avisos/avisos-acoplados.tsx`, fila compartida en `fila-aviso.tsx`) y salen del menú lateral; el aviso de mensaje nuevo lleva a los planes

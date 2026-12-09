@@ -2,7 +2,6 @@
 
 import Link from "next/link";
 import {
-  CalendarClock,
   Clock,
   Languages,
   MapPin,
@@ -11,22 +10,25 @@ import {
   Star,
 } from "lucide-react";
 import type { ReactNode } from "react";
-import { useComun, useIdioma, useRuta } from "@/components/app/contexto";
+import { useComun, useRuta } from "@/components/app/contexto";
 import { useNombresIdiomas } from "@/components/app/elegir-idiomas";
 import { Avatar } from "@/components/ui/avatar";
 import { CarruselFotos } from "@/components/ui/carrusel-fotos";
 import { Cargando, ErrorCarga, Vacio } from "@/components/ui/estados";
 import { Estrellas } from "@/components/ui/estrellas";
 import { InsigniaVerificado } from "@/features/anfitriones/insignia-verificado";
+import { ChipsCategorias } from "@/features/categorias/chips-categorias";
 import { BotonReportar } from "@/features/moderacion/boton-reportar";
 import { useResumenResenas } from "@/features/resenas/use-resenas";
 import type { Diccionario } from "@/i18n/diccionarios";
 import type { Esquemas } from "@/lib/api/cliente";
 import { ErrorApi, mensajeDeError } from "@/lib/api/errores";
-import { duracion, fechaHora, interpolar } from "@/lib/formato";
+import { duracion, interpolar } from "@/lib/formato";
+import { useSesion } from "@/lib/sesion/almacen";
 import { useParametro } from "@/lib/use-parametro";
 import { PanelUnirse } from "./panel-unirse";
 import { useOferta } from "./use-ofertas";
+import { VistaPreviaSalida } from "./vista-previa-salida";
 
 type Textos = Diccionario["ofertas"];
 
@@ -157,10 +159,10 @@ export function DetalleOferta({
 }) {
   const id = useParametro("id");
   const comun = useComun();
-  const idioma = useIdioma();
   const ruta = useRuta();
   const nombresIdiomas = useNombresIdiomas();
   const oferta = useOferta(id);
+  const anonimo = useSesion((s) => s.estado === "anonimo");
 
   if (oferta.isPending) return <Cargando texto={comun.cargando} />;
   if (oferta.isError) {
@@ -188,6 +190,7 @@ export function DetalleOferta({
     );
   }
   const o = oferta.data;
+  if (anonimo) return <VistaPreviaSalida oferta={o} textos={textos.detalle} />;
   const fotos = (
     o.fotos.length > 0
       ? o.fotos
@@ -201,86 +204,58 @@ export function DetalleOferta({
   }));
 
   return (
-    <article>
-      <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_24rem]">
-        <div className="flex flex-col gap-8">
-          <div>
-            <CabeceraPublicacion oferta={o} textos={textos.detalle} />
-            <div className="-mx-4 sm:mx-0">
-              <CarruselFotos
-                fotos={fotos}
-                sizes="(min-width: 1024px) 720px, 100vw"
-                className="aspect-[4/3] sm:aspect-[3/2] sm:rounded-3xl"
-                textos={{
-                  anterior: comun.fotoAnterior,
-                  siguiente: comun.fotoSiguiente,
-                  posicion: (n, total) =>
-                    interpolar(comun.fotoPosicion, { n, total }),
-                }}
-                vacio={
-                  <div
-                    aria-hidden
-                    className="flex size-full items-center justify-center text-tinta-suave"
-                  >
-                    <Mountain className="size-12" strokeWidth={1.25} />
-                  </div>
-                }
-              />
-            </div>
-            <h1 className="mt-6 text-3xl font-semibold tracking-tight text-balance sm:text-4xl">
-              {o.titulo}
-            </h1>
+    // En escritorio, el panel para unirse va fijo a la derecha. En el celular va entre los datos y el resto, para que
+    // "quiénes van" y "Quiero ir" se vean sin bajar hasta el final.
+    <article className="grid grid-cols-[minmax(0,1fr)] gap-10 lg:grid-cols-[minmax(0,1fr)_24rem] lg:grid-rows-[auto_1fr] lg:gap-x-14">
+      <div className="flex flex-col gap-8 lg:col-start-1">
+        <div>
+          <CabeceraPublicacion oferta={o} textos={textos.detalle} />
+          <div className="-mx-4 sm:mx-0">
+            <CarruselFotos
+              fotos={fotos}
+              sizes="(min-width: 1024px) 720px, 100vw"
+              className="aspect-[4/3] sm:aspect-[3/2] sm:rounded-3xl"
+              textos={{
+                anterior: comun.fotoAnterior,
+                siguiente: comun.fotoSiguiente,
+                posicion: (n, total) => interpolar(comun.fotoPosicion, { n, total }),
+              }}
+              vacio={
+                <div aria-hidden className="flex size-full items-center justify-center text-tinta-suave">
+                  <Mountain className="size-12" strokeWidth={1.25} />
+                </div>
+              }
+            />
           </div>
-          <dl className="grid gap-5 sm:grid-cols-2">
-            <Dato
-              icono={<CalendarClock className="size-5" />}
-              titulo={textos.detalle.cuando}
-            >
-              {fechaHora(o.inicio, o.lugar.zonaHoraria, idioma)}
-            </Dato>
-            <Dato
-              icono={<Clock className="size-5" />}
-              titulo={textos.detalle.duracion}
-            >
-              {duracion(o.duracionMin)}
-            </Dato>
-            <Dato
-              icono={<MapPinned className="size-5" />}
-              titulo={textos.detalle.puntoEncuentro}
-            >
+          <h1 className="mt-6 text-3xl font-semibold tracking-tight text-balance sm:text-4xl">{o.titulo}</h1>
+          <ChipsCategorias codigos={o.categorias} etiqueta={textos.detalle.categorias} className="mt-4" />
+        </div>
+        {/* La fecha va en el panel, como sticker. */}
+        <dl className="grid gap-5 sm:grid-cols-2">
+          <Dato icono={<Clock className="size-5" />} titulo={textos.detalle.duracion}>
+            {duracion(o.duracionMin)}
+          </Dato>
+          <Dato icono={<Languages className="size-5" />} titulo={textos.detalle.idiomas}>
+            {nombresIdiomas(o.idiomas)}
+          </Dato>
+          <div className="sm:col-span-2">
+            <Dato icono={<MapPinned className="size-5" />} titulo={textos.detalle.puntoEncuentro}>
               {o.puntoEncuentro}
             </Dato>
-            <Dato
-              icono={<Languages className="size-5" />}
-              titulo={textos.detalle.idiomas}
-            >
-              {nombresIdiomas(o.idiomas)}
-            </Dato>
-          </dl>
-          <Anfitrion persona={o.anfitrion} textos={textos.detalle} />
-          <div>
-            <h2 className="mb-3 text-xl font-semibold">
-              {textos.detalle.queHaremos}
-            </h2>
-            <p className="leading-relaxed whitespace-pre-line text-pretty text-tinta-suave">
-              {o.descripcion}
-            </p>
           </div>
-          <p className="text-xs text-tinta-suave">
-            {interpolar(textos.detalle.horaLocal, {
-              zona: o.lugar.zonaHoraria,
-            })}
-          </p>
+        </dl>
+      </div>
+      <aside className="flex min-w-0 flex-col gap-4 border-t border-linea pt-8 lg:sticky lg:top-24 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:mt-16 lg:self-start lg:border-0 lg:pt-0">
+        <PanelUnirse oferta={o} textos={textos.detalle} />
+        <BotonReportar tipo="OFERTA" objetivoId={o.id} textos={textosReportes} className="self-center" />
+      </aside>
+      <div className="flex flex-col gap-8 lg:col-start-1">
+        <Anfitrion persona={o.anfitrion} textos={textos.detalle} />
+        <div>
+          <h2 className="mb-3 text-xl font-semibold">{textos.detalle.queHaremos}</h2>
+          <p className="leading-relaxed whitespace-pre-line text-pretty text-tinta-suave">{o.descripcion}</p>
         </div>
-        <aside className="flex flex-col gap-3 lg:sticky lg:top-24 lg:mt-16 lg:self-start">
-          <PanelUnirse oferta={o} textos={textos.detalle} />
-          <BotonReportar
-            tipo="OFERTA"
-            objetivoId={o.id}
-            textos={textosReportes}
-            className="self-center"
-          />
-        </aside>
+        <p className="text-xs text-tinta-suave">{interpolar(textos.detalle.horaLocal, { zona: o.lugar.zonaHoraria })}</p>
       </div>
     </article>
   );

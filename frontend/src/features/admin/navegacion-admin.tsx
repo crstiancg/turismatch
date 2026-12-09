@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { ArrowLeft, BadgeCheck, Flag, LayoutDashboard, MapPin, ScrollText, Users, type LucideIcon } from "lucide-react";
+import { ArrowLeft, BadgeCheck, Flag, LayoutDashboard, MapPin, ScrollText, Shapes, Users, type LucideIcon } from "lucide-react";
 import { useRuta } from "@/components/app/contexto";
 import { Marca } from "@/components/app/marca";
 import { Avatar } from "@/components/ui/avatar";
@@ -23,6 +23,7 @@ function useSecciones(textos: Textos): Seccion[] {
     { href: ruta("/admin/verificaciones"), texto: textos.verificaciones, ayuda: textos.ayudas.verificaciones, Icono: BadgeCheck, pendientes: r?.verificacionesPendientes },
     { href: ruta("/admin/reportes"), texto: textos.reportes, ayuda: textos.ayudas.reportes, Icono: Flag, pendientes: r?.reportesPendientes },
     { href: ruta("/admin/lugares"), texto: textos.lugares, ayuda: textos.ayudas.lugares, Icono: MapPin },
+    { href: ruta("/admin/categorias"), texto: textos.categorias, ayuda: textos.ayudas.categorias, Icono: Shapes },
     { href: ruta("/admin/usuarios"), texto: textos.usuarios, ayuda: textos.ayudas.usuarios, Icono: Users },
     { href: ruta("/admin/auditoria"), texto: textos.auditoria, ayuda: textos.ayudas.auditoria, Icono: ScrollText },
   ];

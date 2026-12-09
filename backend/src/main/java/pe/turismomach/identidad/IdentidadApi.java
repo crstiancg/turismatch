@@ -22,6 +22,9 @@ public interface IdentidadApi {
 
     Optional<String> email(UUID cuentaId);
 
+    /** Sus gustos y su región, para recomendarle salidas. Sin perfil, {@link GustosDePersona#NINGUNO}. */
+    GustosDePersona gustos(UUID cuentaId);
+
     boolean tieneRol(UUID cuentaId, String rol);
 
     /** Agrega un rol (p. ej. ANFITRION al aprobar una verificación). Queda en la auditoría. */

@@ -10,11 +10,29 @@ import pe.turismomach.ofertas.domain.EstadoOferta;
 import pe.turismomach.ofertas.domain.Oferta;
 
 import java.time.Instant;
+import java.util.Collection;
 import java.util.UUID;
 
 public interface OfertaRepository extends JpaRepository<Oferta, UUID>, JpaSpecificationExecutor<Oferta> {
 
     Page<Oferta> findByAnfitrionId(UUID anfitrionId, Pageable pageable);
+
+    /**
+     * Próximas salidas publicadas ordenadas para una persona. Puntaje:
+     * 3 por cada categoría de la salida que le gusta, 2 si el lugar está en su región y 1 si es pronto
+     * (antes de {@code pronto}). A igual puntaje, la más cercana en fecha. Las listas nunca van vacías.
+     */
+    @Query(value = """
+            select o.* from oferta o
+            where o.estado = 'PUBLICADA' and o.inicio > :ahora
+            order by 3 * (select count(*) from oferta_categoria oc where oc.oferta_id = o.id and oc.categoria in (:intereses))
+                     + case when o.lugar_id in (:lugaresCerca) then 2 else 0 end
+                     + case when o.inicio < :pronto then 1 else 0 end desc,
+                     o.inicio, o.id""",
+            countQuery = "select count(*) from oferta o where o.estado = 'PUBLICADA' and o.inicio > :ahora",
+            nativeQuery = true)
+    Page<Oferta> paraTi(Instant ahora, Instant pronto, Collection<String> intereses, Collection<UUID> lugaresCerca,
+                        Pageable pageable);
 
     long countByEstadoAndInicioAfter(EstadoOferta estado, Instant ahora);
 

@@ -1,7 +1,7 @@
 ---
 modulo: identidad
 estado: por probar
-depende_de: [compartido]
+depende_de: [compartido, categorias]
 tags: [modulo]
 ---
 # identidad
@@ -11,19 +11,20 @@ Quién eres y qué puedes hacer: cuentas, contraseñas, sesión (JWT + refresh r
 
 ## Dónde está el código
 - Backend: `backend/src/main/java/pe/turismomach/identidad/`
-  - Raíz (API pública): `IdentidadApi`, `PersonaResumen`, eventos `CuentaRegistrada`, `CuentaSuspendida`
+  - Raíz (API pública): `IdentidadApi`, `PersonaResumen`, `GustosDePersona`, eventos `CuentaRegistrada`, `CuentaSuspendida`
   - `api/`: `AuthController`, `YoController`, `UsuariosController`, `AdminUsuariosController`, `CookieRefresco`
   - `application/`: `AuthService` (registro, login, contraseñas), `SesionService` (refresh), `PerfilService`, `AdminUsuariosService`, `IdentidadApiImpl`, `TokensJwt`, `CuentasEnCache`, `AdminInicial`, `IdentidadProperties`, `IdentidadConfig` (BCrypt 12), `Hashes`
   - `domain/`: `Cuenta`, `Perfil`, `TokenRefresco`, `TokenRestablecer`, `EstadoCuenta`
   - `infrastructure/`: repositorios, `PermisosDeRoles` (rol → permisos desde la base), `ConsultaUsuariosAdmin` (SQL del buscador admin)
 - Seguridad HTTP (fuera del módulo): `config/security/FiltroJwt`, `LimiteDeIntentos`, `SecurityConfig`
-- Migración: `V3__identidad.sql`
+- Migración: `V3__identidad.sql`; gustos en `V16__categorias.sql`
 - Tests: `backend/src/test/java/pe/turismomach/identidad/IdentidadTest.java` y la ayuda `soporte/ClienteDePrueba`
 - Frontend: ver la sección Frontend
 
 ## Modelo (tablas)
 - `cuenta`: id uuid, email (único, minúsculas), password_hash, estado `ACTIVA|SUSPENDIDA`, motivo_suspension, intentos_fallidos, bloqueada_hasta, credenciales_cambiadas_en, ultimo_acceso_en
-- `perfil`: cuenta_id (pk), nombre, bio, foto_clave, idiomas (texto separado por comas), ciudad
+- `perfil`: cuenta_id (pk), nombre, bio, foto_clave, idiomas (texto separado por comas), ciudad, `pais` (char 2, ISO), `region` (slug de departamento, solo si es PE), `bienvenida_en`
+- `perfil_interes`: perfil → categoría ([[categorias]]), lo que le gusta hacer
 - `rol`, `permiso`, `rol_permiso`, `cuenta_rol` (semilla de 3 roles y 11 permisos en V3)
 - `token_refresco`: hash SHA-256, familia, expira_en, revocado_en
 - `token_restablecer`: hash SHA-256, expira a los 30 min, usado_en
@@ -37,6 +38,7 @@ Públicos:
 
 Con sesión:
 - `GET /api/yo`: `CuentaActual` (datos, roles y permisos)
+- `GET|PUT /api/yo/gustos`: de dónde es y qué le gusta (`pais`, `region`, `intereses` de 3 a 20). El primer guardado marca la bienvenida como hecha.
 - `GET|PUT /api/yo/perfil` · `POST|DELETE /api/yo/foto` (multipart `foto`)
 - `POST /api/auth/password/cambiar`: cierra todas las sesiones y abre una nueva
 
@@ -50,7 +52,7 @@ Admin (`usuario:gestionar`):
 - Escucha: —
 
 ## API pública para otros módulos (`IdentidadApi`)
-`autenticarToken` (la usan `FiltroJwt` y el WebSocket del [[chat]]), `resumenes`/`resumen` (nombre y foto sin N+1), `email`, `tieneRol`, `asignarRol` (la usa [[anfitriones]]), `suspender` (la usa [[moderacion]]), `contarCuentas`, `contarConRol`.
+`autenticarToken` (la usan `FiltroJwt` y el WebSocket del [[chat]]), `resumenes`/`resumen` (nombre y foto sin N+1), `email`, `tieneRol`, `asignarRol` (la usa [[anfitriones]]), `suspender` (la usa [[moderacion]]), `contarCuentas`, `contarConRol`, `gustos(cuentaId)` (intereses y región; la usa el «Para ti» de [[ofertas]]).
 
 ## Configuración
 - `app.identidad.jwt-secret` (base64, ≥ 32 bytes), `access-ttl` 15m, `refresh-ttl` 30d, `cookie-segura`, `frontend-url`
@@ -63,7 +65,11 @@ Admin (`usuario:gestionar`):
 - `components/app/protegido.tsx`: sin sesión lleva a `/ingresar?volver=…`; con `rol`, sin ese rol muestra "sin acceso".
 - `features/identidad/`: `esquemas.ts` (zod con las reglas del backend: contraseña de 10 a 72 caracteres, con letra y número), `use-acceso.ts`, `formularios-acceso.tsx`, `use-perfil.ts`, `mi-perfil.tsx`.
 - `lib/formularios.ts`: `destinoSeguro(volver)` solo acepta rutas internas (evita redirecciones abiertas); `mostrarErrorDeEnvio` pone los errores por campo del backend en el formulario.
-- Páginas: `/ingresar`, `/registro`, `/recuperar`, `/restablecer?token=`, `/perfil`; admin `/admin/usuarios` (`features/admin/usuarios-admin.tsx`). Ingresar y registrarse respetan `?volver=` (registro: por defecto `/lugares`; ingreso: `/inicio`).
+- **Acceso** ([[ADR-0016 Acceso solo con cuenta, bienvenida y categorías]]): las páginas `/ingresar`, `/registro`, `/recuperar`, `/restablecer?token=` y `/bienvenida` están en el grupo `app/[lang]/(acceso)/`, en oscuro, con `components/app/marco-acceso.tsx` (fotos en movimiento).
+- `CuentaActual.bienvenidaPendiente`: tras entrar, si es `true` va a `/bienvenida?volver=…`; tras registrarse, siempre. La puerta de la app (`components/app/puerta-app.tsx`) hace lo mismo con quien llega directo.
+- `features/identidad/bienvenida/` (con el marco `MarcoPasos`/`TituloPaso` de `components/app/marco-pasos.tsx` y las fichas de `features/categorias/mosaico-categorias.tsx`, compartidos con la solicitud de [[anfitriones]]): 3 pasos (`paso-origen.tsx`, `paso-gustos.tsx`, `paso-listo.tsx`); `use-gustos.ts`; `lib/origen.ts` (25 regiones y países con `Intl.DisplayNames`). Desde el perfil, «Cambiar mis gustos» abre la misma bienvenida con `?volver=/perfil`.
+- Cerrar sesión borra `tm_conoce` (`olvidarQueConoce`): ese navegador vuelve a ver la portada.
+- Otras páginas: `/perfil`; admin `/admin/usuarios` (`features/admin/usuarios-admin.tsx`). Ingresar y registrarse respetan `?volver=` (registro: por defecto `/lugares`; ingreso: `/inicio`).
 
 ## Notas no obvias
 - `CuentasEnCache.olvidar()` invalida al instante **y otra vez al terminar la transacción**: si una petición concurrente recarga la cuenta antes del commit, se quedaría un minuto con roles o estado viejos (pasaba en los tests: un admin recién nombrado recibía 403).
@@ -79,6 +85,7 @@ Admin (`usuario:gestionar`):
 ## Pendientes
 - Verificación del correo con código (pospuesta por decisión del usuario)
 - Login con Google (pospuesto)
+- Pedir los gustos a los anfitriones ya verificados que nunca pasaron por la bienvenida (hoy la ven al entrar, como todos)
 
 ## Historial
 - 2026-12-07: nota creada con el diseño inicial
@@ -86,3 +93,5 @@ Admin (`usuario:gestionar`):
 - 2026-12-07: `CuentaReactivada` (la escucha [[anfitriones]]); la caché de cuentas también se invalida después del commit
 - 2026-12-07: el registro respeta `?volver`; al abrir sesión se guarda `tm_conoce` (portada, ADR-0011)
 - 2026-12-07: frontend hecho (typecheck, lint, Vitest y build pasan); falta recorrerlo en el navegador
+- 2026-12-09: gustos (país, región e intereses con [[categorias]]), `bienvenidaPendiente`, páginas de acceso rediseñadas en `(acceso)` y puerta de la app ([[ADR-0016 Acceso solo con cuenta, bienvenida y categorías]])
+- 2026-12-09: ojo para ver la contraseña (`EntradaContrasena`) en todos los formularios con contraseña

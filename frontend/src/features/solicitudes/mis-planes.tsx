@@ -20,6 +20,7 @@ import { duracion, fechaHora, interpolar } from "@/lib/formato";
 import { DialogoMotivo } from "./dialogo-motivo";
 import { ChipEstado } from "./estado-solicitud";
 import { useAccionesSolicitud, useMisSolicitudes, type EstadoSolicitud } from "./use-solicitudes";
+import { CHAT_ACTIVO } from "@/lib/funciones";
 
 type Textos = Diccionario["solicitudes"];
 type Pestana = "proximos" | "pasados";
@@ -56,7 +57,7 @@ function Plan({ s, resenada, textos, textosResenas }: { s: Esquemas["SolicitudVi
       <p className="text-sm text-tinta-suave">{p.ayuda[s.estado]}</p>
       {s.motivo && <p className="text-sm">{interpolar(textos.motivo, { motivo: s.motivo })}</p>}
       <div className="flex flex-wrap gap-2">
-        {s.estado === "ACEPTADA" && (
+        {CHAT_ACTIVO && s.estado === "ACEPTADA" && (
           <Link href={ruta("/mensajes")} className={botonVariantes()}>
             {p.escribir}
           </Link>

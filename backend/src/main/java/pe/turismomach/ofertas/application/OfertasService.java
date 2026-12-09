@@ -9,11 +9,14 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.multipart.MultipartFile;
 import pe.turismomach.anfitriones.AnfitrionesApi;
+import pe.turismomach.categorias.CategoriasApi;
 import pe.turismomach.compartido.almacenamiento.AlmacenamientoArchivos;
 import pe.turismomach.compartido.almacenamiento.ImagenSubida;
 import pe.turismomach.compartido.exception.AppException;
 import pe.turismomach.compartido.response.PageResponse;
 import pe.turismomach.compartido.texto.Idiomas;
+import pe.turismomach.identidad.GustosDePersona;
+import pe.turismomach.identidad.IdentidadApi;
 import pe.turismomach.lugares.LugaresApi;
 import pe.turismomach.ofertas.OfertaCancelada;
 import pe.turismomach.ofertas.domain.EstadoOferta;
@@ -27,9 +30,12 @@ import pe.turismomach.ofertas.infrastructure.OfertaRepository;
 
 import java.io.IOException;
 import java.io.UncheckedIOException;
+import java.time.Duration;
 import java.time.Instant;
 import java.util.ArrayList;
+import java.util.Collection;
 import java.util.List;
+import java.util.Set;
 import java.util.UUID;
 
 /** Publicar y gestionar ofertas (anfitrión) y el catálogo público de ofertas. */
@@ -38,11 +44,16 @@ import java.util.UUID;
 public class OfertasService {
 
     private static final int MAXIMO_FOTOS = 6;
+    /** Una salida "pronto" suma en "Para ti": mejor algo de este par de semanas que algo de dentro de meses. */
+    private static final Duration PRONTO = Duration.ofDays(14);
+    private static final UUID NINGUN_LUGAR = new UUID(0, 0);
 
     private final OfertaRepository ofertas;
     private final OfertaFotoRepository fotos;
     private final LugaresApi lugares;
     private final AnfitrionesApi anfitriones;
+    private final CategoriasApi categorias;
+    private final IdentidadApi identidad;
     private final AlmacenamientoArchivos archivos;
     private final VistaOfertas vista;
     private final ApplicationEventPublisher eventos;
@@ -74,6 +85,20 @@ public class OfertasService {
         return vista.tarjetas(ofertas.findAll(Specification.allOf(filtros), pr));
     }
 
+    /**
+     * "Para ti": las próximas salidas, primero las que van con lo que le gusta a la persona y las de su región.
+     * Ver {@link OfertaRepository#paraTi} para el puntaje.
+     */
+    @Transactional(readOnly = true)
+    public PageResponse<OfertaTarjeta> paraTi(UUID cuentaId, int pagina, int tamano) {
+        GustosDePersona gustos = identidad.gustos(cuentaId);
+        List<UUID> cercaDeCasa = gustos.region() == null ? List.of() : lugares.idsEnRegion(gustos.region());
+        Instant ahora = Instant.now();
+        var pr = PageRequest.of(Math.max(pagina, 0), Math.clamp(tamano, 1, 50));
+        return vista.tarjetas(ofertas.paraTi(ahora, ahora.plus(PRONTO), noVacia(gustos.intereses(), ""),
+                noVacia(cercaDeCasa, NINGUN_LUGAR), pr));
+    }
+
     /** Detalle público: publicadas o canceladas (para que quien se había unido vea el motivo). Nunca borradores ajenos. */
     @Transactional(readOnly = true)
     public OfertaDetalle detalle(UUID id, UUID quienPregunta) {
@@ -95,13 +120,13 @@ public class OfertasService {
         if (!anfitriones.esAnfitrionActivo(anfitrionId)) {
             throw AppException.forbidden("Para publicar ofertas necesitas ser anfitrión verificado.");
         }
-        return vista.detalle(ofertas.save(new Oferta(anfitrionId, datos(req))));
+        return vista.detalle(ofertas.save(new Oferta(anfitrionId, datos(req, Set.of()))));
     }
 
     @Transactional
     public OfertaDetalle actualizar(UUID anfitrionId, UUID id, GuardarOfertaRequest req) {
         Oferta o = propia(anfitrionId, id);
-        o.actualizar(datos(req), Instant.now());
+        o.actualizar(datos(req, o.getCategorias()), Instant.now());
         return vista.detalle(o);
     }
 
@@ -147,12 +172,19 @@ public class OfertasService {
         return vista.detalle(o);
     }
 
-    private Oferta.Datos datos(GuardarOfertaRequest r) {
+    private Oferta.Datos datos(GuardarOfertaRequest r, Collection<String> categoriasActuales) {
         if (lugares.publicado(r.lugarId()).isEmpty()) throw AppException.badRequest("Elige un lugar del catálogo.");
         List<String> idiomas = Idiomas.normalizar(r.idiomas());
         if (idiomas.isEmpty()) throw AppException.badRequest("Elige al menos un idioma válido.");
+        List<String> categoriasElegidas = categorias.validar(r.categorias(), categoriasActuales);
+        if (categoriasElegidas.isEmpty()) throw AppException.badRequest("Elige de 1 a 3 categorías.");
         return new Oferta.Datos(r.lugarId(), r.titulo(), r.descripcion(), r.inicio(), r.duracionMin(), r.cuposTotales(),
-                r.precioPen(), r.puntoEncuentro(), idiomas);
+                r.precioPen(), r.puntoEncuentro(), idiomas, categoriasElegidas);
+    }
+
+    /** `in ()` no es SQL válido: una lista vacía se reemplaza por un valor que nunca coincide. */
+    private static <T> List<T> noVacia(List<T> lista, T centinela) {
+        return lista.isEmpty() ? List.of(centinela) : lista;
     }
 
     /** La propiedad se valida con el id de la sesión: un anfitrión nunca toca ofertas ajenas. */

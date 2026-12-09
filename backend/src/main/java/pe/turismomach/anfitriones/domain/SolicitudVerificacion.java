@@ -1,22 +1,29 @@
 package pe.turismomach.anfitriones.domain;
 
 import jakarta.persistence.Column;
+import jakarta.persistence.CollectionTable;
 import jakarta.persistence.Convert;
+import jakarta.persistence.ElementCollection;
+import jakarta.persistence.Embedded;
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;
 import jakarta.persistence.Enumerated;
 import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
 import jakarta.persistence.Table;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
+import org.hibernate.annotations.BatchSize;
 import pe.turismomach.compartido.domain.BaseEntity;
 import pe.turismomach.compartido.domain.ListaTextoConverter;
 import pe.turismomach.compartido.exception.AppException;
 
 import java.time.Instant;
 import java.util.ArrayList;
+import java.util.LinkedHashSet;
 import java.util.List;
+import java.util.Set;
 import java.util.UUID;
 
 @Entity
@@ -47,6 +54,17 @@ public class SolicitudVerificacion extends BaseEntity {
     @Column(nullable = false, length = 60)
     private List<String> idiomas = List.of();
 
+    /** Solo para el equipo. Null en las solicitudes anteriores a V17. */
+    @Embedded
+    private DatosPersonales datos;
+
+    /** Las salidas que quiere armar (códigos de categorías); pasan a su perfil al aprobarla. */
+    @ElementCollection
+    @CollectionTable(name = "solicitud_verificacion_categoria", joinColumns = @JoinColumn(name = "solicitud_id"))
+    @Column(name = "categoria", length = 40)
+    @BatchSize(size = 50)
+    private Set<String> categorias = new LinkedHashSet<>();
+
     @Enumerated(EnumType.STRING)
     @Column(nullable = false, length = 20)
     private EstadoVerificacion estado;
@@ -60,8 +78,8 @@ public class SolicitudVerificacion extends BaseEntity {
     @Column(name = "revisado_en")
     private Instant revisadoEn;
 
-    public SolicitudVerificacion(UUID cuentaId, String dniClave, String selfieClave, String motivo, String presentacion,
-                                 List<String> idiomas) {
+    public SolicitudVerificacion(UUID cuentaId, DatosPersonales datos, String dniClave, String selfieClave, String motivo,
+                                 String presentacion, List<String> idiomas, List<String> categorias) {
         this.id = UUID.randomUUID();
         this.cuentaId = cuentaId;
         this.dniClave = dniClave;
@@ -69,6 +87,8 @@ public class SolicitudVerificacion extends BaseEntity {
         this.motivo = motivo.trim();
         this.presentacion = presentacion.trim();
         this.idiomas = new ArrayList<>(idiomas);
+        this.datos = datos;
+        this.categorias.addAll(categorias);
         this.estado = EstadoVerificacion.PENDIENTE;
     }
 

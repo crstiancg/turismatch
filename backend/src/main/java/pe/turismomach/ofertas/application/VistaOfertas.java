@@ -43,7 +43,7 @@ class VistaOfertas {
             LugarResumen lugar = lugaresPorId.get(o.getLugarId());
             String foto = portada.getOrDefault(o.getId(), lugar == null ? null : lugar.fotoUrl());
             return new OfertaTarjeta(o.getId(), o.getTitulo(), o.getInicio(), o.getDuracionMin(), o.getPrecioPen(),
-                    o.getCuposTotales(), o.cuposDisponibles(), o.getIdiomas(), o.getEstado(), finalizada(o, ahora),
+                    o.getCuposTotales(), o.cuposDisponibles(), o.getIdiomas(), List.copyOf(o.getCategorias()), o.getEstado(), finalizada(o, ahora),
                     lugar, personas.getOrDefault(o.getAnfitrionId(), PersonaResumen.desconocida(o.getAnfitrionId())), foto);
         }));
     }
@@ -53,7 +53,7 @@ class VistaOfertas {
         List<OfertaFotoDto> lista = fotos.findByOfertaIdOrderByOrdenAscCreatedAtAsc(o.getId()).stream()
                 .map(f -> new OfertaFotoDto(f.getId(), archivos.urlPublica(f.getClave()))).toList();
         return new OfertaDetalle(o.getId(), o.getTitulo(), o.getDescripcion(), o.getInicio(), o.getDuracionMin(), o.getPrecioPen(),
-                o.getCuposTotales(), o.cuposDisponibles(), o.getPuntoEncuentro(), o.getIdiomas(), o.getEstado(),
+                o.getCuposTotales(), o.cuposDisponibles(), o.getPuntoEncuentro(), o.getIdiomas(), List.copyOf(o.getCategorias()), o.getEstado(),
                 o.getMotivoCancelacion(), finalizada(o, Instant.now()), lugar, identidad.resumen(o.getAnfitrionId()), lista);
     }
 

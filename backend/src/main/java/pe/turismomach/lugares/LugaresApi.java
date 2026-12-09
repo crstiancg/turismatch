@@ -20,5 +20,8 @@ public interface LugaresApi {
     /** Lugares publicados a menos de {@code radioKm} de un punto (para buscar ofertas cerca). */
     java.util.List<UUID> idsCerca(double lat, double lng, double radioKm);
 
+    /** Lugares publicados de una región (por slug, p. ej. "arequipa"), para recomendar salidas cerca de casa. */
+    java.util.List<UUID> idsEnRegion(String regionSlug);
+
     long contarPublicados();
 }

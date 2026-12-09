@@ -103,6 +103,13 @@ public class ConsultaLugares {
                 UUID.class);
     }
 
+    public List<UUID> idsEnRegion(String regionSlug) {
+        return jdbc.queryForList("""
+                select l.id from lugar l join ciudad c on c.id = l.ciudad_id join region r on r.id = c.region_id
+                where l.estado = 'PUBLICADO' and r.slug = :region""",
+                new MapSqlParameterSource("region", regionSlug), UUID.class);
+    }
+
     public List<Fila> porIds(Collection<UUID> ids) {
         if (ids.isEmpty()) return List.of();
         return jdbc.query(SELECT + ", null::double precision as distancia_km" + DESDE + " where l.id in (:ids)",

@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef } from "react";
-import { useRouter } from "next/navigation";
+import Link from "next/link";
 import { Controller, useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { toast } from "sonner";
@@ -10,14 +10,17 @@ import { useComun, useRuta } from "@/components/app/contexto";
 import { ElegirIdiomas } from "@/components/app/elegir-idiomas";
 import { Protegido } from "@/components/app/protegido";
 import { Avatar } from "@/components/ui/avatar";
-import { Boton } from "@/components/ui/boton";
+import { Boton, botonVariantes } from "@/components/ui/boton";
 import { AreaTexto, Campo, Entrada, ariaCampo } from "@/components/ui/campo";
+import { EntradaContrasena } from "@/components/ui/entrada-contrasena";
 import { Cargando, ErrorCarga } from "@/components/ui/estados";
 import { TituloPagina } from "@/components/ui/titulo-pagina";
+import { ChipsCategorias } from "@/features/categorias/chips-categorias";
 import type { Diccionario } from "@/i18n/diccionarios";
 import type { Esquemas } from "@/lib/api/cliente";
 import { mensajeDeError } from "@/lib/api/errores";
 import { mostrarErrorDeEnvio } from "@/lib/formularios";
+import { olvidarQueConoce } from "@/lib/portada";
 import { MAXIMO_IMAGEN_BYTES, TIPOS_IMAGEN, reducirImagen } from "@/lib/imagen";
 import { useSesion } from "@/lib/sesion/almacen";
 import { esquemaCambiarPassword } from "./esquemas";
@@ -127,10 +130,10 @@ function CambiarPassword({ textos, validacion }: { textos: Textos; validacion: V
   return (
     <form onSubmit={enviar} noValidate className="flex flex-col gap-4">
       <Campo id="actual" etiqueta={textos.passwordActual} error={errors.actual?.message}>
-        <Entrada type="password" autoComplete="current-password" {...ariaCampo("actual", errors.actual?.message)} {...form.register("actual")} />
+        <EntradaContrasena etiquetas={comun.contrasena} autoComplete="current-password" {...ariaCampo("actual", errors.actual?.message)} {...form.register("actual")} />
       </Campo>
       <Campo id="nueva" etiqueta={textos.passwordNueva} error={errors.nueva?.message} ayuda={textos.passwordAyuda}>
-        <Entrada type="password" autoComplete="new-password" {...ariaCampo("nueva", errors.nueva?.message)} {...form.register("nueva")} />
+        <EntradaContrasena etiquetas={comun.contrasena} autoComplete="new-password" {...ariaCampo("nueva", errors.nueva?.message)} {...form.register("nueva")} />
       </Campo>
       <Boton type="submit" variante="secundario" className="self-start" cargando={cambiar.isPending}>
         {textos.cambiarPassword}
@@ -142,7 +145,6 @@ function CambiarPassword({ textos, validacion }: { textos: Textos; validacion: V
 function Contenido({ textos, validacion }: { textos: Textos; validacion: Validacion }) {
   const comun = useComun();
   const ruta = useRuta();
-  const router = useRouter();
   const email = useSesion((s) => s.cuenta?.email);
   const perfil = useMiPerfil();
   const salir = useSalir();
@@ -162,6 +164,16 @@ function Contenido({ textos, validacion }: { textos: Textos; validacion: Validac
         </div>
         <DatosPerfil perfil={perfil.data} textos={textos} validacion={validacion} />
       </section>
+      <section aria-labelledby="perfil-gustos" className={seccion}>
+        <h2 id="perfil-gustos" className="mb-2 text-lg font-semibold">
+          {textos.gustos}
+        </h2>
+        <p className="mb-4 text-sm text-tinta-suave">{textos.gustosAyuda}</p>
+        <ChipsCategorias codigos={perfil.data.intereses} etiqueta={textos.gustos} className="mb-5" />
+        <Link href={`${ruta("/bienvenida")}?volver=${encodeURIComponent(ruta("/perfil"))}`} className={botonVariantes({ variante: "secundario" })}>
+          {textos.cambiarGustos}
+        </Link>
+      </section>
       <section aria-labelledby="perfil-seguridad" className={seccion}>
         <h2 id="perfil-seguridad" className="mb-2 text-lg font-semibold">
           {textos.seguridad}
@@ -169,7 +181,13 @@ function Contenido({ textos, validacion }: { textos: Textos; validacion: Validac
         <p className="mb-6 text-sm text-tinta-suave">{textos.seguridadAyuda}</p>
         <CambiarPassword textos={textos} validacion={validacion} />
       </section>
-      <Boton variante="secundario" className="self-start" cargando={salir.isPending} onClick={() => salir.mutate(undefined, { onSettled: () => router.replace(ruta("/inicio")) })}>
+      <Boton variante="secundario" className="self-start" cargando={salir.isPending} onClick={() =>
+          salir.mutate(undefined, {
+            // Sin sesión solo queda la portada: se olvida que "ya conoce" y la puerta de la app lleva allá.
+            onSettled: olvidarQueConoce,
+          })
+        }
+      >
         {textos.cerrarSesion}
       </Boton>
     </div>

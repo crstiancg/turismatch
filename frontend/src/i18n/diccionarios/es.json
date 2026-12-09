@@ -35,7 +35,6 @@
       "anfitrionTitulo": "¿Siempre tienes un plan?",
       "anfitrionTexto": "Verificamos tu identidad y publicas tus salidas para que otros se sumen.",
       "anfitrionBoton": "Quiero ser anfitrión",
-      "pie": "turismomach · Perú · Fotos de lugares: Wikimedia Commons",
       "queEs": "¿Qué es turismomach?"
     }
   },
@@ -66,7 +65,11 @@
     "fotoAnterior": "Foto anterior",
     "fotoSiguiente": "Foto siguiente",
     "verAnteriores": "Ver anteriores",
-    "verMas": "Ver más"
+    "verMas": "Ver más",
+    "contrasena": {
+      "mostrar": "Mostrar contraseña",
+      "ocultar": "Ocultar contraseña"
+    }
   },
   "nav": {
     "menuPrincipal": "Menú principal",
@@ -96,7 +99,8 @@
     "crearPublicacion": "Publicación",
     "crearPublicacionAyuda": "Fotos para tu perfil",
     "crearExperiencia": "Salida",
-    "crearExperienciaAyuda": "Un plan con fecha y cupos"
+    "crearExperienciaAyuda": "Un plan con fecha y cupos",
+    "volver": "Volver"
   },
   "acceso": {
     "campos": {
@@ -113,16 +117,16 @@
       "password": "Usa al menos 10 caracteres, con letras y números."
     },
     "ingresar": {
-      "titulo": "Ingresar",
-      "subtitulo": "Qué bueno verte de nuevo.",
+      "titulo": "Hola de nuevo",
+      "subtitulo": "Entra y mira quién sale este fin de semana.",
       "boton": "Ingresar",
       "olvide": "¿Olvidaste tu contraseña?",
       "sinCuenta": "¿Aún no tienes cuenta?",
       "crearCuenta": "Crea una"
     },
     "registro": {
-      "titulo": "Crea tu cuenta",
-      "subtitulo": "Súmate a salidas, conversa con quien las arma y no vayas solo.",
+      "titulo": "Únete a turismomach",
+      "subtitulo": "Súmate a salidas por todo el Perú, conversa con quien las arma y no vayas solo.",
       "boton": "Crear cuenta",
       "yaTienes": "¿Ya tienes cuenta?",
       "ingresar": "Ingresar"
@@ -139,6 +143,12 @@
       "exito": "Listo. Ya puedes ingresar con tu nueva contraseña.",
       "sinToken": "Este enlace no es válido o está incompleto.",
       "pedirOtro": "Pedir un enlace nuevo"
+    },
+    "panel": {
+      "lema": "No vayas solo.",
+      "sublema": "Salidas en grupo por todo el Perú, con gente de aquí.",
+      "volver": "Volver a la portada",
+      "creditos": "Fotos"
     }
   },
   "perfil": {
@@ -161,7 +171,10 @@
     "passwordAyuda": "Al menos 10 caracteres, con letras y números.",
     "cambiarPassword": "Cambiar contraseña",
     "passwordCambiada": "Contraseña cambiada.",
-    "cerrarSesion": "Cerrar sesión"
+    "cerrarSesion": "Cerrar sesión",
+    "gustos": "Tus gustos",
+    "gustosAyuda": "Con esto armamos tu inicio y te conectamos con gente como tú.",
+    "cambiarGustos": "Cambiar mis gustos"
   },
   "lugares": {
     "titulo": "Lugares",
@@ -243,15 +256,7 @@
       "horaLocal": "Horario en hora local del lugar ({zona}).",
       "gratis": "Gratis",
       "porPersona": "por persona",
-      "cuposDe": "{libres} de {total} cupos libres",
-      "personas": "¿Cuántas personas van?",
-      "mensaje": "Mensaje para el anfitrión",
-      "mensajeAyuda": "Opcional. Preséntate y cuéntale con quién vas.",
-      "quieroUnirme": "Quiero unirme",
       "sinCobro": "Aquí no se cobra nada. El costo es referencial (pasajes, entradas…) y lo coordinan entre ustedes.",
-      "ingresaParaUnirte": "Ingresa para unirte",
-      "enviada": "Solicitud enviada",
-      "enviadaAyuda": "Te avisaremos cuando el anfitrión responda. Si te acepta, se abre un chat para coordinar.",
       "verMisPlanes": "Ver mis planes",
       "agotada": "Ya no quedan cupos para esta fecha.",
       "finalizada": "Esta salida ya pasó.",
@@ -260,7 +265,50 @@
       "gestionar": "Gestionar mi salida",
       "noEncontrada": "No encontramos esta salida",
       "verOtras": "Ver otras salidas",
-      "verificado": "Anfitrión verificado"
+      "verificado": "Anfitrión verificado",
+      "previa": {
+        "titulo": "Únete para ver los detalles y sumarte",
+        "texto": "Con tu cuenta ves el punto de encuentro, quién más va y puedes pedir tu cupo.",
+        "crear": "Crear mi cuenta",
+        "ingresar": "Ya tengo cuenta"
+      },
+      "categorias": "De qué va",
+      "unirse": {
+        "quienesVan": "Quiénes van",
+        "nadie": "Todavía nadie. Sé la primera persona en sumarte.",
+        "vaUno": "Ya va 1 persona",
+        "van": "Ya van {n} personas",
+        "quedaUno": "queda 1 cupo",
+        "quedan": "quedan {n} cupos",
+        "sinCupos": "no quedan cupos",
+        "tu": "tú",
+        "acompanante": "Va con {nombre}",
+        "libre": "Cupo libre",
+        "masLibres": "{n} cupos libres más",
+        "cuantos": "¿Cuántos van?",
+        "soloYo": "Solo yo",
+        "tuYMas": "Tú y {n} más",
+        "menos": "Una persona menos",
+        "mas": "Una persona más",
+        "escribele": "Escríbele a {nombre}",
+        "mensajeAyuda": "Opcional. Cuéntale quién eres y con quién vas.",
+        "mensajePista": "Hola {nombre}, …",
+        "ideas": "Ideas para empezar",
+        "sugerencias": [
+          "Voy por mi cuenta, ¿me puedo sumar?",
+          "Es mi primera vez haciendo algo así.",
+          "Vamos un grupo de amigos.",
+          "¿Qué tengo que llevar?"
+        ],
+        "total": "Total referencial: {monto}",
+        "quieroIr": "Quiero ir",
+        "pendienteTitulo": "Pediste unirte",
+        "pendienteTexto": "{nombre} todavía no responde. Te avisamos apenas lo haga.",
+        "vasTitulo": "¡Vas!",
+        "vasTexto": "Tu lugar está guardado. Nos vemos en el punto de encuentro.",
+        "fuiste": "Fuiste a esta salida.",
+        "irMensajes": "Ir a mensajes"
+      }
     },
     "formulario": {
       "tituloNueva": "Nueva salida",
@@ -285,6 +333,8 @@
       "puntoEncuentro": "Punto de encuentro",
       "puntoEncuentroAyuda": "Un lugar fácil de encontrar: «Puerto de Puno, muelle 3».",
       "idiomas": "Idiomas de la salida",
+      "categorias": "¿De qué va la salida?",
+      "categoriasAyuda": "Elige de 1 a 3. Así la encuentra la gente a la que le gusta eso.",
       "crear": "Guardar borrador",
       "creada": "Borrador guardado. Agrega fotos y publícala.",
       "guardada": "Cambios guardados.",
@@ -296,7 +346,8 @@
         "cupos": "Entre 1 y 50 cupos.",
         "precio": "Escribe un precio de 0 o más.",
         "puntoEncuentro": "Indica el punto de encuentro.",
-        "idiomas": "Elige al menos un idioma."
+        "idiomas": "Elige al menos un idioma.",
+        "categorias": "Elige de 1 a 3 categorías."
       }
     },
     "mias": {
@@ -387,38 +438,139 @@
     },
     "serAnfitrion": {
       "titulo": "Arma salidas y suma gente",
-      "subtitulo": "Para que la gente se sume con confianza, verificamos la identidad de cada anfitrión.",
+      "subtitulo": "Comparte los lugares que conoces con gente que no quiere ir sola. Para que se sumen con confianza, verificamos a cada anfitrión.",
       "pasos": [
-        "Envía la foto de tu DNI y una selfie sosteniéndolo.",
-        "Nuestro equipo revisa tu solicitud, normalmente en 48 horas.",
-        "Con tu perfil verificado, publicas tus salidas y la gente se suma."
-      ]
+        {
+          "titulo": "Cuéntanos de ti",
+          "texto": "Tus datos, las salidas que armas y una foto de tu documento. Toma unos 5 minutos."
+        },
+        {
+          "titulo": "Te revisamos",
+          "texto": "Nuestro equipo responde normalmente en 48 horas."
+        },
+        {
+          "titulo": "Arma tu primera salida",
+          "texto": "Con tu perfil verificado, publicas y la gente se suma."
+        }
+      ],
+      "empezar": "Quiero ser anfitrión",
+      "verSolicitud": "Ver mi solicitud",
+      "enRevision": "Tu solicitud está en revisión",
+      "noAprobada": "Tu solicitud no fue aprobada",
+      "volverAEnviar": "Enviar de nuevo",
+      "foto": "Atardecer desde el Apu Pachatata, en la isla Amantaní"
     },
-    "verificacion": {
-      "titulo": "Verificación de anfitrión",
-      "dni": "Foto de tu DNI",
-      "dniAyuda": "El frente, con los datos legibles.",
-      "selfie": "Selfie con tu DNI",
-      "selfieAyuda": "Tu cara y el DNI en la misma foto.",
-      "privacidad": "Solo nuestro equipo ve estas fotos, y las borramos 30 días después de revisar tu solicitud.",
-      "motivo": "¿Qué salidas quieres armar?",
-      "motivoAyuda": "Solo la ve nuestro equipo: a qué lugares sueles ir y con quién.",
-      "presentacion": "Tu presentación",
-      "presentacionAyuda": "La verán todos en tu perfil. Puedes cambiarla después.",
-      "idiomas": "Idiomas que hablas",
+    "solicitud": {
+      "meta": "Ser anfitrión",
+      "paso": "Paso {n} de {total}",
+      "atras": "Atrás",
+      "siguiente": "Siguiente",
       "enviar": "Enviar solicitud",
-      "faltaDni": "Sube la foto de tu DNI.",
-      "faltaSelfie": "Sube la selfie con tu DNI.",
-      "faltaIdioma": "Elige al menos un idioma.",
-      "largoTexto": "Escribe entre 30 y 1000 caracteres.",
-      "pendiente": "Estamos revisando tu solicitud",
-      "pendienteAyuda": "La enviaste el {fecha}. Te avisaremos por correo y aquí mismo.",
-      "aprobada": "¡Ya eres anfitrión verificado!",
-      "aprobadaAyuda": "Completa tu perfil y publica tu primera salida.",
-      "irAlPanel": "Ir a mi panel",
-      "rechazada": "No pudimos aprobar tu solicitud",
-      "observacion": "Motivo: {observacion}",
-      "volverAEnviar": "Enviar de nuevo"
+      "caracteres": "{n} de {min} como mínimo",
+      "datos": {
+        "titulo": "Cuéntanos de ti",
+        "subtitulo": "Con estos datos confirmamos que eres tú. Solo los ve nuestro equipo: en tu perfil aparece solo tu nombre.",
+        "nombres": "Nombres",
+        "apellidos": "Apellidos",
+        "documento": "Documento de identidad",
+        "tipos": {
+          "DNI": "DNI",
+          "CE": "Carné de extranjería",
+          "PASAPORTE": "Pasaporte"
+        },
+        "numero": "Número de documento",
+        "nacimiento": "Fecha de nacimiento",
+        "nacimientoAyuda": "Necesitas ser mayor de edad.",
+        "celular": "Celular",
+        "celularAyuda": "Para avisarte sobre tu solicitud. No lo mostramos.",
+        "region": "Región donde vives",
+        "eligeRegion": "Elige tu región",
+        "ciudad": "Ciudad o distrito",
+        "ficha": "Tu ficha",
+        "privado": "Solo la ve nuestro equipo",
+        "edad": "{n} años",
+        "sinDato": "—"
+      },
+      "salidas": {
+        "titulo": "¿Qué salidas armas?",
+        "subtitulo": "Elige hasta 6. Saldrán en tu perfil, para que te encuentre la gente con tus mismos gustos.",
+        "elegida": "Elegida",
+        "llevas": "{n} de 6",
+        "motivo": "Cuéntanos cómo son tus salidas",
+        "motivoAyuda": "A dónde sueles ir, con quién y cada cuánto. Solo lo lee nuestro equipo.",
+        "motivoEjemplo": "Ej.: Casi cada mes subo con amigos a la laguna de Huacarpay y luego almorzamos en Lucre…"
+      },
+      "presentacion": {
+        "titulo": "Así te verá la gente",
+        "subtitulo": "Tu presentación sale en tu perfil. Cuenta quién eres y qué te gusta compartir; puedes cambiarla cuando quieras.",
+        "texto": "Tu presentación",
+        "ejemplo": "Ej.: Soy de Juliaca y me encanta caminar. Los fines de semana armo salidas a las islas del lago…",
+        "idiomas": "Idiomas que hablas",
+        "vistaPrevia": "Así se verá tu perfil",
+        "sinTexto": "Aquí aparecerá tu presentación."
+      },
+      "fotos": {
+        "titulo": "Confirma que eres tú",
+        "subtitulo": "Una foto de tu documento y una selfie sosteniéndolo. Así la gente se suma a tus salidas con confianza.",
+        "dni": "Foto de tu documento",
+        "dniAyuda": "El frente, con los datos legibles.",
+        "selfie": "Selfie con tu documento",
+        "selfieAyuda": "Tu cara y el documento en la misma foto.",
+        "consejos": [
+          "Con buena luz y sin reflejos",
+          "Que se lean todos los datos",
+          "Sin lentes oscuros ni gorra"
+        ],
+        "privacidad": "Solo nuestro equipo ve estas fotos, y las borramos 30 días después de revisar tu solicitud."
+      },
+      "errores": {
+        "falta": "Completa este dato.",
+        "largo": "Máximo 80 caracteres.",
+        "nombre": "Escribe solo letras, como en tu documento.",
+        "nombreCorto": "Escríbelo completo, como en tu documento.",
+        "documentoDNI": "El DNI tiene 8 números.",
+        "documentoCE": "El carné de extranjería tiene de 9 a 12 números.",
+        "documentoPASAPORTE": "Revisa el número: de 6 a 12 letras y números.",
+        "fecha": "Revisa tu fecha de nacimiento.",
+        "menorDeEdad": "Para ser anfitrión necesitas ser mayor de edad.",
+        "celular": "Revisa tu celular: al menos 9 números (puede empezar con +).",
+        "textoCorto": "Escribe al menos 30 caracteres.",
+        "pocasCategorias": "Elige al menos un tipo de salida."
+      },
+      "faltan": {
+        "nombres": "Escribe tus nombres.",
+        "apellidos": "Escribe tus apellidos.",
+        "numeroDocumento": "Escribe el número de tu documento.",
+        "fechaNacimiento": "Escribe tu fecha de nacimiento.",
+        "celular": "Escribe tu celular.",
+        "region": "Elige la región donde vives.",
+        "ciudad": "Escribe tu ciudad o distrito.",
+        "motivo": "Cuéntanos cómo son tus salidas.",
+        "presentacion": "Escribe tu presentación.",
+        "idiomas": "Elige al menos un idioma.",
+        "dni": "Sube la foto de tu documento.",
+        "selfie": "Sube la selfie con tu documento."
+      },
+      "estado": {
+        "enviada": "¡Listo, ya la enviaste!",
+        "pendiente": "Estamos revisando tu solicitud",
+        "pendienteAyuda": "La enviaste el {fecha}. Normalmente respondemos en 48 horas.",
+        "queSigue": [
+          "Enviaste tu solicitud",
+          "Nuestro equipo revisa tus datos y tus fotos",
+          "Te avisamos por correo y en tus avisos",
+          "Armas tu primera salida y la gente se suma"
+        ],
+        "aprobada": "¡Ya eres anfitrión!",
+        "aprobadaAyuda": "Completa tu perfil y arma tu primera salida: la gente ya puede sumarse.",
+        "irAlPanel": "Ir a mi panel",
+        "rechazada": "No pudimos aprobar tu solicitud",
+        "rechazadaAyuda": "Revisa el motivo y vuelve a enviarla cuando quieras.",
+        "observacion": "Motivo: {observacion}",
+        "volverAEnviar": "Enviar de nuevo",
+        "volverAlInicio": "Volver al inicio"
+      },
+      "salir": "Salir"
     },
     "editar": {
       "titulo": "Perfil de anfitrión",
@@ -429,9 +581,7 @@
       "idiomas": "Idiomas que hablas",
       "faltaIdioma": "Elige al menos un idioma.",
       "especialidades": "Lo que te gusta",
-      "especialidadesAyuda": "Hasta {max}: caminatas, fotografía, cocina…",
-      "agregar": "Agregar",
-      "quitar": "Quitar {nombre}",
+      "especialidadesAyuda": "Elige hasta {max}: lo que más te gusta compartir en tus salidas.",
       "lugares": "Lugares que conoces",
       "lugaresAyuda": "Aparecerás en la página de cada uno (hasta {max}).",
       "guardado": "Perfil de anfitrión actualizado."
@@ -507,7 +657,7 @@
       "personas": "{n} personas",
       "unaPersona": "1 persona",
       "aceptar": "Aceptar",
-      "aceptada": "Solicitud aceptada. Se abrió un chat para coordinar.",
+      "aceptada": "Solicitud aceptada.",
       "rechazar": "Rechazar",
       "rechazarTitulo": "¿Rechazar esta solicitud?",
       "rechazarTexto": "Le avisaremos a la persona. Un motivo amable ayuda.",
@@ -528,7 +678,7 @@
       "pasados": "Pasados",
       "ayuda": {
         "PENDIENTE": "El anfitrión aún no responde. Te avisaremos.",
-        "ACEPTADA": "¡Vas! Coordina los detalles por mensajes.",
+        "ACEPTADA": "¡Vas! Revisa la hora y el punto de encuentro.",
         "RECHAZADA": "El anfitrión no pudo sumarte esta vez.",
         "CANCELADA": "Esta solicitud se canceló.",
         "COMPLETADA": "¿Qué tal te fue? Tu reseña ayuda a los demás."
@@ -589,20 +739,27 @@
     "marcarTodos": "Marcar todo como leído",
     "noLeido": "no leído",
     "vacio": "No tienes avisos",
-    "vacioAyuda": "Aquí te contaremos cuando respondan tus solicitudes o te escriban.",
+    "vacioAyuda": "Aquí te contaremos cuando respondan tus solicitudes o alguien quiera sumarse a tus salidas.",
     "tipos": {
       "BIENVENIDA": "¡Hola, {contexto}! Mira a dónde está yendo la gente y súmate.",
       "VERIFICACION_APROBADA": "Tu verificación fue aprobada. Ya puedes publicar salidas.",
       "VERIFICACION_RECHAZADA": "No pudimos aprobar tu verificación. Revisa el motivo y vuelve a enviarla.",
       "SOLICITUD_RECIBIDA": "Alguien quiere unirse a «{contexto}».",
-      "SOLICITUD_ACEPTADA": "¡Te aceptaron en «{contexto}»! Coordina por mensajes.",
+      "SOLICITUD_ACEPTADA": "¡Te aceptaron en «{contexto}»! Revisa la hora y el punto de encuentro.",
       "SOLICITUD_RECHAZADA": "Tu solicitud para «{contexto}» no fue aceptada.",
       "SOLICITUD_CANCELADA_POR_VIAJERO": "Alguien canceló su lugar en «{contexto}».",
       "SOLICITUD_CANCELADA_POR_OFERTA": "Se canceló «{contexto}». Revisa el motivo en tus planes.",
       "SOLICITUD_COMPLETADA": "¿Qué tal «{contexto}»? Deja tu reseña.",
       "MENSAJE_NUEVO": "Tienes mensajes nuevos sobre «{contexto}».",
       "RESENA_RECIBIDA": "Recibiste una reseña por «{contexto}»."
-    }
+    },
+    "flotante": {
+      "abrir": "Mostrar avisos",
+      "ocultar": "Ocultar avisos",
+      "verTodos": "Ver todos los avisos"
+    },
+    "nuevos": "Nuevos",
+    "anteriores": "Anteriores"
   },
   "chat": {
     "titulo": "Mensajes",
@@ -651,10 +808,12 @@
         "reportes": "Avisos de la comunidad",
         "lugares": "El catálogo de lugares",
         "usuarios": "Cuentas, roles y suspensiones",
-        "auditoria": "Todo lo que hizo el equipo"
+        "auditoria": "Todo lo que hizo el equipo",
+        "categorias": "Lo que le gusta hacer a la gente"
       },
       "etiquetaCorta": "Admin",
-      "volverCorto": "App"
+      "volverCorto": "App",
+      "categorias": "Categorías"
     },
     "tablero": {
       "titulo": "Panel",
@@ -731,7 +890,7 @@
     },
     "verificaciones": {
       "titulo": "Verificaciones",
-      "subtitulo": "Revisa que el DNI y la selfie sean de la misma persona antes de aprobar.",
+      "subtitulo": "Revisa que el documento y la selfie sean de la misma persona y coincidan con sus datos antes de aprobar.",
       "pestanas": {
         "PENDIENTE": "Pendientes",
         "APROBADA": "Aprobadas",
@@ -742,11 +901,25 @@
         "APROBADA": "Aprobada",
         "RECHAZADA": "Rechazada"
       },
-      "dni": "DNI",
-      "selfie": "Selfie con DNI",
+      "dni": "Documento",
+      "selfie": "Selfie con el documento",
       "ver": "Ver documento",
       "documentoNoDisponible": "No pudimos cargar el documento.",
       "documentosBorrados": "Los documentos ya se borraron por la política de retención (30 días).",
+      "datos": "Datos personales",
+      "nombreCompleto": "Nombre completo",
+      "documento": "Documento",
+      "nacimiento": "Nacimiento",
+      "edad": "{n} años",
+      "celular": "Celular",
+      "viveEn": "Vive en",
+      "categorias": "Salidas que arma",
+      "tipos": {
+        "DNI": "DNI",
+        "CE": "Carné de extranjería",
+        "PASAPORTE": "Pasaporte"
+      },
+      "sinDatos": "Esta solicitud es anterior a los datos personales: no los tiene.",
       "motivo": "Qué salidas quiere armar",
       "presentacion": "Presentación pública",
       "idiomas": "Idiomas",
@@ -892,6 +1065,41 @@
           "altitud": "Escribe solo números."
         }
       }
+    },
+    "categorias": {
+      "titulo": "Categorías",
+      "subtitulo": "Lo que la gente elige al registrarse. Con esto se conectan personas y salidas.",
+      "nueva": "Nueva categoría",
+      "editar": "Editar {nombre}",
+      "escondida": "Escondida",
+      "sinFoto": "Sin foto",
+      "campos": {
+        "nombre": "Nombre",
+        "nombreEn": "Nombre en inglés",
+        "detalle": "Detalle (opcional)",
+        "detalleEn": "Detalle en inglés (opcional)",
+        "detalleAyuda": "Unos ejemplos cortos: «Caminatas, lagunas y nevados».",
+        "color": "Color",
+        "orden": "Orden",
+        "ordenAyuda": "Las de número menor salen primero.",
+        "activa": "Se puede elegir",
+        "activaAyuda": "Si la escondes, ya no se ofrece, pero quien la tenía la conserva.",
+        "foto": "Foto",
+        "fotoAyuda": "Una foto real que se entienda de un vistazo. JPG, PNG o WebP, hasta 8 MB."
+      },
+      "subirFoto": "Subir foto",
+      "quitarFoto": "Quitar foto",
+      "guardar": "Guardar",
+      "crear": "Crear categoría",
+      "guardada": "Categoría guardada.",
+      "creada": "Categoría creada. Ahora súbele una foto.",
+      "fotoGuardada": "Foto actualizada.",
+      "codigo": "Código: {codigo}",
+      "vacio": "Aún no hay categorías.",
+      "errores": {
+        "nombre": "Escribe un nombre de 2 a 60 caracteres.",
+        "orden": "Un número de 0 a 9999."
+      }
     }
   },
   "portada": {
@@ -907,7 +1115,7 @@
       "preguntas": "Preguntas",
       "ingresar": "Ingresar",
       "unete": "Únete",
-      "irAlInicio": "Ir al inicio"
+      "irAlInicio": "Unirme"
     },
     "presentacion": {
       "aviso": "Para que nadie vaya solo",
@@ -916,7 +1124,7 @@
       "despues": "este finde?",
       "texto": "turismomach es la red social para no ir solo. Alguien arma una salida al lago, a un mirador o a una fiesta, y tú te sumas solo, con un amigo o con tu grupo. Conversan antes y se encuentran allá.",
       "unete": "Únete gratis",
-      "explorar": "Explorar sin cuenta",
+      "explorar": "Ya tengo cuenta",
       "anfitriones": "{n} anfitriones verificados",
       "anfitrion": "1 anfitrión verificado",
       "lugares": "y {n} lugares adonde ir",
@@ -1213,5 +1421,41 @@
       "hecho": "Hecho en el Perú.",
       "creditos": "Fotos de Wikimedia Commons"
     }
+  },
+  "bienvenida": {
+    "meta": "Bienvenida",
+    "paso": "Paso {n} de {total}",
+    "atras": "Atrás",
+    "siguiente": "Siguiente",
+    "origen": {
+      "titulo": "¿De dónde eres?",
+      "subtitulo": "Así te mostramos salidas cerca de casa y gente de tu zona.",
+      "peru": "Soy del Perú",
+      "otroPais": "Vengo de otro país",
+      "region": "Tu región",
+      "pais": "Tu país",
+      "eligePais": "Elige tu país",
+      "faltaRegion": "Elige tu región.",
+      "faltaPais": "Elige tu país."
+    },
+    "gustos": {
+      "titulo": "¿Qué te gusta hacer?",
+      "subtitulo": "Elige al menos 3. Con esto armamos tu inicio y te conectamos con gente como tú.",
+      "llevas": "{n} de 3",
+      "listas": "{n} elegidas",
+      "elegida": "Elegida"
+    },
+    "listo": {
+      "titulo": "¡Listo, {nombre}!",
+      "subtitulo": "Ya armamos tu inicio con lo que te gusta. Mira lo que se viene:",
+      "entrar": "Entrar a turismomach",
+      "sinSalidas": "Aún no hay salidas que coincidan, pero ya te avisaremos. Mientras, mira lo que arma la gente.",
+      "guardado": "Guardamos tus gustos."
+    },
+    "editar": {
+      "titulo": "Tus gustos",
+      "listo": "Guardar"
+    },
+    "salir": "Salir"
   }
 }

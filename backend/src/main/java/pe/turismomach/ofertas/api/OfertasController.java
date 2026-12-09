@@ -55,6 +55,14 @@ public class OfertasController {
         return ApiResponse.ok(service.buscar(new OfertasService.Busqueda(lugar, anfitrion, desde, hasta, lat, lng, radioKm), pagina, tamano));
     }
 
+    @GetMapping("/para-ti")
+    @Operation(summary = "Próximas salidas para mí: primero las que van con mis gustos y mi región")
+    public ApiResponse<PageResponse<OfertaTarjeta>> paraTi(@AuthenticationPrincipal UsuarioAutenticado yo,
+                                                          @RequestParam(defaultValue = "0") int pagina,
+                                                          @RequestParam(defaultValue = "20") int tamano) {
+        return ApiResponse.ok(service.paraTi(yo.id(), pagina, tamano));
+    }
+
     @GetMapping("/{id}")
     @Operation(summary = "Detalle de una oferta (público; un borrador solo lo ve su anfitrión)")
     public ApiResponse<OfertaDetalle> detalle(@AuthenticationPrincipal @Nullable UsuarioAutenticado yo, @PathVariable UUID id) {

@@ -15,6 +15,11 @@ export function fecha(iso: string, idioma: Idioma): string {
   return new Intl.DateTimeFormat(locale(idioma), { dateStyle: "long" }).format(new Date(iso));
 }
 
+/** Una fecha sin hora ("1990-05-20", como un cumpleaños): se lee en UTC para que no se corra un día al mostrarla. */
+export function fechaCalendario(dia: string, idioma: Idioma): string {
+  return new Intl.DateTimeFormat(locale(idioma), { dateStyle: "long", timeZone: "UTC" }).format(new Date(dia));
+}
+
 /** "S/ 80.00" */
 export function precio(pen: number, idioma: Idioma): string {
   return new Intl.NumberFormat(locale(idioma), { style: "currency", currency: "PEN" }).format(pen);

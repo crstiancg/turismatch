@@ -44,7 +44,7 @@ Admin (`lugar:gestionar`):
 - Escucha: —
 
 ## API pública para otros módulos (`LugaresApi`)
-`publicado(id)` (un borrador no existe para el resto), `resumenes(ids)`, `idPorSlug(slug)`, `contarPublicados()`.
+`publicado(id)` (un borrador no existe para el resto), `resumenes(ids)`, `idPorSlug(slug)`, `contarPublicados()`, `idsEnRegion(slugRegion)` (lugares publicados de una región; la usa el «Para ti» de [[ofertas]]).
 
 ## Frontend
 - `features/lugares/`: `use-lugares.ts` (claves `["publico", "lugares", …]`), `explorar-lugares.tsx` (búsqueda, categoría, "cerca de mí", mosaico de fotos o mapa; los filtros viven en la URL), `detalle-lugar.tsx` (portada a todo lo ancho con carrusel y crédito de la foto, quién conoce el lugar, "Antes de ir", experiencias como publicaciones del feed y anfitriones), `tarjeta-lugar.tsx` (`MosaicoLugares`: foto 4:5 con el nombre encima), `categorias.ts`.
@@ -71,3 +71,4 @@ Admin (`lugar:gestionar`):
 - 2026-12-07: frontend hecho (typecheck, lint, Vitest y build pasan); falta recorrerlo en el navegador
 - 2026-12-07: rediseño: mosaico de fotos en `/lugares` y detalle con portada y carrusel; arreglo del worker de MapLibre; fotos reales desde el módulo [[demo]]
 - 2026-12-08: el catálogo es de todo el Perú: `V15` agrega 7 regiones, 17 ciudades y 19 lugares (Machu Picchu, Vinicunca, Maras, centro del Cusco, Santa Catalina, Colca, Misti, Pacaya Samiria, Belén, Laguna 69, Parón, Huacachina, Paracas, Ballestas, Nasca, Barranco, Miraflores, Kuélap y Gocta). La portada usa los slugs de región para decidir entre "Ver lugares" y "Muy pronto"
+- 2026-12-09: `idsEnRegion` en la API pública, para el «Para ti»

@@ -19,7 +19,8 @@ import java.util.UUID;
  * Crear o editar una oferta.
  *
  * @param inicio    instante UTC (el frontend lo arma con la hora local del lugar)
- * @param precioPen precio referencial por persona en soles; 0 = gratis
+ * @param precioPen  precio referencial por persona en soles; 0 = gratis
+ * @param categorias de qué va la salida (códigos de categorías): conecta la salida con los gustos de la gente
  */
 public record GuardarOfertaRequest(
         @NotNull(message = "Elige el lugar.") UUID lugarId,
@@ -30,5 +31,6 @@ public record GuardarOfertaRequest(
         @NotNull @Min(value = 1, message = "Al menos 1 cupo.") @Max(value = 50, message = "Máximo 50 cupos.") Integer cuposTotales,
         @NotNull @DecimalMin(value = "0", message = "El precio no puede ser negativo.") @DecimalMax("99999") @Digits(integer = 5, fraction = 2) BigDecimal precioPen,
         @NotBlank(message = "Indica el punto de encuentro.") @Size(max = 300) String puntoEncuentro,
-        @NotEmpty(message = "Elige al menos un idioma.") List<String> idiomas
+        @NotEmpty(message = "Elige al menos un idioma.") List<String> idiomas,
+        @NotNull @Size(min = 1, max = 3, message = "Elige de 1 a 3 categorías.") List<String> categorias
 ) {}

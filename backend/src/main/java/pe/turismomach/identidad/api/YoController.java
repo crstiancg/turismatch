@@ -20,6 +20,8 @@ import pe.turismomach.compartido.seguridad.UsuarioAutenticado;
 import pe.turismomach.identidad.application.PerfilService;
 import pe.turismomach.identidad.dto.ActualizarPerfilRequest;
 import pe.turismomach.identidad.dto.CuentaActual;
+import pe.turismomach.identidad.dto.GuardarGustosRequest;
+import pe.turismomach.identidad.dto.Gustos;
 import pe.turismomach.identidad.dto.PerfilPublico;
 
 /** Lo de la persona que tiene la sesión abierta. */
@@ -48,6 +50,19 @@ public class YoController {
     public ApiResponse<PerfilPublico> actualizar(@AuthenticationPrincipal UsuarioAutenticado yo,
                                                  @Valid @RequestBody ActualizarPerfilRequest req) {
         return ApiResponse.ok("Perfil actualizado.", perfiles.actualizar(yo.id(), req));
+    }
+
+    @GetMapping("/gustos")
+    @Operation(summary = "De dónde soy y qué me gusta")
+    public ApiResponse<Gustos> gustos(@AuthenticationPrincipal UsuarioAutenticado yo) {
+        return ApiResponse.ok(perfiles.gustos(yo.id()));
+    }
+
+    @PutMapping("/gustos")
+    @Operation(summary = "Guardar de dónde soy y qué me gusta (responde las preguntas de bienvenida)")
+    public ApiResponse<Gustos> guardarGustos(@AuthenticationPrincipal UsuarioAutenticado yo,
+                                             @Valid @RequestBody GuardarGustosRequest req) {
+        return ApiResponse.ok("Listo, ya sabemos qué te gusta.", perfiles.guardarGustos(yo.id(), req));
     }
 
     @PostMapping(value = "/foto", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)

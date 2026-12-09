@@ -6,6 +6,7 @@ import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import pe.turismomach.anfitriones.domain.EstadoVerificacion;
 import pe.turismomach.anfitriones.domain.SolicitudVerificacion;
+import pe.turismomach.anfitriones.domain.TipoDocumento;
 
 import java.time.Instant;
 import java.util.List;
@@ -21,6 +22,13 @@ public interface SolicitudVerificacionRepository extends JpaRepository<Solicitud
     Page<SolicitudVerificacion> findByEstado(EstadoVerificacion estado, Pageable pageable);
 
     long countByEstado(EstadoVerificacion estado);
+
+    /** ¿Ese documento ya verificó a otra cuenta? (una persona, una cuenta de anfitrión). */
+    @Query("""
+            select count(s) > 0 from SolicitudVerificacion s
+            where s.estado = pe.turismomach.anfitriones.domain.EstadoVerificacion.APROBADA
+              and s.datos.tipoDocumento = :tipo and s.datos.numeroDocumento = :numero and s.cuentaId <> :cuentaId""")
+    boolean documentoVerificadoEnOtraCuenta(TipoDocumento tipo, String numero, UUID cuentaId);
 
     @Query("""
             select s from SolicitudVerificacion s

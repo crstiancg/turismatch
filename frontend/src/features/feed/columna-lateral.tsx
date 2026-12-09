@@ -6,7 +6,9 @@ import { Avatar } from "@/components/ui/avatar";
 import { botonVariantes } from "@/components/ui/boton";
 import { Icono } from "@/components/ui/iconos";
 import { useAnfitriones } from "@/features/anfitriones/use-anfitriones";
+import { useNombresCategorias } from "@/features/categorias/use-categorias";
 import type { Diccionario } from "@/i18n/diccionarios";
+import { anilloMarca } from "@/lib/colores-marca";
 import { PARAMETRO_PORTADA } from "@/lib/portada";
 import { tieneRol, useSesion } from "@/lib/sesion/almacen";
 import { cn } from "@/lib/utils";
@@ -18,6 +20,7 @@ export function ColumnaLateral({ textos }: { textos: Textos }) {
   const ruta = useRuta();
   const { estado, cuenta } = useSesion();
   const anfitriones = useAnfitriones(undefined);
+  const categorias = useNombresCategorias();
 
   return (
     <div className="flex flex-col gap-10">
@@ -50,14 +53,14 @@ export function ColumnaLateral({ textos }: { textos: Textos }) {
             {textos.anfitriones}
           </h2>
         </div>
-        <ul className="-mx-2 flex flex-col gap-0.5">
-          {(anfitriones.data?.content ?? []).slice(0, 6).map((a) => (
+        <ul className="-mx-2 flex flex-col gap-1">
+          {(anfitriones.data?.content ?? []).slice(0, 6).map((a, i) => (
             <li key={a.id}>
               <Link href={ruta(`/anfitriones/${a.id}`)} className="group flex items-center gap-3 rounded-2xl px-2 py-2 transition-colors hover:bg-superficie">
-                <Avatar nombre={a.nombre} fotoUrl={a.fotoUrl} tamano="sm" />
+                <Avatar nombre={a.nombre} fotoUrl={a.fotoUrl} tamano="sm" className={cn("ring-2 ring-offset-2 ring-offset-fondo", anilloMarca(i))} />
                 <span className="min-w-0 flex-1">
                   <span className="block truncate text-sm font-semibold">{a.nombre}</span>
-                  <span className="block truncate text-xs text-tinta-suave">{a.especialidades.slice(0, 2).join(" · ") || a.idiomas.join(", ")}</span>
+                  <span className="block truncate text-xs text-tinta-suave">{categorias(a.categorias).slice(0, 2).join(" · ") || a.idiomas.join(", ")}</span>
                 </span>
                 <span className="rounded-full bg-superficie px-3 py-1 text-xs font-semibold text-tinta transition-colors duration-200 group-hover:bg-tinta group-hover:text-fondo">{textos.ver}</span>
               </Link>
@@ -74,26 +77,18 @@ export function ColumnaLateral({ textos }: { textos: Textos }) {
       </section>
 
       {!tieneRol(cuenta, "ANFITRION") && !tieneRol(cuenta, "ADMIN") && (
-        // El momento de color de la columna: un bloque sólido del azul del lago (sin degradado), con el chullo.
-        <section className="group relative overflow-hidden rounded-[1.75rem] bg-lago-500 p-6 text-white">
-          <span aria-hidden className="absolute top-5 right-5 inline-flex size-12 items-center justify-center rounded-2xl bg-white/15 transition-transform duration-500 ease-resorte group-hover:-rotate-12 group-hover:scale-110">
-            <Icono nombre="anfitrion" activo className="size-7 text-white [&_.stroke-fondo]:stroke-lago-500" />
+        // El momento de color de la columna: el amarillo de la parte para anfitriones de la portada (sin degradado), con el chullo.
+        <section className="group relative overflow-hidden rounded-[1.75rem] bg-inti-500 p-6 text-chicha-950">
+          <span aria-hidden className="absolute top-5 right-5 inline-flex size-12 -rotate-6 items-center justify-center rounded-2xl bg-chicha-950 transition-transform duration-500 ease-resorte group-hover:rotate-6 group-hover:scale-110">
+            <Icono nombre="anfitrion" activo className="size-7 text-inti-400 [&_.stroke-fondo]:stroke-chicha-950" />
           </span>
-          <h2 className="relative pr-14 text-lg leading-snug font-bold tracking-[-0.02em] text-balance font-stretch-[105%]">{textos.anfitrionTitulo}</h2>
-          <p className="relative mt-1.5 max-w-[15rem] text-sm text-pretty text-white/80">{textos.anfitrionTexto}</p>
-          <Link href={ruta("/anfitrion")} className={cn(botonVariantes({ tamano: "sm" }), "relative mt-5 bg-white text-lago-700 hover:bg-white/90")}>
+          <h2 className="relative pr-14 text-lg leading-snug font-extrabold tracking-[-0.02em] text-balance font-stretch-[105%]">{textos.anfitrionTitulo}</h2>
+          <p className="relative mt-1.5 max-w-[15rem] text-sm text-pretty text-chicha-950/75">{textos.anfitrionTexto}</p>
+          <Link href={ruta("/anfitrion")} className={cn(botonVariantes({ tamano: "sm" }), "relative mt-5 bg-chicha-950 text-white hover:bg-chicha-900")}>
             {textos.anfitrionBoton}
           </Link>
         </section>
       )}
-
-      <p className="text-xs text-tinta-suave">
-        {/* La portada (presentación del sitio): con ?portada se ve aunque este navegador ya la conozca. */}
-        <Link href={`${ruta("")}?${PARAMETRO_PORTADA}`} className="font-medium text-tinta hover:underline">
-          {textos.queEs}
-        </Link>{" "}
-        {textos.pie}
-      </p>
     </div>
   );
 }

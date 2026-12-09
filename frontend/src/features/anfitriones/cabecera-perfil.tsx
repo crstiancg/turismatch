@@ -8,10 +8,10 @@ import { useComun, useIdioma, useRuta } from "@/components/app/contexto";
 import { useNombresIdiomas } from "@/components/app/elegir-idiomas";
 import { Avatar } from "@/components/ui/avatar";
 import { Boton, botonVariantes } from "@/components/ui/boton";
-import { Chip } from "@/components/ui/chip";
 import { Esqueleto } from "@/components/ui/estados";
 import { FilaDesplazable } from "@/components/ui/fila-desplazable";
 import { FotoSuave } from "@/components/ui/foto-suave";
+import { ChipsCategorias } from "@/features/categorias/chips-categorias";
 import { BotonReportar } from "@/features/moderacion/boton-reportar";
 import type { Diccionario } from "@/i18n/diccionarios";
 import type { Esquemas } from "@/lib/api/cliente";
@@ -71,15 +71,7 @@ export function CabeceraPerfil({
           <span className="text-tinta-suave">{t.idiomas} </span>
           {nombresIdiomas(a.idiomas)}
         </p>
-        {a.especialidades.length > 0 && (
-          <ul aria-label={t.especialidades} className="flex flex-wrap gap-1.5">
-            {a.especialidades.map((e) => (
-              <li key={e}>
-                <Chip className="px-3 py-1 text-[0.8rem]">{e}</Chip>
-              </li>
-            ))}
-          </ul>
-        )}
+        <ChipsCategorias codigos={a.categorias} etiqueta={t.especialidades} />
         <p className="text-xs text-tinta-suave">{interpolar(t.verificadoDesde, { fecha: fecha(a.verificadoEn, idioma) })}</p>
       </div>
 

@@ -6,6 +6,9 @@ tags: [modulo]
 ---
 # chat
 
+> [!warning] Apagado hasta nuevo aviso (2026-12-09)
+> Por pedido del usuario, el chat no se muestra en la app: `CHAT_ACTIVO = false` en `frontend/src/lib/funciones.ts`. Sin "Mensajes" en el menú ni en la cabecera, `/mensajes` lleva al inicio, sin botones al chat en planes, bandeja ni detalle de la salida, y la columna de la derecha muestra los avisos (`features/avisos/avisos-acoplados.tsx`). El backend sigue igual (las conversaciones se siguen abriendo al aceptar). Para volver: `CHAT_ACTIVO = true` y revisar los textos que se cambiaron para no hablar de mensajes (ver la bitácora del 2026-12-09).
+
 ## Propósito
 Conversación entre viajero y anfitrión para coordinar una experiencia. Se abre sola cuando el anfitrión **acepta** la solicitud.
 
@@ -78,3 +81,4 @@ Con sesión (`chat:usar`, solo participantes; una conversación ajena responde 4
 - 2026-12-07: con un chat abierto se oculta la columna de mensajes (pedido del usuario); al cerrarlo vuelve
 - 2026-12-07: flecha ← en la cabecera del chat para volver a la bandeja, con los no leídos de las demás conversaciones
 - 2026-12-07: con un chat abierto la columna ya no desaparece: se pliega dejando "Mensajes" y el buscador arriba para desplegar la lista
+- 2026-12-09: apagado en el frontend hasta nuevo aviso (`CHAT_ACTIVO`); su columna de la derecha la ocupan los avisos

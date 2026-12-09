@@ -58,6 +58,12 @@ class LugaresApiImpl implements LugaresApi {
 
     @Override
     @Transactional(readOnly = true)
+    public List<UUID> idsEnRegion(String regionSlug) {
+        return consulta.idsEnRegion(regionSlug);
+    }
+
+    @Override
+    @Transactional(readOnly = true)
     public long contarPublicados() {
         return lugares.countByEstado(EstadoLugar.PUBLICADO);
     }

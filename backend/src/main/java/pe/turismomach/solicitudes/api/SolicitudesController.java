@@ -22,6 +22,7 @@ import pe.turismomach.compartido.seguridad.UsuarioAutenticado;
 import pe.turismomach.solicitudes.application.SolicitudesService;
 import pe.turismomach.solicitudes.domain.EstadoSolicitud;
 import pe.turismomach.solicitudes.dto.CrearSolicitudRequest;
+import pe.turismomach.solicitudes.dto.GrupoSalida;
 import pe.turismomach.solicitudes.dto.MotivoRequest;
 import pe.turismomach.solicitudes.dto.SolicitudVista;
 
@@ -51,6 +52,12 @@ public class SolicitudesController {
                                                          @RequestParam(defaultValue = "0") int pagina,
                                                          @RequestParam(defaultValue = "20") int tamano) {
         return ApiResponse.ok(service.mias(yo.id(), estado, pagina, tamano));
+    }
+
+    @GetMapping("/oferta/{ofertaId}/grupo")
+    @Operation(summary = "Quiénes van a una salida y cómo va mi pedido")
+    public ApiResponse<GrupoSalida> grupo(@AuthenticationPrincipal UsuarioAutenticado yo, @PathVariable UUID ofertaId) {
+        return ApiResponse.ok(service.grupo(yo.id(), ofertaId));
     }
 
     @PostMapping("/{id}/cancelar")

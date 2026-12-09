@@ -33,6 +33,9 @@ Mapa del vault. Toda sesión de trabajo empieza aquí.
   - [[ADR-0012 Paleta de identidad de la portada]]
   - [[ADR-0013 Entorno demo para el cliente]]
   - [[ADR-0014 Base de datos en Docker como opción de desarrollo]]
+  - [[ADR-0015 La app con los colores de la portada]]
+  - [[ADR-0016 Acceso solo con cuenta, bienvenida y categorías]]
+  - [[ADR-0017 Datos personales para ser anfitrión]]
 
 ## Módulos
 
@@ -41,6 +44,7 @@ Mapa del vault. Toda sesión de trabajo empieza aquí.
 | [[identidad]] | por probar | Registro, login, tokens, roles, permisos y perfil público |
 | [[usuarios]] | fusionado | Ahora es parte de identidad (ADR-0005) |
 | [[lugares]] | por probar | Catálogo curado por el admin: región → ciudad → lugar |
+| [[categorias]] | por probar | Lista cerrada de gustos (admin), bienvenida y «Para ti» |
 | [[anfitriones]] | por probar | Solicitud y verificación para ser anfitrión |
 | [[ofertas]] | por probar | Lo que un anfitrión ofrece en un lugar |
 | [[solicitudes]] | por probar | Viajero pide unirse a una oferta; control de cupos |
@@ -58,6 +62,8 @@ Estados posibles: `planificado` → `en progreso` → `por probar` → `hecho`.
 
 ## Bitácora
 - [[2026-12-07]] — definición del MVP, roles, vault, referencia, **paso 0 (cimientos)** y backend y frontend de los pasos 1–7
+- [[2026-12-08]] — todo el Perú en el catálogo y los datos demo
+- [[2026-12-09]] — portada en oscuro, la app con los colores de la portada y **acceso solo con cuenta, bienvenida y categorías**
 
 ## Cómo se usa este vault
 - Cada módulo tiene una nota en `03-Modulos/` con: dónde está su código, sus tablas, endpoints, eventos, permisos y pendientes. La idea es ir directo al archivo correcto sin leer todo el código.

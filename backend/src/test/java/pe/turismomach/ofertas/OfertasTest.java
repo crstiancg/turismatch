@@ -113,7 +113,7 @@ class OfertasTest {
 
         String valida = """
                 {"lugarId":"%s","titulo":"Tejidos de Taquile","descripcion":"Recorrido por la isla y visita a una familia tejedora.",
-                 "inicio":"%s","duracionMin":240,"cuposTotales":2,"precioPen":0,"puntoEncuentro":"Puerto de Puno","idiomas":["es"]}"""
+                 "inicio":"%s","duracionMin":240,"cuposTotales":2,"precioPen":0,"puntoEncuentro":"Puerto de Puno","idiomas":["es"],"categorias":["cultura"]}"""
                 .formatted(Escenarios.TAQUILE, Instant.now().plus(Duration.ofDays(2)));
         mvc.perform(json(post("/api/ofertas"), valida).with(viajero.auth())).andExpect(status().isForbidden());
         mvc.perform(json(post("/api/ofertas/" + id + "/cancelar"), "{\"motivo\":\"No es mía\"}").with(otra.auth()))
@@ -134,7 +134,7 @@ class OfertasTest {
         assertThat(ofertas.reservarCupos(id, 2)).isTrue();
         String menosCupos = """
                 {"lugarId":"%s","titulo":"Tejidos de Taquile","descripcion":"Recorrido por la isla y visita a una familia tejedora.",
-                 "inicio":"%s","duracionMin":240,"cuposTotales":1,"precioPen":80,"puntoEncuentro":"Puerto de Puno","idiomas":["es"]}"""
+                 "inicio":"%s","duracionMin":240,"cuposTotales":1,"precioPen":80,"puntoEncuentro":"Puerto de Puno","idiomas":["es"],"categorias":["cultura"]}"""
                 .formatted(Escenarios.TAQUILE, Instant.now().plus(Duration.ofDays(1)));
         mvc.perform(json(put("/api/ofertas/" + id), menosCupos).with(anfitrion.auth())).andExpect(status().isBadRequest());
 

@@ -99,6 +99,32 @@ class SolicitudesTest {
     }
 
     @Test
+    void elGrupoMuestraSoloALosAceptadosYElPedidoPropio() throws Exception {
+        Sesion admin = Escenarios.admin(mvc, identidad);
+        Sesion anfitrion = Escenarios.anfitrion(mvc, admin);
+        Sesion ana = ClienteDePrueba.registrar(mvc, "Ana");
+        Sesion luis = ClienteDePrueba.registrar(mvc, "Luis");
+        Sesion eva = ClienteDePrueba.registrar(mvc, "Eva");
+        UUID oferta = Escenarios.ofertaPublicada(mvc, anfitrion, 6, Duration.ofDays(2));
+        String deAna = JsonPath.read(solicitar(ana, oferta, 2, 201), "$.data.id");
+        solicitar(luis, oferta, 1, 201); // pendiente: no aparece en el grupo
+        mvc.perform(post("/api/solicitudes/" + deAna + "/aceptar").with(anfitrion.auth())).andExpect(status().isOk());
+
+        String grupo = "/api/solicitudes/oferta/" + oferta + "/grupo";
+        mvc.perform(get(grupo)).andExpect(status().isUnauthorized());
+        mvc.perform(get(grupo).with(eva.auth()))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.data.van.length()").value(1))
+                .andExpect(jsonPath("$.data.van[0].persona.id").value(ana.id().toString()))
+                .andExpect(jsonPath("$.data.van[0].personas").value(2))
+                .andExpect(jsonPath("$.data.personas").value(2))
+                .andExpect(jsonPath("$.data.mia").doesNotExist());
+        mvc.perform(get(grupo).with(luis.auth()))
+                .andExpect(jsonPath("$.data.mia.estado").value("PENDIENTE"))
+                .andExpect(jsonPath("$.data.mia.personas").value(1));
+    }
+
+    @Test
     void cancelarLaOfertaCancelaSusSolicitudesYAvisaAlViajero() throws Exception {
         Sesion admin = Escenarios.admin(mvc, identidad);
         Sesion anfitrion = Escenarios.anfitrion(mvc, admin);

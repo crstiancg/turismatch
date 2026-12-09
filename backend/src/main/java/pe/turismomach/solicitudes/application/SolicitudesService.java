@@ -25,6 +25,9 @@ import pe.turismomach.solicitudes.SolicitudRechazada;
 import pe.turismomach.solicitudes.domain.EstadoSolicitud;
 import pe.turismomach.solicitudes.domain.Solicitud;
 import pe.turismomach.solicitudes.dto.CrearSolicitudRequest;
+import pe.turismomach.solicitudes.dto.GrupoSalida;
+import pe.turismomach.solicitudes.dto.IntegranteSalida;
+import pe.turismomach.solicitudes.dto.MiSolicitudEnSalida;
 import pe.turismomach.solicitudes.dto.SolicitudVista;
 import pe.turismomach.solicitudes.infrastructure.SolicitudRepository;
 
@@ -41,6 +44,8 @@ import java.util.UUID;
 public class SolicitudesService {
 
     private static final Set<EstadoSolicitud> VIVAS = Set.of(EstadoSolicitud.PENDIENTE, EstadoSolicitud.ACEPTADA);
+    /** Quienes ocupan un lugar en la salida: aceptados y, si ya pasó, los que fueron. */
+    private static final Set<EstadoSolicitud> DENTRO = Set.of(EstadoSolicitud.ACEPTADA, EstadoSolicitud.COMPLETADA);
 
     private final SolicitudRepository solicitudes;
     private final OfertasApi ofertas;
@@ -125,6 +130,20 @@ public class SolicitudesService {
         s.completar();
         eventos.publishEvent(new SolicitudCompletada(datos(s, oferta)));
         return vista(s, oferta);
+    }
+
+    /** Quiénes van a una salida y cómo va mi pedido (si hice uno). No revela mensajes ni pedidos pendientes de otros. */
+    @Transactional(readOnly = true)
+    public GrupoSalida grupo(UUID cuentaId, UUID ofertaId) {
+        List<Solicitud> dentro = solicitudes.findByOfertaIdAndEstadoInOrderByRespondidaEnAscIdAsc(ofertaId, DENTRO);
+        Map<UUID, PersonaResumen> p = identidad.resumenes(dentro.stream().map(Solicitud::getViajeroId).toList());
+        List<IntegranteSalida> van = dentro.stream()
+                .map(s -> new IntegranteSalida(p.getOrDefault(s.getViajeroId(), PersonaResumen.desconocida(s.getViajeroId())), s.getPersonas()))
+                .toList();
+        MiSolicitudEnSalida mia = solicitudes.findFirstByOfertaIdAndViajeroIdOrderByCreatedAtDesc(ofertaId, cuentaId)
+                .map(s -> new MiSolicitudEnSalida(s.getId(), s.getEstado(), s.getPersonas()))
+                .orElse(null);
+        return new GrupoSalida(van, van.stream().mapToInt(IntegranteSalida::personas).sum(), mia);
     }
 
     /** Si la oferta se cancela, todas sus solicitudes vivas se cancelan (y se avisa a cada viajero). */

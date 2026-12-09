@@ -11,10 +11,12 @@ import { Chip } from "@/components/ui/chip";
 import { ErrorCarga, Esqueleto, Vacio } from "@/components/ui/estados";
 import { Paginacion } from "@/components/ui/paginacion";
 import { Pestanas } from "@/components/ui/pestanas";
+import { ChipsCategorias } from "@/features/categorias/chips-categorias";
 import type { Diccionario } from "@/i18n/diccionarios";
 import type { Esquemas } from "@/lib/api/cliente";
 import { mensajeDeError } from "@/lib/api/errores";
-import { momento } from "@/lib/formato";
+import { fechaCalendario, interpolar, momento } from "@/lib/formato";
+import { REGIONES_PERU } from "@/lib/origen";
 import { useAccionesVerificacion, useDocumento, useVerificaciones, type EstadoVerificacion } from "./use-admin";
 
 type Textos = Diccionario["admin"]["verificaciones"];
@@ -47,6 +49,33 @@ function Documento({ id, tipo, etiqueta, textos }: { id: string; tipo: "dni" | "
   );
 }
 
+/** Lo que llenó en "Cuéntanos de ti", para cotejarlo con las fotos del documento. */
+function DatosPersonales({ datos: d, textos }: { datos?: Esquemas["DatosSolicitante"]; textos: Textos }) {
+  const idioma = useIdioma();
+  if (!d) return <p className="text-sm text-tinta-suave">{textos.sinDatos}</p>;
+  const region = REGIONES_PERU.find((r) => r.slug === d.region)?.nombre ?? d.region;
+  const filas: [string, string][] = [
+    [textos.nombreCompleto, `${d.nombres} ${d.apellidos}`],
+    [textos.documento, `${textos.tipos[d.tipoDocumento]} ${d.numeroDocumento}`],
+    [textos.nacimiento, `${fechaCalendario(d.fechaNacimiento, idioma)} (${interpolar(textos.edad, { n: d.edad })})`],
+    [textos.celular, d.celular],
+    [textos.viveEn, `${d.ciudad}, ${region}`],
+  ];
+  return (
+    <section aria-label={textos.datos} className="rounded-2xl bg-black/[0.03] p-4 dark:bg-white/5">
+      <h3 className="mb-3 text-sm font-semibold">{textos.datos}</h3>
+      <dl className="grid gap-x-6 gap-y-3 text-sm sm:grid-cols-2 lg:grid-cols-3">
+        {filas.map(([etiqueta, valor]) => (
+          <div key={etiqueta}>
+            <dt className="text-tinta-suave">{etiqueta}</dt>
+            <dd className="font-medium break-words">{valor}</dd>
+          </div>
+        ))}
+      </dl>
+    </section>
+  );
+}
+
 function Tarjeta({ v, textos }: { v: Esquemas["VerificacionAdmin"]; textos: Textos }) {
   const comun = useComun();
   const idioma = useIdioma();
@@ -76,7 +105,16 @@ function Tarjeta({ v, textos }: { v: Esquemas["VerificacionAdmin"]; textos: Text
       ) : (
         <p className="text-sm text-tinta-suave">{textos.documentosBorrados}</p>
       )}
+      <DatosPersonales datos={v.datos} textos={textos} />
       <dl className="grid gap-4 text-sm sm:grid-cols-2">
+        {v.categorias.length > 0 && (
+          <div className="sm:col-span-2">
+            <dt className="mb-2 font-medium">{textos.categorias}</dt>
+            <dd>
+              <ChipsCategorias codigos={v.categorias} etiqueta={textos.categorias} />
+            </dd>
+          </div>
+        )}
         <div>
           <dt className="font-medium">{textos.motivo}</dt>
           <dd className="mt-1 whitespace-pre-line text-pretty text-tinta-suave">{v.motivo}</dd>

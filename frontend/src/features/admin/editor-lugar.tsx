@@ -9,6 +9,7 @@ import { useForm, useWatch } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { toast } from "sonner";
 import { z } from "zod";
+import { BotonVolver } from "@/components/app/boton-volver";
 import { useComun, useRuta } from "@/components/app/contexto";
 import { Mapa } from "@/components/mapa/mapa";
 import { Boton } from "@/components/ui/boton";
@@ -272,12 +273,15 @@ function Acciones({ lugar, textos }: { lugar: Esquemas["LugarDetalle"]; textos: 
 export function EditorLugar({ textos, categorias }: { textos: Textos; categorias: Categorias }) {
   const id = useParametro("id");
   const comun = useComun();
+  const ruta = useRuta();
   const nuevo = id === "";
   const lugar = useLugarAdmin(nuevo ? null : id);
+  const volver = <BotonVolver respaldo={ruta("/admin/lugares")} etiqueta={textos.titulo} conTexto className="-ml-3 self-start" />;
 
   if (nuevo) {
     return (
-      <div className="mx-auto max-w-3xl">
+      <div className="mx-auto flex max-w-3xl flex-col gap-2">
+        {volver}
         <TituloPagina titulo={textos.editor.tituloNuevo} />
         <Formulario textos={textos} categorias={categorias} />
       </div>
@@ -287,7 +291,10 @@ export function EditorLugar({ textos, categorias }: { textos: Textos; categorias
   if (lugar.isError) return <ErrorCarga mensaje={mensajeDeError(lugar.error, comun.errorGenerico)} reintentar={() => lugar.refetch()} textoReintentar={comun.reintentar} />;
   return (
     <div className="mx-auto flex max-w-3xl flex-col gap-8">
-      <TituloPagina titulo={lugar.data.nombre} subtitulo={`${lugar.data.ciudad}, ${lugar.data.region}`} />
+      <div className="flex flex-col gap-2">
+        {volver}
+        <TituloPagina titulo={lugar.data.nombre} subtitulo={`${lugar.data.ciudad}, ${lugar.data.region}`} />
+      </div>
       <Acciones lugar={lugar.data} textos={textos} />
       <Fotos lugar={lugar.data} textos={textos.editor} />
       <Formulario key={lugar.data.id} lugar={lugar.data} textos={textos} categorias={categorias} />

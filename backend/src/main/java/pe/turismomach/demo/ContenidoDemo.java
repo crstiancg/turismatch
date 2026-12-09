@@ -13,11 +13,14 @@ final class ContenidoDemo {
     record Archivo(List<Anfitrion> anfitriones, List<Viajero> viajeros, List<Resena> resenas, List<List<String>> chat) {
     }
 
+    /** {@code region}: slug del departamento; {@code categorias}: códigos de categorías (también los de sus salidas). */
     record Anfitrion(String usuario, String nombre, String ciudad, String bio, String presentacion, String idiomas,
-                     String especialidades, List<String> lugares, List<Oferta> ofertas) {
+                     String region, List<String> categorias, List<String> lugares, List<Oferta> ofertas) {
     }
 
-    record Viajero(String usuario, String nombre, String ciudad, String bio, String idiomas) {
+    /** {@code pais}: ISO alfa-2; {@code region}: slug del departamento si es del Perú; {@code intereses}: categorías. */
+    record Viajero(String usuario, String nombre, String ciudad, String bio, String idiomas, String pais, String region,
+                   List<String> intereses) {
     }
 
     record Oferta(String lugar, String titulo, String descripcion, int duracionMin, int cupos, BigDecimal precio,

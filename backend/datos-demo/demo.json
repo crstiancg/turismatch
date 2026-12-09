@@ -4,7 +4,7 @@
       "usuario": "rosa", "nombre": "Rosa Quispe Huatta", "ciudad": "Isla Taquile",
       "bio": "Tejedora de Taquile. Vivo con mi familia frente al lago y me encanta enseñar lo que mis abuelos me enseñaron.",
       "presentacion": "Vivo en Taquile con mi familia, frente al lago. Me gusta juntar gente: subir a los arcos de piedra al atardecer, tejer en el patio o cruzar a Amantaní a ver a mi hermana. Si vienes solo, aquí no te quedas solo.",
-      "idiomas": "es,qu,en", "especialidades": "Textiles,Cocina andina,Vida en comunidad",
+      "idiomas": "es,qu,en", "region": "puno", "categorias": ["arte", "comunidades", "gastronomia"],
       "lugares": ["isla-taquile", "isla-amantani"],
       "ofertas": [
         { "lugar": "isla-taquile", "titulo": "Un día tejiendo con mi familia en Taquile", "descripcion": "Te recibo en el muelle y subimos juntos hasta mi casa. Aprendes a hilar con pushka, conoces los telares y almorzamos trucha y sopa de quinua con mi familia. Por la tarde caminamos a la plaza para ver la feria de tejidos.", "duracionMin": 420, "cupos": 6, "precio": 90, "punto": "Muelle principal de Taquile", "idiomas": "es,qu,en", "hora": 9 },
@@ -16,7 +16,7 @@
       "usuario": "wilfredo", "nombre": "Wilfredo Huamán Ccori", "ciudad": "Pitumarca",
       "bio": "Arriero de Pitumarca. Mis alpacas pastan al pie de Vinicunca y yo subo cada vez que puedo.",
       "presentacion": "Crecí en Pampachiri, al pie de la Montaña de Colores. Subo por los caminos de las alpacas, antes de que lleguen los buses, y me gusta ir acompañado. Si quieres ir y no tienes con quién, súmate.",
-      "idiomas": "es,qu,en", "especialidades": "Caminatas de altura,Pastoreo de alpacas,Valle Sagrado",
+      "idiomas": "es,qu,en", "region": "cusco", "categorias": ["montana", "naturaleza", "comunidades"],
       "lugares": ["montana-de-colores-vinicunca", "salineras-de-maras", "machu-picchu"],
       "ofertas": [
         { "lugar": "montana-de-colores-vinicunca", "titulo": "Vinicunca antes que lleguen los buses", "descripcion": "Salimos de madrugada desde Pitumarca, desayunamos en casa de mi familia y llegamos a la cima con la primera luz. Bajamos por el Valle Rojo, donde casi no va nadie.", "duracionMin": 660, "cupos": 8, "precio": 120, "punto": "Plaza de Pitumarca", "idiomas": "es,qu,en", "hora": 4 },
@@ -27,7 +27,7 @@
       "usuario": "rocio", "nombre": "Rocío Valdivia Paredes", "ciudad": "Arequipa",
       "bio": "Arequipeña de picantería. Hago adobo los domingos y queso helado todo el año.",
       "presentacion": "Mi familia tiene una picantería en Yanahuara desde hace tres generaciones. Los domingos salgo a caminar por la campiña, con el Misti al fondo, y siempre terminamos comiendo adobo con gente nueva.",
-      "idiomas": "es,en", "especialidades": "Picanterías,Arquitectura de sillar,Fotografía",
+      "idiomas": "es,en", "region": "arequipa", "categorias": ["gastronomia", "cultura", "fotografia"],
       "lugares": ["monasterio-de-santa-catalina", "volcan-misti"],
       "ofertas": [
         { "lugar": "monasterio-de-santa-catalina", "titulo": "Santa Catalina y almuerzo en picantería", "descripcion": "Recorremos el monasterio patio por patio y luego almorzamos en la picantería de mi familia: rocoto relleno, chupe de camarones y queso helado de postre.", "duracionMin": 270, "cupos": 8, "precio": 80, "punto": "Puerta del Monasterio de Santa Catalina", "idiomas": "es,en", "hora": 10 },
@@ -38,7 +38,7 @@
       "usuario": "marleny", "nombre": "Marleny Ahuanari Murayari", "ciudad": "Nauta",
       "bio": "Kukama de la orilla del Marañón. Remo desde niña y cuido la cocha con mi comunidad.",
       "presentacion": "Mi comunidad cuida una parte de Pacaya Samiria. Salgo en canoa a ver delfines rosados y guacamayos, pescamos para el almuerzo y en la noche contamos historias del río. Es mejor cuando vamos varios.",
-      "idiomas": "es,en", "especialidades": "Selva y ríos,Fauna amazónica,Cocina amazónica",
+      "idiomas": "es,en", "region": "loreto", "categorias": ["selva", "naturaleza", "gastronomia"],
       "lugares": ["reserva-nacional-pacaya-samiria", "barrio-flotante-de-belen"],
       "ofertas": [
         { "lugar": "reserva-nacional-pacaya-samiria", "titulo": "Dos días en canoa por Pacaya Samiria", "descripcion": "Salimos de Nauta, dormimos en la casa comunal junto a la cocha y recorremos los canales en canoa al amanecer y de noche, con linterna, para ver caimanes.", "duracionMin": 2880, "cupos": 6, "precio": 380, "punto": "Puerto de Nauta", "idiomas": "es,en", "hora": 7 },
@@ -49,7 +49,7 @@
       "usuario": "juan", "nombre": "Juan Mamani Suaña", "ciudad": "Islas de los Uros",
       "bio": "Nací en una isla de totora. Pesco, construyo balsas y salgo al lago antes de que salga el sol.",
       "presentacion": "Mi familia vive en la isla Kantati de los Uros. Cuando renovamos la totora o salimos a revisar las redes, siempre hay sitio en la balsa. Nada de shows: es mi casa.",
-      "idiomas": "es,ay", "especialidades": "Pesca artesanal,Balsas de totora,Aves del lago",
+      "idiomas": "es,ay", "region": "puno", "categorias": ["comunidades", "naturaleza", "cultura"],
       "lugares": ["islas-flotantes-de-los-uros"],
       "ofertas": [
         { "lugar": "islas-flotantes-de-los-uros", "titulo": "Amanecer en balsa de totora por los Uros", "descripcion": "Salimos antes del sol en mi balsa de totora. Vemos las aves del lago, revisamos las redes y desayunamos en la isla con mi familia.", "duracionMin": 180, "cupos": 5, "precio": 60, "punto": "Puerto de Puno, muelle 3", "idiomas": "es,ay", "hora": 5 },
@@ -60,7 +60,7 @@
       "usuario": "melchor", "nombre": "Melchor Tarazona Broncano", "ciudad": "Yungay",
       "bio": "De Yungay. Subo a la Cordillera Blanca casi todos los fines de semana; mi papá fue porteador en el Huascarán.",
       "presentacion": "Camino la Cordillera Blanca desde los 14 años y no me gusta subir solo. Vamos a tu ritmo, con desayuno caliente y paradas para aclimatar, y llevo botiquín por si acaso.",
-      "idiomas": "es,qu,en", "especialidades": "Trekking de altura,Glaciares,Flora andina",
+      "idiomas": "es,qu,en", "region": "ancash", "categorias": ["montana", "naturaleza", "fotografia"],
       "lugares": ["laguna-69", "laguna-paron"],
       "ofertas": [
         { "lugar": "laguna-69", "titulo": "Laguna 69 a tu ritmo, con desayuno en Cebollapampa", "descripcion": "Salimos antes del sol, desayunamos frente al Huascarán y subimos sin apuro, con paradas para aclimatar. Llevo oxígeno y botiquín.", "duracionMin": 600, "cupos": 8, "precio": 110, "punto": "Plaza de Armas de Yungay", "idiomas": "es,qu,en", "hora": 5 },
@@ -71,7 +71,7 @@
       "usuario": "pamela", "nombre": "Pamela Uchuya Hernández", "ciudad": "Paracas",
       "bio": "Bióloga marina de Paracas. Cuento lobos marinos y pingüinos por trabajo y por gusto.",
       "presentacion": "Nací en Ica y trabajo con la fauna marina de Paracas. Mis días libres los paso en bici por la reserva o en las dunas de Huacachina con mi primo. Si te animas, vamos juntos.",
-      "idiomas": "es,en", "especialidades": "Fauna marina,Desierto,Sandboard",
+      "idiomas": "es,en", "region": "ica", "categorias": ["aventura", "playa", "naturaleza"],
       "lugares": ["islas-ballestas", "reserva-nacional-de-paracas", "oasis-de-huacachina"],
       "ofertas": [
         { "lugar": "islas-ballestas", "titulo": "Islas Ballestas en el primer bote", "descripcion": "Salimos en el primer turno, cuando el mar está quieto. Te enseño a reconocer lobos, pingüinos de Humboldt, piqueros y guanayes, y te cuento cómo los cuidamos.", "duracionMin": 150, "cupos": 10, "precio": 70, "punto": "Muelle El Chaco, Paracas", "idiomas": "es,en", "hora": 8 },
@@ -83,7 +83,7 @@
       "usuario": "renzo", "nombre": "Renzo Cárdenas Villanueva", "ciudad": "Lima",
       "bio": "Cocinero y ciclista limeño. Si no estoy en la cocina, estoy en la Costa Verde.",
       "presentacion": "Trabajé en cocinas de Barranco y Miraflores. Los fines de semana salgo en bici por la Costa Verde y siempre terminamos en una cebichería de barrio. Mientras más, mejor.",
-      "idiomas": "es,en", "especialidades": "Comida limeña,Ciclismo urbano,Arte urbano",
+      "idiomas": "es,en", "region": "lima", "categorias": ["gastronomia", "arte", "deporte"],
       "lugares": ["barranco", "malecon-de-miraflores"],
       "ofertas": [
         { "lugar": "barranco", "titulo": "Barranco de murales y cebiche de barrio", "descripcion": "Caminamos por los murales y las casonas, cruzamos el Puente de los Suspiros y almorzamos en una cebichería donde solo van los vecinos.", "duracionMin": 210, "cupos": 8, "precio": 75, "punto": "Puente de los Suspiros", "idiomas": "es,en", "hora": 11 },
@@ -94,7 +94,7 @@
       "usuario": "elmer", "nombre": "Elmer Tuesta Chávarri", "ciudad": "Chachapoyas",
       "bio": "Chachapoyano de Tingo. Mi abuelo me llevaba a Kuélap cuando no había teleférico.",
       "presentacion": "Soy profesor de historia en Chachapoyas. Los fines de semana subo a Kuélap o camino a Gocta, y siempre armo grupo con quien quiera ir.",
-      "idiomas": "es,en", "especialidades": "Cultura Chachapoyas,Bosque nublado,Aves",
+      "idiomas": "es,en", "region": "amazonas", "categorias": ["cultura", "naturaleza", "montana"],
       "lugares": ["fortaleza-de-kuelap", "catarata-de-gocta"],
       "ofertas": [
         { "lugar": "fortaleza-de-kuelap", "titulo": "Kuélap en grupo, con almuerzo en Tingo", "descripcion": "Subimos en teleférico desde Nuevo Tingo y recorremos la fortaleza: las murallas, el Tintero y las casas redondas con sus frisos. Almuerzo en Tingo.", "duracionMin": 360, "cupos": 10, "precio": 90, "punto": "Estación del teleférico en Nuevo Tingo", "idiomas": "es,en", "hora": 8 },
@@ -105,7 +105,7 @@
       "usuario": "valentin", "nombre": "Valentín Huanca Yucra", "ciudad": "Isla Amantaní",
       "bio": "Agricultor y músico en Amantaní. Toco charango en las fiestas de la isla.",
       "presentacion": "Cultivo papa, oca y habas en las terrazas de Amantaní, como mis padres. En la cosecha juntamos gente para trabajar la chacra, cocinar en fogón y tocar música en la noche.",
-      "idiomas": "es,qu", "especialidades": "Agricultura en terrazas,Música andina",
+      "idiomas": "es,qu", "region": "puno", "categorias": ["comunidades", "fiestas", "gastronomia"],
       "lugares": ["isla-amantani", "isla-taquile"],
       "ofertas": [
         { "lugar": "isla-amantani", "titulo": "Cosecha en las terrazas y pachamanca", "descripcion": "Trabajamos un rato en la chacra según la temporada y preparamos una pachamanca con lo que sacamos de la tierra.", "duracionMin": 360, "cupos": 8, "precio": 80, "punto": "Muelle de Amantaní, sector Occosuyo", "idiomas": "es,qu", "hora": 9 },
@@ -116,7 +116,7 @@
       "usuario": "carmen", "nombre": "Carmen Ttito Quispe", "ciudad": "Cusco",
       "bio": "Cocinera del barrio de San Blas. Mi abuela vendía chiriuchu en la plaza de San Pedro.",
       "presentacion": "Cocino en San Blas desde hace veinte años. Los sábados bajo al mercado de San Pedro y luego cocinamos en mi casa con quien se sume, mirando los techos del Cusco.",
-      "idiomas": "es,qu,en", "especialidades": "Cocina cusqueña,Mercados,Historia inca",
+      "idiomas": "es,qu,en", "region": "cusco", "categorias": ["gastronomia", "cultura"],
       "lugares": ["centro-historico-del-cusco", "machu-picchu"],
       "ofertas": [
         { "lugar": "centro-historico-del-cusco", "titulo": "Del mercado de San Pedro a mi cocina", "descripcion": "Compramos en San Pedro, probamos jugos y quesos, y subimos a mi casa en San Blas a cocinar un almuerzo cusqueño: sopa de quinua, lomo saltado y chicha morada.", "duracionMin": 240, "cupos": 6, "precio": 85, "punto": "Puerta principal del mercado de San Pedro", "idiomas": "es,en", "hora": 9 },
@@ -127,7 +127,7 @@
       "usuario": "hernan", "nombre": "Hernán Cutipa Mamani", "ciudad": "Cabanaconde",
       "bio": "Nací en Cabanaconde, frente al cañón. Conozco a los cóndores por sus horarios.",
       "presentacion": "Soy agricultor en Cabanaconde. Bajo al fondo del cañón desde niño y sé a qué hora pasan los cóndores por la Cruz. Voy por los caminos de herradura de mis abuelos: si quieres venir, avísame.",
-      "idiomas": "es,qu,en", "especialidades": "Trekking,Aves andinas,Andenes",
+      "idiomas": "es,qu,en", "region": "arequipa", "categorias": ["montana", "naturaleza", "fotografia"],
       "lugares": ["canon-del-colca"],
       "ofertas": [
         { "lugar": "canon-del-colca", "titulo": "Cóndores en la Cruz del Cóndor al amanecer", "descripcion": "Caminamos desde Cabanaconde por el borde del cañón hasta la Cruz del Cóndor y esperamos el primer vuelo con mate caliente. Volvemos por los andenes.", "duracionMin": 240, "cupos": 8, "precio": 60, "punto": "Plaza de Cabanaconde", "idiomas": "es,qu,en", "hora": 6 },
@@ -138,7 +138,7 @@
       "usuario": "lucia", "nombre": "Lucía Condori Pari", "ciudad": "Llachón",
       "bio": "Tengo un hospedaje familiar en Llachón y remo en kayak desde que tenía 15 años.",
       "presentacion": "Vivo en la península de Capachica. Salgo en kayak por las bahías más tranquilas del Titicaca y me encanta enseñarle a quien nunca remó.",
-      "idiomas": "es,qu,en", "especialidades": "Kayak,Turismo rural,Plantas medicinales",
+      "idiomas": "es,qu,en", "region": "puno", "categorias": ["deporte", "comunidades", "relax"],
       "lugares": ["llachon"],
       "ofertas": [
         { "lugar": "llachon", "titulo": "Kayak por la bahía de Llachón", "descripcion": "Remamos por la costa de Capachica hasta una playa escondida. No necesitas experiencia: te enseño en la orilla. Incluye chaleco y snack.", "duracionMin": 210, "cupos": 6, "precio": 70, "punto": "Playa de Llachón, frente al hospedaje Lucía", "idiomas": "es,en", "hora": 9 },
@@ -149,7 +149,7 @@
       "usuario": "marco", "nombre": "Marco Ccama Flores", "ciudad": "Puno",
       "bio": "Arqueólogo de la UNA Puno. Me apasionan las chullpas y la historia del altiplano.",
       "presentacion": "Estudié arqueología en Puno. Los sábados me escapo a Sillustani o a Cutimbo y no me gusta ir solo. Si te animas, en el camino te cuento qué eran las chullpas.",
-      "idiomas": "es,en", "especialidades": "Arqueología,Historia colla,Fotografía",
+      "idiomas": "es,en", "region": "puno", "categorias": ["cultura", "fotografia"],
       "lugares": ["chullpas-de-sillustani", "chullpas-de-cutimbo", "aramu-muru"],
       "ofertas": [
         { "lugar": "chullpas-de-sillustani", "titulo": "Atardecer en Sillustani, ¿quién se anima?", "descripcion": "Recorremos las torres funerarias collas e incas mientras el sol baja sobre la laguna Umayo. Te muestro cómo se construían y por qué miran al este.", "duracionMin": 180, "cupos": 10, "precio": 55, "punto": "Plaza de Armas de Puno, frente a la Catedral", "idiomas": "es,en", "hora": 14 },
@@ -161,7 +161,7 @@
       "usuario": "elena", "nombre": "Elena Apaza Mamani", "ciudad": "Puno",
       "bio": "Cocinera y danzante de la Candelaria. Conozco cada rincón de mi ciudad.",
       "presentacion": "Nací en el barrio Huajsapata. Me gusta salir en grupo: al mercado, a los miradores, a los ensayos de la Candelaria y a cocinar después. Si eres nuevo en Puno, aquí haces amigos.",
-      "idiomas": "es,en", "especialidades": "Gastronomía puneña,Candelaria,Mercados",
+      "idiomas": "es,en", "region": "puno", "categorias": ["gastronomia", "fiestas", "noche"],
       "lugares": ["catedral-de-puno", "mirador-huajsapata", "mirador-kuntur-wasi", "buque-museo-yavari"],
       "ofertas": [
         { "lugar": "mirador-huajsapata", "titulo": "Mercado, miradores y almuerzo puneño", "descripcion": "Compramos en el mercado Unión y Dignidad, subimos al Huajsapata a ver la bahía y cocinamos chairo y queso frito en mi casa.", "duracionMin": 300, "cupos": 6, "precio": 85, "punto": "Mercado Unión y Dignidad, puerta principal", "idiomas": "es,en", "hora": 9 },
@@ -174,7 +174,7 @@
       "usuario": "teodoro", "nombre": "Teodoro Ticona Choque", "ciudad": "Chucuito",
       "bio": "Profesor jubilado de Chucuito. Cuento historias del lago a quien quiera escucharlas.",
       "presentacion": "Enseñé historia 30 años en Chucuito y Juli. Ahora tengo tiempo y me gusta salir con gente joven a recorrer los templos coloniales y el Inca Uyo.",
-      "idiomas": "es,ay", "especialidades": "Historia colonial,Arquitectura religiosa",
+      "idiomas": "es,ay", "region": "puno", "categorias": ["cultura", "arte"],
       "lugares": ["templo-de-la-fertilidad-inca-uyo", "juli-la-pequena-roma-de-america", "aramu-muru"],
       "ofertas": [
         { "lugar": "templo-de-la-fertilidad-inca-uyo", "titulo": "Inca Uyo y las iglesias de Chucuito", "descripcion": "Recorremos el templo de la fertilidad y las dos iglesias coloniales de Chucuito. Terminamos con trucha en el malecón.", "duracionMin": 210, "cupos": 10, "precio": 45, "punto": "Plaza de Chucuito", "idiomas": "es,ay", "hora": 10 },
@@ -185,7 +185,7 @@
       "usuario": "nilda", "nombre": "Nilda Choque Mamani", "ciudad": "Lampa",
       "bio": "De Lampa, la ciudad rosada. Hago queso y conozco cada leyenda del pueblo.",
       "presentacion": "Vivo en Lampa desde siempre. Cuando viene gente de Juliaca o de Puno armamos paseo: la iglesia de Santiago, las catacumbas, el puente colonial y quesos al final.",
-      "idiomas": "es,qu", "especialidades": "Patrimonio colonial,Quesos artesanales",
+      "idiomas": "es,qu", "region": "puno", "categorias": ["cultura", "gastronomia"],
       "lugares": ["lampa-la-ciudad-rosada", "chullpas-de-cutimbo"],
       "ofertas": [
         { "lugar": "lampa-la-ciudad-rosada", "titulo": "Lampa, la ciudad rosada, con quesos de la zona", "descripcion": "Caminamos por las casonas rosadas, bajamos a las catacumbas de la iglesia de Santiago y probamos quesos de las comunidades.", "duracionMin": 240, "cupos": 8, "precio": 50, "punto": "Plaza de Armas de Lampa", "idiomas": "es,qu", "hora": 10 }
@@ -193,14 +193,14 @@
     }
   ],
   "viajeros": [
-    { "usuario": "sofia", "nombre": "Sofía Ramírez Torres", "ciudad": "Lima", "bio": "Viajo para conocer gente. Fotografía analógica y café de especialidad.", "idiomas": "es,en" },
-    { "usuario": "mateo", "nombre": "Mateo Fernández Linares", "ciudad": "Arequipa", "bio": "Mochilero de fin de semana. Siempre busco la ruta menos turística.", "idiomas": "es" },
-    { "usuario": "emma", "nombre": "Emma Schneider", "ciudad": "Berlín", "bio": "Six months in South America, learning Spanish one conversation at a time.", "idiomas": "de,en,es" },
-    { "usuario": "lucas", "nombre": "Lucas Martin", "ciudad": "Lyon", "bio": "Photographe amateur, amoureux des lacs de montagne.", "idiomas": "fr,en" },
-    { "usuario": "camila", "nombre": "Camila Rojas Vega", "ciudad": "Cusco", "bio": "Estudiante de antropología. Me interesan los textiles andinos.", "idiomas": "es,qu" },
-    { "usuario": "olivia", "nombre": "Olivia Brown", "ciudad": "Londres", "bio": "Slow traveller. I prefer homestays to hotels.", "idiomas": "en" },
-    { "usuario": "diego", "nombre": "Diego Vargas Ruiz", "ciudad": "Trujillo", "bio": "Viajo con mi pareja y siempre terminamos comiendo demasiado.", "idiomas": "es" },
-    { "usuario": "ana", "nombre": "Ana Souza", "ciudad": "São Paulo", "bio": "Cozinheira curiosa. Quero aprender receitas andinas.", "idiomas": "pt,es" }
+    { "usuario": "sofia", "nombre": "Sofía Ramírez Torres", "ciudad": "Lima", "bio": "Viajo para conocer gente. Fotografía analógica y café de especialidad.", "idiomas": "es,en", "pais": "PE", "region": "lima", "intereses": ["fotografia", "gastronomia", "cultura", "noche"] },
+    { "usuario": "mateo", "nombre": "Mateo Fernández Linares", "ciudad": "Arequipa", "bio": "Mochilero de fin de semana. Siempre busco la ruta menos turística.", "idiomas": "es", "pais": "PE", "region": "arequipa", "intereses": ["montana", "aventura", "naturaleza"] },
+    { "usuario": "emma", "nombre": "Emma Schneider", "ciudad": "Berlín", "bio": "Six months in South America, learning Spanish one conversation at a time.", "idiomas": "de,en,es", "pais": "DE", "region": null, "intereses": ["cultura", "comunidades", "gastronomia", "fiestas"] },
+    { "usuario": "lucas", "nombre": "Lucas Martin", "ciudad": "Lyon", "bio": "Photographe amateur, amoureux des lacs de montagne.", "idiomas": "fr,en", "pais": "FR", "region": null, "intereses": ["fotografia", "montana", "naturaleza"] },
+    { "usuario": "camila", "nombre": "Camila Rojas Vega", "ciudad": "Cusco", "bio": "Estudiante de antropología. Me interesan los textiles andinos.", "idiomas": "es,qu", "pais": "PE", "region": "cusco", "intereses": ["arte", "cultura", "comunidades"] },
+    { "usuario": "olivia", "nombre": "Olivia Brown", "ciudad": "Londres", "bio": "Slow traveller. I prefer homestays to hotels.", "idiomas": "en", "pais": "GB", "region": null, "intereses": ["comunidades", "relax", "gastronomia"] },
+    { "usuario": "diego", "nombre": "Diego Vargas Ruiz", "ciudad": "Trujillo", "bio": "Viajo con mi pareja y siempre terminamos comiendo demasiado.", "idiomas": "es", "pais": "PE", "region": "la-libertad", "intereses": ["gastronomia", "playa", "noche"] },
+    { "usuario": "ana", "nombre": "Ana Souza", "ciudad": "São Paulo", "bio": "Cozinheira curiosa. Quero aprender receitas andinas.", "idiomas": "pt,es", "pais": "BR", "region": null, "intereses": ["gastronomia", "comunidades", "arte"] }
   ],
   "resenas": [
     { "estrellas": 5, "texto": "Una familia muy cálida. Aprendí a hilar (mal, pero aprendí) y el almuerzo fue lo mejor del viaje." },

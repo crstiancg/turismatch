@@ -31,6 +31,11 @@ public final class Escenarios {
         return admin;
     }
 
+    /** Un DNI de 8 dígitos distinto en cada llamada: el mismo documento no puede verificar dos cuentas. */
+    public static String dniAlAzar() {
+        return String.format("%08d", java.util.concurrent.ThreadLocalRandom.current().nextInt(100_000_000));
+    }
+
     /** Un viajero que pasa por la verificación completa y queda como anfitrión activo. */
     public static Sesion anfitrion(MockMvc mvc, Sesion admin) throws Exception {
         Sesion s = ClienteDePrueba.registrar(mvc, "Anfitrion");
@@ -40,6 +45,15 @@ public final class Escenarios {
                         .param("motivo", "Guía local con años de experiencia en el lago y sus islas.")
                         .param("presentacion", "Te acompaño a conocer el Titicaca como lo vivimos los de aquí.")
                         .param("idiomas", "es")
+                        .param("nombres", "Juana")
+                        .param("apellidos", "Quispe Mamani")
+                        .param("tipoDocumento", "DNI")
+                        .param("numeroDocumento", dniAlAzar())
+                        .param("fechaNacimiento", "1990-05-12")
+                        .param("celular", "+51 987 654 321")
+                        .param("region", "puno")
+                        .param("ciudad", "Puno")
+                        .param("categorias", "cultura", "comunidades")
                         .with(s.auth()))
                 .andExpect(status().isCreated())
                 .andReturn().getResponse().getContentAsString();
@@ -54,10 +68,17 @@ public final class Escenarios {
     }
 
     public static UUID ofertaPublicada(MockMvc mvc, Sesion anfitrion, int cupos, Instant inicio) throws Exception {
+        return ofertaPublicada(mvc, anfitrion, cupos, inicio, "cultura", "comunidades");
+    }
+
+    /** Igual, con las categorías dadas (códigos sembrados en V16). */
+    public static UUID ofertaPublicada(MockMvc mvc, Sesion anfitrion, int cupos, Instant inicio, String... categorias)
+            throws Exception {
+        String lista = String.join(",", java.util.Arrays.stream(categorias).map(c -> "\"" + c + "\"").toList());
         String creada = mvc.perform(json(post("/api/ofertas"), """
                         {"lugarId":"%s","titulo":"Tejidos de Taquile","descripcion":"Recorrido por la isla y visita a una familia tejedora.",
                          "inicio":"%s","duracionMin":240,"cuposTotales":%d,"precioPen":80,"puntoEncuentro":"Puerto de Puno",
-                         "idiomas":["es","en"]}""".formatted(TAQUILE, inicio, cupos)).with(anfitrion.auth()))
+                         "idiomas":["es","en"],"categorias":[%s]}""".formatted(TAQUILE, inicio, cupos, lista)).with(anfitrion.auth()))
                 .andExpect(status().isCreated())
                 .andReturn().getResponse().getContentAsString();
         String id = JsonPath.read(creada, "$.data.id");

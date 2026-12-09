@@ -9,6 +9,7 @@ import { useComun, useRuta } from "@/components/app/contexto";
 import { ElegirIdiomas } from "@/components/app/elegir-idiomas";
 import { Boton } from "@/components/ui/boton";
 import { AreaTexto, Campo, Entrada, Selector, ariaCampo } from "@/components/ui/campo";
+import { SelectorCategorias } from "@/features/categorias/selector-categorias";
 import { useLugar, useLugaresDelMapa } from "@/features/lugares/use-lugares";
 import type { Diccionario } from "@/i18n/diccionarios";
 import type { Esquemas } from "@/lib/api/cliente";
@@ -32,6 +33,7 @@ const esquema = (t: Textos) =>
     precioPen: z.coerce.number<string>().min(0, t.errores.precio).max(99999, t.errores.precio),
     puntoEncuentro: z.string().trim().min(1, t.errores.puntoEncuentro).max(300),
     idiomas: z.array(z.string()).min(1, t.errores.idiomas),
+    categorias: z.array(z.string()).min(1, t.errores.categorias).max(3, t.errores.categorias),
   });
 
 type ValoresFormulario = z.input<ReturnType<typeof esquema>>;
@@ -56,8 +58,9 @@ export function FormularioOferta({ oferta, textos }: { oferta?: Esquemas["Oferta
           precioPen: String(oferta.precioPen),
           puntoEncuentro: oferta.puntoEncuentro,
           idiomas: oferta.idiomas,
+          categorias: oferta.categorias,
         }
-      : { lugarSlug: "", titulo: "", descripcion: "", inicio: "", duracionMin: "240", cuposTotales: "6", precioPen: "0", puntoEncuentro: "", idiomas: ["es"] },
+      : { lugarSlug: "", titulo: "", descripcion: "", inicio: "", duracionMin: "240", cuposTotales: "6", precioPen: "0", puntoEncuentro: "", idiomas: ["es"], categorias: [] },
   });
   const { errors } = form.formState;
   const slug = useWatch({ control: form.control, name: "lugarSlug" });
@@ -77,6 +80,7 @@ export function FormularioOferta({ oferta, textos }: { oferta?: Esquemas["Oferta
       precioPen: v.precioPen,
       puntoEncuentro: v.puntoEncuentro,
       idiomas: v.idiomas,
+      categorias: v.categorias,
     };
     guardar.mutate(
       { id: oferta?.id, body },
@@ -86,7 +90,7 @@ export function FormularioOferta({ oferta, textos }: { oferta?: Esquemas["Oferta
           if (!oferta) router.replace(ruta(`/anfitrion/ofertas/${o.id}`));
         },
         onError: (e) =>
-          mostrarErrorDeEnvio(e, form.setError, ["titulo", "descripcion", "inicio", "duracionMin", "cuposTotales", "precioPen", "puntoEncuentro", "idiomas"], comun.errorGenerico),
+          mostrarErrorDeEnvio(e, form.setError, ["titulo", "descripcion", "inicio", "duracionMin", "cuposTotales", "precioPen", "puntoEncuentro", "idiomas", "categorias"], comun.errorGenerico),
       },
     );
   });
@@ -136,6 +140,24 @@ export function FormularioOferta({ oferta, textos }: { oferta?: Esquemas["Oferta
         control={form.control}
         name="idiomas"
         render={({ field, fieldState }) => <ElegirIdiomas leyenda={textos.idiomas} valor={field.value} alCambiar={field.onChange} error={fieldState.error?.message} />}
+      />
+      <Controller
+        control={form.control}
+        name="categorias"
+        render={({ field, fieldState }) => (
+          <fieldset>
+            <legend className="text-sm font-medium">{textos.categorias}</legend>
+            <p id="categorias-ayuda" className="mt-1 mb-3 text-sm text-tinta-suave">
+              {textos.categoriasAyuda}
+            </p>
+            <SelectorCategorias valor={field.value} alCambiar={field.onChange} maximo={3} etiqueta={textos.categorias} descritoPor="categorias-ayuda" />
+            {fieldState.error?.message && (
+              <p role="alert" className="mt-2 text-sm text-error">
+                {fieldState.error.message}
+              </p>
+            )}
+          </fieldset>
+        )}
       />
       <Boton type="submit" tamano="lg" className="self-start" cargando={guardar.isPending} disabled={Boolean(slug) && !lugar.data}>
         {oferta ? comun.guardarCambios : textos.crear}

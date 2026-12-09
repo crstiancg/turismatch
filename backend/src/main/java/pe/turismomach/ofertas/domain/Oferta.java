@@ -1,15 +1,19 @@
 package pe.turismomach.ofertas.domain;
 
+import jakarta.persistence.CollectionTable;
 import jakarta.persistence.Column;
 import jakarta.persistence.Convert;
+import jakarta.persistence.ElementCollection;
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;
 import jakarta.persistence.Enumerated;
 import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
 import jakarta.persistence.Table;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
+import org.hibernate.annotations.BatchSize;
 import pe.turismomach.compartido.domain.BaseEntity;
 import pe.turismomach.compartido.domain.ListaTextoConverter;
 import pe.turismomach.compartido.exception.AppException;
@@ -18,7 +22,9 @@ import java.math.BigDecimal;
 import java.time.Duration;
 import java.time.Instant;
 import java.util.ArrayList;
+import java.util.LinkedHashSet;
 import java.util.List;
+import java.util.Set;
 import java.util.UUID;
 
 @Entity
@@ -68,6 +74,13 @@ public class Oferta extends BaseEntity {
     @Column(nullable = false, length = 60)
     private List<String> idiomas = List.of();
 
+    /** De qué va la salida: códigos del módulo categorías (conectan la salida con los gustos de la gente). */
+    @ElementCollection
+    @CollectionTable(name = "oferta_categoria", joinColumns = @JoinColumn(name = "oferta_id"))
+    @Column(name = "categoria", length = 40)
+    @BatchSize(size = 50)
+    private Set<String> categorias = new LinkedHashSet<>();
+
     @Enumerated(EnumType.STRING)
     @Column(nullable = false, length = 20)
     private EstadoOferta estado;
@@ -80,7 +93,7 @@ public class Oferta extends BaseEntity {
 
     /** Datos que llena el anfitrión. */
     public record Datos(UUID lugarId, String titulo, String descripcion, Instant inicio, int duracionMin, int cuposTotales,
-                        BigDecimal precioPen, String puntoEncuentro, List<String> idiomas) {}
+                        BigDecimal precioPen, String puntoEncuentro, List<String> idiomas, List<String> categorias) {}
 
     public Oferta(UUID anfitrionId, Datos datos) {
         this.id = UUID.randomUUID();
@@ -147,5 +160,7 @@ public class Oferta extends BaseEntity {
         this.precioPen = d.precioPen();
         this.puntoEncuentro = d.puntoEncuentro().trim();
         this.idiomas = new ArrayList<>(d.idiomas());
+        this.categorias.clear();
+        this.categorias.addAll(d.categorias());
     }
 }

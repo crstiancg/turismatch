@@ -9,6 +9,7 @@ import pe.turismomach.solicitudes.domain.Solicitud;
 
 import java.util.Collection;
 import java.util.List;
+import java.util.Optional;
 import java.util.UUID;
 
 public interface SolicitudRepository extends JpaRepository<Solicitud, UUID> {
@@ -24,6 +25,10 @@ public interface SolicitudRepository extends JpaRepository<Solicitud, UUID> {
     boolean existsByOfertaIdAndViajeroIdAndEstadoIn(UUID ofertaId, UUID viajeroId, Collection<EstadoSolicitud> estados);
 
     List<Solicitud> findByOfertaIdAndEstadoIn(UUID ofertaId, Collection<EstadoSolicitud> estados);
+
+    List<Solicitud> findByOfertaIdAndEstadoInOrderByRespondidaEnAscIdAsc(UUID ofertaId, Collection<EstadoSolicitud> estados);
+
+    Optional<Solicitud> findFirstByOfertaIdAndViajeroIdOrderByCreatedAtDesc(UUID ofertaId, UUID viajeroId);
 
     @Query("select s.estado, count(s) from Solicitud s group by s.estado")
     List<Object[]> contarPorEstado();

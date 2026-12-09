@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import type { ReactNode } from "react";
 import { CalendarPlus, ImagePlus } from "lucide-react";
+import { BotonVolver } from "@/components/app/boton-volver";
 import { useRuta } from "@/components/app/contexto";
 import { Marca } from "@/components/app/marca";
 import { BotonTema, SelectorTema } from "@/components/app/selector-tema";
@@ -14,8 +15,10 @@ import { EnlaceMenu, MenuEmergente } from "@/components/ui/menu-emergente";
 import { useAvisosNoLeidos } from "@/features/avisos/use-avisos";
 import { useMensajesNoLeidos } from "@/features/chat/use-no-leidos";
 import type { Diccionario } from "@/i18n/diccionarios";
+import { CHAT_ACTIVO } from "@/lib/funciones";
 import { tienePermiso, tieneRol, useSesion } from "@/lib/sesion/almacen";
 import { cn } from "@/lib/utils";
+import { destinoDeVuelta } from "@/lib/vuelta";
 
 type Textos = Diccionario["nav"];
 
@@ -50,7 +53,7 @@ function useItems(textos: Textos) {
     { href: ruta("/inicio"), texto: textos.inicio, icono: "inicio", exacto: true, ver: true },
     { href: ruta("/ofertas"), texto: textos.explorar, icono: "explorar", ver: true },
     { href: ruta("/lugares"), texto: textos.lugares, icono: "lugares", ver: true },
-    { href: ruta("/mensajes"), texto: textos.mensajes, icono: "mensajes", contador: mensajes, ver: autenticado && tienePermiso(cuenta, "chat:usar") },
+    { href: ruta("/mensajes"), texto: textos.mensajes, icono: "mensajes", contador: mensajes, ver: CHAT_ACTIVO && autenticado && tienePermiso(cuenta, "chat:usar") },
     { href: ruta("/avisos"), texto: textos.avisos, icono: "avisos", contador: avisos, ver: autenticado },
     { href: ruta("/planes"), texto: textos.planes, icono: "planes", ver: autenticado },
     { href: ruta("/anfitrion"), texto: esAnfitrion ? textos.anfitrion : textos.serAnfitrion, icono: "anfitrion", exacto: true, ver: autenticado },
@@ -65,9 +68,9 @@ function EnlaceLateral({ href, activo, etiqueta, children }: { href: string; act
       aria-current={activo ? "page" : undefined}
       title={etiqueta}
       className={cn(
-        "group relative flex min-h-12 items-center gap-4 rounded-2xl px-3 text-[0.95rem] text-tinta-suave transition-colors duration-200 hover:bg-superficie hover:text-tinta focus-visible:outline-2 focus-visible:outline-lago-500",
-        // Lo activo: texto pleno, ícono relleno y una marca en el borde, como en Layers.
-        activo && "font-semibold text-tinta before:absolute before:top-1/2 before:-left-3 before:h-6 before:w-1 before:-translate-y-1/2 before:rounded-r-full before:bg-tinta",
+        "group relative flex min-h-12 items-center gap-4 rounded-2xl px-3 text-[0.95rem] text-tinta-suave transition-colors duration-200 hover:bg-chicha-100 hover:text-tinta focus-visible:outline-2 focus-visible:outline-lago-500 dark:hover:bg-white/5",
+        // Lo activo: texto pleno, ícono relleno y una marca de color en el borde (violeta en claro, el amarillo del sol en oscuro).
+        activo && "font-semibold text-tinta before:absolute before:top-1/2 before:-left-3 before:h-7 before:w-1.5 before:-translate-y-1/2 before:rounded-r-full before:bg-violeta-500 dark:before:bg-inti-400",
       )}
     >
       {children}
@@ -85,13 +88,14 @@ export function BarraLateral({ textos }: { textos: Textos }) {
   const { items, cuenta, estado, esAdmin, esAnfitrion } = useItems(textos);
 
   return (
-    <aside className="sticky top-0 hidden h-dvh w-[4.75rem] shrink-0 flex-col border-r border-linea px-3 py-6 lg:flex xl:w-64">
+    <aside className="sticky top-0 hidden h-dvh w-[4.75rem] shrink-0 flex-col border-r border-linea bg-fondo-marca px-3 py-6 lg:flex xl:w-64">
       <Link href={ruta("/inicio")} className="mb-8 flex h-10 items-center px-2.5" aria-label="turismomach">
         <Marca compacta className="xl:hidden" />
         <Marca className="hidden xl:inline-flex" />
       </Link>
       <nav aria-label={textos.menuPrincipal} className="flex flex-1 flex-col gap-1">
-        {items.map((i) => {
+        {/* Con el chat apagado, los avisos viven en la columna de la derecha (`AvisosAcoplados`): no se repiten aquí. */}
+        {items.filter((i) => CHAT_ACTIVO || i.icono !== "avisos").map((i) => {
           const esActivo = activo(i.href, i.exacto);
           return (
             <EnlaceLateral key={i.href} href={i.href} activo={esActivo} etiqueta={i.texto}>
@@ -105,7 +109,7 @@ export function BarraLateral({ textos }: { textos: Textos }) {
           );
         })}
         {esAnfitrion && (
-          // Crear es la acción principal del anfitrión: una píldora sólida, como "New research" en Refero.
+          // Crear es la acción principal del anfitrión: una píldora amarilla, como "Únete" en la portada.
           <MenuEmergente
             etiqueta={textos.queCrear}
             alineacion="lado"
@@ -116,7 +120,7 @@ export function BarraLateral({ textos }: { textos: Textos }) {
                 {...props}
                 aria-label={textos.crear}
                 title={textos.crear}
-                className="group mt-4 flex min-h-12 items-center justify-center gap-3 rounded-2xl bg-tinta px-3 text-[0.95rem] font-semibold text-fondo transition-transform duration-200 ease-resorte hover:scale-[1.02] active:scale-[0.97] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lago-500 xl:justify-start"
+                className="group mt-4 flex min-h-12 items-center justify-center gap-3 rounded-2xl bg-inti-500 px-3 text-[0.95rem] font-semibold text-chicha-950 shadow-[0_4px_0_rgb(22_9_38/0.18)] transition-transform duration-200 ease-resorte hover:scale-[1.02] active:scale-[0.97] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lago-500 xl:justify-start"
               >
                 <Icono nombre="crear" className="transition-transform duration-300 ease-resorte group-hover:rotate-90" />
                 <span aria-hidden className="hidden xl:inline">
@@ -131,7 +135,7 @@ export function BarraLateral({ textos }: { textos: Textos }) {
       </nav>
 
       <div className="flex flex-col gap-1 border-t border-linea pt-4">
-        <SelectorTema textos={textos} className="mb-2 hidden xl:grid" />
+        <SelectorTema textos={textos} className="mb-2 hidden bg-chicha-100 xl:grid dark:bg-white/5" />
         <BotonTema textos={textos} className="mx-auto mb-1 xl:hidden" />
         {esAdmin && (
           <EnlaceLateral href={ruta("/admin")} activo={false} etiqueta={textos.panelAdmin}>
@@ -198,12 +202,17 @@ function BotonIcono({ href, etiqueta, contador, contadorEtiqueta, children }: { 
   );
 }
 
-/** Celular: marca a la izquierda y, a la derecha, buscar, avisos y mensajes. */
+/**
+ * Celular: marca a la izquierda y, a la derecha, buscar, avisos y mensajes. En las páginas internas (un lugar, una
+ * salida, un perfil, las del panel), la flecha para volver va antes de la marca, como en Instagram.
+ */
 export function CabeceraMovil({ textos }: { textos: Textos }) {
   const ruta = useRuta();
+  const vuelta = destinoDeVuelta(usePathname());
   const { estado, cuenta, avisos, mensajes, esAdmin } = useItems(textos);
   return (
     <header className="sticky top-0 z-40 flex h-14 items-center gap-1 border-b border-linea bg-fondo/90 px-4 backdrop-blur-xl lg:hidden">
+      {vuelta && <BotonVolver respaldo={vuelta} etiqueta={textos.volver} className="-ml-2.5" />}
       <Link href={ruta("/inicio")} className="mr-auto" aria-label="turismomach">
         <Marca />
       </Link>
@@ -216,7 +225,7 @@ export function CabeceraMovil({ textos }: { textos: Textos }) {
           <Icono nombre="avisos" />
         </BotonIcono>
       )}
-      {estado === "autenticado" && tienePermiso(cuenta, "chat:usar") && (
+      {CHAT_ACTIVO && estado === "autenticado" && tienePermiso(cuenta, "chat:usar") && (
         <BotonIcono href={ruta("/mensajes")} etiqueta={textos.mensajes} contador={mensajes} contadorEtiqueta={textos.sinLeer}>
           <Icono nombre="mensajes" />
         </BotonIcono>
@@ -232,6 +241,19 @@ export function CabeceraMovil({ textos }: { textos: Textos }) {
         </Link>
       )}
     </header>
+  );
+}
+
+/** Escritorio: en las páginas internas, "← Volver" arriba del contenido (la barra lateral no lleva de vuelta). */
+export function VolverEscritorio({ textos }: { textos: Textos }) {
+  const vuelta = destinoDeVuelta(usePathname());
+  if (!vuelta) return null;
+  return (
+    <div className="hidden lg:block">
+      <div className="mx-auto w-full max-w-6xl px-6 pt-5">
+        <BotonVolver respaldo={vuelta} etiqueta={textos.volver} conTexto className="-ml-3" />
+      </div>
+    </div>
   );
 }
 
@@ -263,8 +285,8 @@ export function PestanasMovil({ textos }: { textos: Textos }) {
               {esPerfil ? (
                 <Avatar nombre={cuenta.nombre} fotoUrl={cuenta.fotoUrl} tamano="xs" className={cn(esActivo && "ring-2 ring-tinta ring-offset-1 ring-offset-fondo")} />
               ) : icono === "crear" ? (
-                // Crear, al centro: el único botón de color de la barra.
-                <span className="-my-1 inline-flex h-8 w-11 items-center justify-center rounded-xl bg-lago-500 text-white">
+                // Crear, al centro: el único botón de color de la barra, en el amarillo de la marca.
+                <span className="-my-1 inline-flex h-8 w-11 items-center justify-center rounded-xl bg-inti-500 text-chicha-950">
                   <svg viewBox="0 0 24 24" aria-hidden className="size-5" fill="none" stroke="currentColor" strokeWidth={2.25} strokeLinecap="round">
                     <path d="M12 5.5v13M5.5 12h13" />
                   </svg>

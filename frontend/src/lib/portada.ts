@@ -27,6 +27,11 @@ export function caminoInicial(
   return destino === camino ? null : destino;
 }
 
+/** Al cerrar sesión: la raíz vuelve a mostrar la portada (sin cuenta no hay más que ver). */
+export function olvidarQueConoce() {
+  document.cookie = `${COOKIE_CONOCE}=; path=/; max-age=0; samesite=lax`;
+}
+
 /** Recuerda por un año que este navegador ya conoce turismomach (al explorar o al abrir sesión). */
 export function recordarQueConoce() {
   const segura = window.location.protocol === "https:" ? "; secure" : "";

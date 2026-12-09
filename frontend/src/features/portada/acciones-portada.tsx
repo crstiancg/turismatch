@@ -1,8 +1,8 @@
 "use client";
 
 import Link from "next/link";
+import type { ReactNode } from "react";
 import { useRuta } from "@/components/app/contexto";
-import { recordarQueConoce } from "@/lib/portada";
 import { useSesion } from "@/lib/sesion/almacen";
 import { cn } from "@/lib/utils";
 
@@ -25,8 +25,8 @@ const TONOS = {
 } as const;
 
 /**
- * Las dos puertas de la portada: crear la cuenta o entrar a mirar sin ella. Quien entra a mirar queda marcado como
- * "ya conoce turismomach" y la próxima vez va directo al inicio. Con sesión (vino a ver la portada), solo vuelve al inicio.
+ * Las dos puertas de la portada: crear la cuenta o entrar con la que ya tiene. Sin cuenta no se pasa de la portada
+ * (ver `components/app/puerta-app.tsx`). Con sesión (vino a ver la portada), solo vuelve al inicio.
  */
 export function AccionesPortada({ textos, tono = "chicha", className }: { textos: Textos; tono?: keyof typeof TONOS; className?: string }) {
   const ruta = useRuta();
@@ -47,18 +47,36 @@ export function AccionesPortada({ textos, tono = "chicha", className }: { textos
       <Link href={ruta("/registro")} className={cn(BASE, estilos.principal)}>
         {textos.unete}
       </Link>
-      <Link href={ruta("/inicio")} onClick={recordarQueConoce} className={cn(BASE, estilos.secundario)}>
+      <Link href={ruta("/ingresar")} className={cn(BASE, estilos.secundario)}>
         {textos.explorar}
       </Link>
     </div>
   );
 }
 
-/** A dónde lleva "Quiero ser anfitrión": sin cuenta, primero la crea y luego sigue al panel del anfitrión (ahí pide la verificación). */
-export function useEnlaceSerAnfitrion() {
+/**
+ * Enlace a una parte de la app desde la portada: sin cuenta, la puerta lo devolvería a la portada; por eso primero
+ * crea la cuenta y luego sigue a donde iba (`?volver=`).
+ */
+export function useEnlaceApp(camino: string) {
   const ruta = useRuta();
   const autenticado = useSesion((s) => s.estado === "autenticado");
-  return autenticado ? ruta("/anfitrion") : `${ruta("/registro")}?volver=${encodeURIComponent(ruta("/anfitrion"))}`;
+  return autenticado ? ruta(camino) : `${ruta("/registro")}?volver=${encodeURIComponent(ruta(camino))}`;
+}
+
+/** A dónde lleva "Quiero ser anfitrión": al panel del anfitrión (ahí pide la verificación), creando antes la cuenta si falta. */
+export function useEnlaceSerAnfitrion() {
+  return useEnlaceApp("/anfitrion");
+}
+
+/** `Link` a la app para los componentes de servidor de la portada (el pie), con la misma regla que `useEnlaceApp`. */
+export function EnlaceApp({ camino, className, children }: { camino: string; className?: string; children: ReactNode }) {
+  const href = useEnlaceApp(camino);
+  return (
+    <Link href={href} className={className}>
+      {children}
+    </Link>
+  );
 }
 
 export function BotonSerAnfitrion({ texto, className }: { texto: string; className?: string }) {

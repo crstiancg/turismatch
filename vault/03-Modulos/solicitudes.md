@@ -29,6 +29,7 @@ El viajero pide unirse a una oferta (personas + mensaje); el anfitrión acepta, 
 ## API (endpoints)
 Viajero:
 - `POST /api/solicitudes` (`solicitud:crear`) · `GET /api/solicitudes/mias?estado=…` ("Mis planes") · `POST /api/solicitudes/{id}/cancelar` (`{motivo?}`)
+- `GET /api/solicitudes/oferta/{ofertaId}/grupo` (con sesión): `GrupoSalida` = quiénes van (aceptadas y completadas, con cuántas personas lleva cada una, en el orden en que se sumaron), el total, y `mia` (la última solicitud propia a esa salida, si hay). No muestra pendientes ni mensajes de otros. Lo usa el detalle de la salida.
 
 Anfitrión (`solicitud:responder`, solo las de sus ofertas):
 - `GET /api/solicitudes/recibidas?estado=…`
@@ -62,3 +63,4 @@ Anfitrión (`solicitud:responder`, solo las de sus ofertas):
 - 2026-12-07: nota creada con el diseño inicial
 - 2026-12-07: backend del paso 5 hecho y probado
 - 2026-12-07: frontend hecho (typecheck, lint, Vitest y build pasan); falta recorrerlo en el navegador
+- 2026-12-09: `GET /api/solicitudes/oferta/{ofertaId}/grupo` (quiénes van y mi pedido) para el nuevo panel del detalle de la salida

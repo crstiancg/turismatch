@@ -7,16 +7,17 @@ import { datos } from "@/lib/api/errores";
 const POR_PAGINA = 8;
 
 export const clavesFeed = {
-  experiencias: ["publico", "feed", "experiencias"] as const,
+  // Personal: depende de los gustos de quien mira (se invalida al cambiarlos, ver use-gustos).
+  experiencias: ["feed", "para-ti"] as const,
   valoraciones: (ids: readonly string[]) => ["publico", "feed", "valoraciones", ids] as const,
 };
 
-/** Experiencias próximas, de 8 en 8, para el feed con scroll infinito. */
+/** Salidas próximas "para ti" (primero las que van con tus gustos y tu región), de 8 en 8, con scroll infinito. */
 export function useFeed() {
   return useInfiniteQuery({
     queryKey: clavesFeed.experiencias,
     queryFn: async ({ pageParam }) =>
-      datos(await api.GET("/api/ofertas", { params: { query: { pagina: pageParam, tamano: POR_PAGINA } } })),
+      datos(await api.GET("/api/ofertas/para-ti", { params: { query: { pagina: pageParam, tamano: POR_PAGINA } } })),
     initialPageParam: 0,
     getNextPageParam: (ultima) => (ultima.last ? undefined : ultima.page + 1),
   });

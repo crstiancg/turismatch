@@ -11,7 +11,7 @@ import { useSolicitudesRecibidas } from "@/features/solicitudes/use-solicitudes"
 import type { Diccionario } from "@/i18n/diccionarios";
 import { interpolar } from "@/lib/formato";
 import { tieneRol, useSesion } from "@/lib/sesion/almacen";
-import { Verificacion } from "./verificacion";
+import { InvitacionAnfitrion } from "./invitacion-anfitrion";
 
 type Textos = Diccionario["anfitriones"];
 
@@ -84,20 +84,7 @@ function PanelVerificado({ textos }: { textos: Textos }) {
 function Contenido({ textos }: { textos: Textos }) {
   const cuenta = useSesion((s) => s.cuenta);
   if (tieneRol(cuenta, "ANFITRION")) return <PanelVerificado textos={textos} />;
-  return (
-    <div className="mx-auto max-w-3xl">
-      <TituloPagina titulo={textos.serAnfitrion.titulo} subtitulo={textos.serAnfitrion.subtitulo} />
-      <ol className="mb-10 grid gap-4 sm:grid-cols-3">
-        {textos.serAnfitrion.pasos.map((p, i) => (
-          <li key={p} className="rounded-2xl bg-black/[0.03] p-4 text-sm text-pretty dark:bg-white/5">
-            <span className="mb-1 block font-semibold text-lago-600 dark:text-lago-100">{i + 1}</span>
-            {p}
-          </li>
-        ))}
-      </ol>
-      <Verificacion textos={textos.verificacion} />
-    </div>
-  );
+  return <InvitacionAnfitrion textos={textos.serAnfitrion} />;
 }
 
 export function PanelAnfitrion({ textos }: { textos: Textos }) {

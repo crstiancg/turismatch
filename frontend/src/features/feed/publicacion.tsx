@@ -62,7 +62,7 @@ export function Publicacion({
             <span className="font-normal text-tinta-suave">({valoracion.total})</span>
           </span>
         ) : (
-          <span className="shrink-0 rounded-full bg-acento-500/10 px-2.5 py-1 text-xs font-semibold text-acento-600 dark:text-acento-100">{textos.nuevo}</span>
+          <span className="shrink-0 rounded-full bg-musgo-400 px-2.5 py-1 text-xs font-bold text-chicha-950">{textos.nuevo}</span>
         )}
       </header>
 
@@ -72,11 +72,11 @@ export function Publicacion({
         className="relative block overflow-hidden bg-superficie transition-[aspect-ratio] duration-500 ease-salida sm:rounded-[1.75rem] [&_img]:group-hover/pub:scale-[1.035] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-lago-500"
       >
         <FotoLugar url={foto} alt={oferta.titulo} sizes="(min-width: 640px) 608px, 100vw" prioridad={prioridad} alCargar={alCargarFoto} />
-        {/* Cristal sobre la foto: se lee sobre cielo o lago sin oscurecer la imagen con un degradado. */}
-        <span className="absolute top-3.5 left-3.5 inline-flex items-center gap-1.5 rounded-full bg-black/35 py-1.5 pr-3 pl-2.5 text-xs font-semibold text-white ring-1 ring-white/20 backdrop-blur-xl">
+        {/* Cuándo es, como el sticker amarillo de la portada: se lee sobre cielo o lago sin oscurecer la foto. */}
+        <span className="absolute top-3.5 left-3.5 inline-flex -rotate-2 items-center gap-1.5 rounded-xl bg-inti-500 py-1.5 pr-3 pl-2.5 text-xs font-extrabold text-chicha-950 shadow-[0_4px_0_rgb(22_9_38/0.3)] transition-transform duration-300 ease-resorte group-hover/pub:rotate-0 sm:text-sm">
           <span aria-hidden className="relative flex size-2">
-            <span className="absolute inset-0 animate-latido rounded-full bg-white/70" />
-            <span className="relative size-2 rounded-full bg-white" />
+            <span className="absolute inset-0 animate-latido rounded-full bg-chicha-950/60" />
+            <span className="relative size-2 rounded-full bg-chicha-950" />
           </span>
           {relativo(oferta.inicio, idioma)}
         </span>

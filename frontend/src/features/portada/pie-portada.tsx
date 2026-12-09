@@ -4,6 +4,7 @@ import { IDIOMAS, type Idioma } from "@/i18n/config";
 import type { Diccionario } from "@/i18n/diccionarios";
 import { PARAMETRO_PORTADA } from "@/lib/portada";
 import { cn } from "@/lib/utils";
+import { EnlaceApp } from "./acciones-portada";
 import { FOTOS } from "./fotos";
 import { ANCHO, Creditos } from "./partes";
 
@@ -19,15 +20,15 @@ export function PiePortada({ idioma, textos }: { idioma: Idioma; textos: Textos 
     {
       titulo: textos.explora,
       enlaces: [
-        { href: ruta("/inicio"), texto: textos.inicio },
-        { href: ruta("/lugares"), texto: textos.lugares },
-        { href: ruta("/ofertas"), texto: textos.experiencias },
+        { href: "/inicio", app: true, texto: textos.inicio },
+        { href: "/lugares", app: true, texto: textos.lugares },
+        { href: "/ofertas", app: true, texto: textos.experiencias },
       ],
     },
     {
       titulo: textos.comunidad,
       enlaces: [
-        { href: ruta("/anfitrion"), texto: textos.serAnfitrion },
+        { href: "/anfitrion", app: true, texto: textos.serAnfitrion },
         { href: ruta("/ingresar"), texto: textos.ingresar },
         { href: ruta("/registro"), texto: textos.unete },
       ],
@@ -47,9 +48,16 @@ export function PiePortada({ idioma, textos }: { idioma: Idioma; textos: Textos 
             <ul className="flex flex-col gap-2.5">
               {c.enlaces.map((e) => (
                 <li key={e.href}>
-                  <Link href={e.href} className={enlace}>
-                    {e.texto}
-                  </Link>
+                  {"app" in e ? (
+                    // Partes de la app: sin cuenta, primero se crea (ver `useEnlaceApp`).
+                    <EnlaceApp camino={e.href} className={enlace}>
+                      {e.texto}
+                    </EnlaceApp>
+                  ) : (
+                    <Link href={e.href} className={enlace}>
+                      {e.texto}
+                    </Link>
+                  )}
                 </li>
               ))}
             </ul>

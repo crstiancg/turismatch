@@ -34,6 +34,8 @@ Llenar la base local con datos que parecen reales para poder ver y probar la app
 3. **Experiencias futuras**: si quedan menos de 12, programa más (así los datos no "caducan").
 4. **Publicaciones de los anfitriones** ([[publicaciones]]), de cada anfitrión que todavía no tiene ninguna: copia cada foto al almacenamiento y agrega al final del texto el crédito ("Foto: autor (licencia), Wikimedia Commons.").
 5. **Fotos de perfil**: el retrato de `fotos/personas/` de cada persona demo cuya cuenta existe y aún no tiene foto (`fotosDePerfil`). No pisa una foto que alguien haya cambiado a mano.
+6. **Gustos y categorías** (`gustos`): país, región e intereses de cada persona demo, con la bienvenida hecha; categorías de cada anfitrión (de `demo.json`) y, en cada salida sin categorías, las 3 primeras de su anfitrión.
+7. **Fotos de categorías** (`fotosDeCategorias`): a cada [[categorias|categoría]] sin foto, una foto real ya descargada (`FOTO_DE_CATEGORIA`).
 
 ## Cuentas demo
 Correo `<usuario>@demo.turismomach.local` (sofia, mateo, emma, lucas, camila, olivia, diego, ana; anfitriones de Puno: rosa, juan, valentin, lucia, marco, elena, teodoro, nilda; del resto del Perú: wilfredo y carmen (Cusco), rocio y hernan (Arequipa), marleny (Loreto), melchor (Áncash), pamela (Ica), renzo (Lima) y elmer (Amazonas)). Contraseña: la misma del ADMIN inicial (`app.identidad.admin-inicial.password` en `backend/config/application-dev.yml`).
@@ -61,3 +63,4 @@ Para desactivarlo sin borrar nada: `APP_DEMO_ACTIVO=false`.
 - 2026-12-07: publicaciones de los anfitriones (41, con 52 fotos)
 - 2026-12-08: retratos generados con IA como foto de perfil (`fotosDePerfil`) y textos con tono social (presentaciones, 4 títulos, 3 publicaciones y las verificaciones)
 - 2026-12-08: todo el Perú: 9 anfitriones de 7 regiones más (con experiencias y 28 publicaciones), fotos de los 19 lugares de V15 y carga de los anfitriones que falten sin rehacer la base
+- 2026-12-09: gustos de las cuentas demo (país, región, intereses y bienvenida hecha), categorías de anfitriones (en `demo.json`, en lugar de especialidades) y de sus salidas (las 3 primeras del anfitrión), y la foto de cada categoría (`FOTO_DE_CATEGORIA`). Pasos idempotentes: corren también sobre una base ya cargada

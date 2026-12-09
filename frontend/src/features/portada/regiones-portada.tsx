@@ -4,13 +4,12 @@ import { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { Pause, Play } from "lucide-react";
-import { useRuta } from "@/components/app/contexto";
 import { useRegiones } from "@/features/lugares/use-lugares";
 import type { Diccionario } from "@/i18n/diccionarios";
 import { interpolar } from "@/lib/formato";
 import { useMovimientoReducido } from "@/lib/movimiento";
 import { cn } from "@/lib/utils";
-import { useEnlaceSerAnfitrion } from "./acciones-portada";
+import { useEnlaceApp, useEnlaceSerAnfitrion } from "./acciones-portada";
 import { FOTOS } from "./fotos";
 import { MapaPeru } from "./mapa-peru";
 import { ANCHO, Creditos, TITULO_SECCION } from "./partes";
@@ -120,8 +119,8 @@ export function RegionesPortada({ textos }: { textos: Textos }) {
 }
 
 function DetalleRegion({ region, texto, textos }: { region: Region; texto: TextoRegion; textos: Textos }) {
-  const ruta = useRuta();
   const serAnfitrion = useEnlaceSerAnfitrion();
+  const verLugares = useEnlaceApp("/lugares");
   const catalogo = useRegiones();
   // Ya hay lugares de esta región en el catálogo: se invita a verlos. Si no, a ser de sus primeros anfitriones.
   const disponible = catalogo.data?.some((r) => r.slug === region.slug);
@@ -159,7 +158,7 @@ function DetalleRegion({ region, texto, textos }: { region: Region; texto: Texto
       <div className="flex animate-subir flex-wrap items-center gap-x-5 gap-y-3 [animation-delay:240ms]">
         {disponible ? (
           <>
-            <Link href={ruta("/lugares")} className="inline-flex min-h-12 items-center rounded-full bg-chicha-950 px-6 font-semibold text-white transition-[scale] duration-200 ease-resorte hover:scale-[1.03] active:scale-95">
+            <Link href={verLugares} className="inline-flex min-h-12 items-center rounded-full bg-chicha-950 px-6 font-semibold text-white transition-[scale] duration-200 ease-resorte hover:scale-[1.03] active:scale-95">
               {textos.verLugares}
             </Link>
             <span className="text-sm font-semibold opacity-80">{textos.disponible}</span>

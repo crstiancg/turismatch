@@ -35,7 +35,6 @@
       "anfitrionTitulo": "Always got a plan?",
       "anfitrionTexto": "We verify your identity and you post your outings so others can join.",
       "anfitrionBoton": "Become a host",
-      "pie": "turismomach · Peru · Place photos: Wikimedia Commons",
       "queEs": "What is turismomach?"
     }
   },
@@ -66,7 +65,11 @@
     "fotoAnterior": "Previous photo",
     "fotoSiguiente": "Next photo",
     "verAnteriores": "See previous",
-    "verMas": "See more"
+    "verMas": "See more",
+    "contrasena": {
+      "mostrar": "Show password",
+      "ocultar": "Hide password"
+    }
   },
   "nav": {
     "menuPrincipal": "Main menu",
@@ -96,7 +99,8 @@
     "crearPublicacion": "Post",
     "crearPublicacionAyuda": "Photos for your profile",
     "crearExperiencia": "Outing",
-    "crearExperienciaAyuda": "A plan with a date and spots"
+    "crearExperienciaAyuda": "A plan with a date and spots",
+    "volver": "Back"
   },
   "acceso": {
     "campos": {
@@ -113,16 +117,16 @@
       "password": "Use at least 10 characters, with letters and numbers."
     },
     "ingresar": {
-      "titulo": "Sign in",
-      "subtitulo": "Good to see you again.",
+      "titulo": "Welcome back",
+      "subtitulo": "Come in and see who's heading out this weekend.",
       "boton": "Sign in",
       "olvide": "Forgot your password?",
       "sinCuenta": "Don't have an account yet?",
       "crearCuenta": "Create one"
     },
     "registro": {
-      "titulo": "Create your account",
-      "subtitulo": "Join outings, chat with whoever plans them and don't go alone.",
+      "titulo": "Join turismomach",
+      "subtitulo": "Join outings all over Peru, chat with whoever organizes them and never go alone.",
       "boton": "Create account",
       "yaTienes": "Already have an account?",
       "ingresar": "Sign in"
@@ -139,6 +143,12 @@
       "exito": "Done. You can now sign in with your new password.",
       "sinToken": "This link is invalid or incomplete.",
       "pedirOtro": "Request a new link"
+    },
+    "panel": {
+      "lema": "Don't go alone.",
+      "sublema": "Group outings all over Peru, with people from here.",
+      "volver": "Back to the home page",
+      "creditos": "Photos"
     }
   },
   "perfil": {
@@ -161,7 +171,10 @@
     "passwordAyuda": "At least 10 characters, with letters and numbers.",
     "cambiarPassword": "Change password",
     "passwordCambiada": "Password changed.",
-    "cerrarSesion": "Sign out"
+    "cerrarSesion": "Sign out",
+    "gustos": "Your interests",
+    "gustosAyuda": "We use them to build your feed and connect you with people like you.",
+    "cambiarGustos": "Change my interests"
   },
   "lugares": {
     "titulo": "Places",
@@ -243,15 +256,7 @@
       "horaLocal": "Times are in the place's local time ({zona}).",
       "gratis": "Free",
       "porPersona": "per person",
-      "cuposDe": "{libres} of {total} spots left",
-      "personas": "How many people are going?",
-      "mensaje": "Message for the host",
-      "mensajeAyuda": "Optional. Say hi and tell them who's coming with you.",
-      "quieroUnirme": "I want to join",
       "sinCobro": "Nothing is charged here. The cost is a reference (fares, tickets…) and you sort it out between you.",
-      "ingresaParaUnirte": "Sign in to join",
-      "enviada": "Request sent",
-      "enviadaAyuda": "We'll let you know when the host replies. If they accept, a chat opens so you can plan together.",
       "verMisPlanes": "See my plans",
       "agotada": "There are no spots left for this date.",
       "finalizada": "This outing already happened.",
@@ -260,7 +265,50 @@
       "gestionar": "Manage my outing",
       "noEncontrada": "We couldn't find this outing",
       "verOtras": "See other outings",
-      "verificado": "Verified host"
+      "verificado": "Verified host",
+      "previa": {
+        "titulo": "Join to see the details and sign up",
+        "texto": "With an account you see the meeting point, who else is going, and you can ask for a spot.",
+        "crear": "Create my account",
+        "ingresar": "I have an account"
+      },
+      "categorias": "What it's about",
+      "unirse": {
+        "quienesVan": "Who's going",
+        "nadie": "Nobody yet. Be the first to join.",
+        "vaUno": "1 person going",
+        "van": "{n} people going",
+        "quedaUno": "1 spot left",
+        "quedan": "{n} spots left",
+        "sinCupos": "no spots left",
+        "tu": "you",
+        "acompanante": "Coming with {nombre}",
+        "libre": "Open spot",
+        "masLibres": "{n} more open spots",
+        "cuantos": "How many are going?",
+        "soloYo": "Just me",
+        "tuYMas": "You and {n} more",
+        "menos": "One person fewer",
+        "mas": "One more person",
+        "escribele": "Write to {nombre}",
+        "mensajeAyuda": "Optional. Tell them who you are and who you're coming with.",
+        "mensajePista": "Hi {nombre}, …",
+        "ideas": "Ideas to get started",
+        "sugerencias": [
+          "I'm going on my own, can I join?",
+          "It's my first time doing something like this.",
+          "We're a group of friends.",
+          "What should I bring?"
+        ],
+        "total": "Estimated total: {monto}",
+        "quieroIr": "I want to go",
+        "pendienteTitulo": "You asked to join",
+        "pendienteTexto": "{nombre} hasn't answered yet. We'll let you know as soon as they do.",
+        "vasTitulo": "You're in!",
+        "vasTexto": "Your spot is saved. See you at the meeting point.",
+        "fuiste": "You went on this outing.",
+        "irMensajes": "Go to messages"
+      }
     },
     "formulario": {
       "tituloNueva": "New outing",
@@ -285,6 +333,8 @@
       "puntoEncuentro": "Meeting point",
       "puntoEncuentroAyuda": "An easy place to find: “Puno port, dock 3”.",
       "idiomas": "Languages of the outing",
+      "categorias": "What is the outing about?",
+      "categoriasAyuda": "Pick 1 to 3. That way it reaches people who love that.",
       "crear": "Save draft",
       "creada": "Draft saved. Add photos and publish it.",
       "guardada": "Changes saved.",
@@ -296,7 +346,8 @@
         "cupos": "Between 1 and 50 spots.",
         "precio": "Enter a price of 0 or more.",
         "puntoEncuentro": "Add the meeting point.",
-        "idiomas": "Choose at least one language."
+        "idiomas": "Choose at least one language.",
+        "categorias": "Pick 1 to 3 categories."
       }
     },
     "mias": {
@@ -386,39 +437,140 @@
       "publicacionesAyuda": "Photos of your outings, your groups and announcements on your profile."
     },
     "serAnfitrion": {
-      "titulo": "Plan outings and bring people along",
-      "subtitulo": "So people can join with confidence, we verify every host's identity.",
+      "titulo": "Put together outings and bring people along",
+      "subtitulo": "Share the places you know with people who don't want to go alone. So they can join with confidence, we verify every host.",
       "pasos": [
-        "Send a photo of your ID and a selfie holding it.",
-        "Our team reviews your request, usually within 48 hours.",
-        "Once verified, you post your outings and people join."
-      ]
+        {
+          "titulo": "Tell us about you",
+          "texto": "Your details, the outings you organize and a photo of your ID. Takes about 5 minutes."
+        },
+        {
+          "titulo": "We review it",
+          "texto": "Our team usually replies within 48 hours."
+        },
+        {
+          "titulo": "Create your first outing",
+          "texto": "With a verified profile, you publish and people join."
+        }
+      ],
+      "empezar": "I want to be a host",
+      "verSolicitud": "See my request",
+      "enRevision": "Your request is under review",
+      "noAprobada": "Your request wasn't approved",
+      "volverAEnviar": "Send again",
+      "foto": "Sunset from Apu Pachatata, on Amantaní island"
     },
-    "verificacion": {
-      "titulo": "Host verification",
-      "dni": "Photo of your ID",
-      "dniAyuda": "The front, with the details readable.",
-      "selfie": "Selfie with your ID",
-      "selfieAyuda": "Your face and the ID in the same photo.",
-      "privacidad": "Only our team sees these photos, and we delete them 30 days after reviewing your request.",
-      "motivo": "What outings do you want to plan?",
-      "motivoAyuda": "Only our team sees it: which places you usually go to and who with.",
-      "presentacion": "Your introduction",
-      "presentacionAyuda": "Everyone will see it on your profile. You can change it later.",
-      "idiomas": "Languages you speak",
+    "solicitud": {
+      "meta": "Become a host",
+      "paso": "Step {n} of {total}",
+      "atras": "Back",
+      "siguiente": "Next",
       "enviar": "Send request",
-      "faltaDni": "Upload the photo of your ID.",
-      "faltaSelfie": "Upload the selfie with your ID.",
-      "faltaIdioma": "Choose at least one language.",
-      "largoTexto": "Write between 30 and 1000 characters.",
-      "pendiente": "We're reviewing your request",
-      "pendienteAyuda": "You sent it on {fecha}. We'll let you know by email and right here.",
-      "aprobada": "You're now a verified host!",
-      "aprobadaAyuda": "Complete your profile and post your first outing.",
-      "irAlPanel": "Go to my dashboard",
-      "rechazada": "We couldn't approve your request",
-      "observacion": "Reason: {observacion}",
-      "volverAEnviar": "Send again"
+      "caracteres": "{n} of {min} minimum",
+      "datos": {
+        "titulo": "Tell us about you",
+        "subtitulo": "We use this to confirm it's really you. Only our team sees it: your profile shows just your name.",
+        "nombres": "First names",
+        "apellidos": "Last names",
+        "documento": "ID document",
+        "tipos": {
+          "DNI": "DNI",
+          "CE": "Foreigner ID card",
+          "PASAPORTE": "Passport"
+        },
+        "numero": "Document number",
+        "nacimiento": "Date of birth",
+        "nacimientoAyuda": "You need to be 18 or older.",
+        "celular": "Mobile phone",
+        "celularAyuda": "To let you know about your request. We don't show it.",
+        "region": "Region where you live",
+        "eligeRegion": "Choose your region",
+        "ciudad": "City or district",
+        "ficha": "Your details",
+        "privado": "Only our team sees this",
+        "edad": "{n} years old",
+        "sinDato": "—"
+      },
+      "salidas": {
+        "titulo": "What outings do you put together?",
+        "subtitulo": "Choose up to 6. They'll show on your profile so people who like the same things can find you.",
+        "elegida": "Chosen",
+        "llevas": "{n} of 6",
+        "motivo": "Tell us what your outings are like",
+        "motivoAyuda": "Where you usually go, with whom and how often. Only our team reads this.",
+        "motivoEjemplo": "E.g.: Almost every month I hike with friends up to the Huacarpay lagoon and then we have lunch in Lucre…"
+      },
+      "presentacion": {
+        "titulo": "This is how people will see you",
+        "subtitulo": "Your intro shows on your profile. Say who you are and what you like to share; you can change it anytime.",
+        "texto": "Your intro",
+        "ejemplo": "E.g.: I'm from Juliaca and I love walking. On weekends I organize trips to the lake islands…",
+        "idiomas": "Languages you speak",
+        "vistaPrevia": "Your profile will look like this",
+        "sinTexto": "Your intro will show up here."
+      },
+      "fotos": {
+        "titulo": "Confirm it's you",
+        "subtitulo": "A photo of your ID and a selfie holding it. That way people join your outings with confidence.",
+        "dni": "Photo of your ID",
+        "dniAyuda": "The front, with readable details.",
+        "selfie": "Selfie with your ID",
+        "selfieAyuda": "Your face and the ID in the same photo.",
+        "consejos": [
+          "Good light, no glare",
+          "All details readable",
+          "No sunglasses or cap"
+        ],
+        "privacidad": "Only our team sees these photos, and we delete them 30 days after reviewing your request."
+      },
+      "errores": {
+        "falta": "Fill in this field.",
+        "largo": "80 characters max.",
+        "nombre": "Use letters only, as on your ID.",
+        "nombreCorto": "Write it in full, as on your ID.",
+        "documentoDNI": "A DNI has 8 digits.",
+        "documentoCE": "A foreigner ID card has 9 to 12 digits.",
+        "documentoPASAPORTE": "Check the number: 6 to 12 letters and digits.",
+        "fecha": "Check your date of birth.",
+        "menorDeEdad": "You need to be 18 or older to be a host.",
+        "celular": "Check your phone: at least 9 digits (it can start with +).",
+        "textoCorto": "Write at least 30 characters.",
+        "pocasCategorias": "Choose at least one kind of outing."
+      },
+      "faltan": {
+        "nombres": "Enter your first names.",
+        "apellidos": "Enter your last names.",
+        "numeroDocumento": "Enter your document number.",
+        "fechaNacimiento": "Enter your date of birth.",
+        "celular": "Enter your mobile phone.",
+        "region": "Choose the region where you live.",
+        "ciudad": "Enter your city or district.",
+        "motivo": "Tell us what your outings are like.",
+        "presentacion": "Write your intro.",
+        "idiomas": "Choose at least one language.",
+        "dni": "Upload the photo of your ID.",
+        "selfie": "Upload the selfie with your ID."
+      },
+      "estado": {
+        "enviada": "Done, it's sent!",
+        "pendiente": "We're reviewing your request",
+        "pendienteAyuda": "You sent it on {fecha}. We usually reply within 48 hours.",
+        "queSigue": [
+          "You sent your request",
+          "Our team checks your details and photos",
+          "We let you know by email and in your notifications",
+          "You put together your first outing and people join"
+        ],
+        "aprobada": "You're a host now!",
+        "aprobadaAyuda": "Complete your profile and create your first outing: people can join now.",
+        "irAlPanel": "Go to my dashboard",
+        "rechazada": "We couldn't approve your request",
+        "rechazadaAyuda": "Check the reason and send it again whenever you're ready.",
+        "observacion": "Reason: {observacion}",
+        "volverAEnviar": "Send again",
+        "volverAlInicio": "Back to home"
+      },
+      "salir": "Leave"
     },
     "editar": {
       "titulo": "Host profile",
@@ -429,9 +581,7 @@
       "idiomas": "Languages you speak",
       "faltaIdioma": "Choose at least one language.",
       "especialidades": "What you're into",
-      "especialidadesAyuda": "Up to {max}: hiking, photography, cooking…",
-      "agregar": "Add",
-      "quitar": "Remove {nombre}",
+      "especialidadesAyuda": "Pick up to {max}: what you love sharing on your outings.",
       "lugares": "Places you know",
       "lugaresAyuda": "You'll appear on each one's page (up to {max}).",
       "guardado": "Host profile updated."
@@ -507,7 +657,7 @@
       "personas": "{n} people",
       "unaPersona": "1 person",
       "aceptar": "Accept",
-      "aceptada": "Request accepted. A chat opened so you can plan together.",
+      "aceptada": "Request accepted.",
       "rechazar": "Decline",
       "rechazarTitulo": "Decline this request?",
       "rechazarTexto": "We'll let the person know. A kind reason helps.",
@@ -528,7 +678,7 @@
       "pasados": "Past",
       "ayuda": {
         "PENDIENTE": "The host hasn't replied yet. We'll let you know.",
-        "ACEPTADA": "You're going! Plan the details in messages.",
+        "ACEPTADA": "You're going! Check the time and meeting point.",
         "RECHAZADA": "The host couldn't fit you in this time.",
         "CANCELADA": "This request was canceled.",
         "COMPLETADA": "How did it go? Your review helps others."
@@ -589,20 +739,27 @@
     "marcarTodos": "Mark all as read",
     "noLeido": "unread",
     "vacio": "You have no notifications",
-    "vacioAyuda": "We'll let you know here when your requests get a reply or someone writes to you.",
+    "vacioAyuda": "We'll let you know here when your requests get a reply or someone wants to join your outings.",
     "tipos": {
       "BIENVENIDA": "Hi, {contexto}! See where people are going and join in.",
       "VERIFICACION_APROBADA": "Your verification was approved. You can now post outings.",
       "VERIFICACION_RECHAZADA": "We couldn't approve your verification. Check the reason and send it again.",
       "SOLICITUD_RECIBIDA": "Someone wants to join “{contexto}”.",
-      "SOLICITUD_ACEPTADA": "You were accepted for “{contexto}”! Plan it in messages.",
+      "SOLICITUD_ACEPTADA": "You were accepted for “{contexto}”! Check the time and meeting point.",
       "SOLICITUD_RECHAZADA": "Your request for “{contexto}” wasn't accepted.",
       "SOLICITUD_CANCELADA_POR_VIAJERO": "Someone cancelled their spot on “{contexto}”.",
       "SOLICITUD_CANCELADA_POR_OFERTA": "“{contexto}” was canceled. See the reason in your plans.",
       "SOLICITUD_COMPLETADA": "How was “{contexto}”? Leave your review.",
       "MENSAJE_NUEVO": "You have new messages about “{contexto}”.",
       "RESENA_RECIBIDA": "You received a review for “{contexto}”."
-    }
+    },
+    "flotante": {
+      "abrir": "Show notifications",
+      "ocultar": "Hide notifications",
+      "verTodos": "See all notifications"
+    },
+    "nuevos": "New",
+    "anteriores": "Earlier"
   },
   "chat": {
     "titulo": "Messages",
@@ -651,10 +808,12 @@
         "reportes": "Reports from the community",
         "lugares": "The catalog of places",
         "usuarios": "Accounts, roles and suspensions",
-        "auditoria": "Everything the team did"
+        "auditoria": "Everything the team did",
+        "categorias": "What people like to do"
       },
       "etiquetaCorta": "Admin",
-      "volverCorto": "App"
+      "volverCorto": "App",
+      "categorias": "Categories"
     },
     "tablero": {
       "titulo": "Dashboard",
@@ -731,7 +890,7 @@
     },
     "verificaciones": {
       "titulo": "Verifications",
-      "subtitulo": "Check that the ID and the selfie belong to the same person before approving.",
+      "subtitulo": "Check that the ID and the selfie show the same person and match their details before approving.",
       "pestanas": {
         "PENDIENTE": "Pending",
         "APROBADA": "Approved",
@@ -742,11 +901,25 @@
         "APROBADA": "Approved",
         "RECHAZADA": "Rejected"
       },
-      "dni": "ID",
-      "selfie": "Selfie with ID",
+      "dni": "ID document",
+      "selfie": "Selfie with the ID",
       "ver": "View document",
       "documentoNoDisponible": "We couldn't load the document.",
       "documentosBorrados": "The documents were already deleted under the retention policy (30 days).",
+      "datos": "Personal details",
+      "nombreCompleto": "Full name",
+      "documento": "Document",
+      "nacimiento": "Born",
+      "edad": "{n} years old",
+      "celular": "Mobile",
+      "viveEn": "Lives in",
+      "categorias": "Outings they organize",
+      "tipos": {
+        "DNI": "DNI",
+        "CE": "Foreigner ID card",
+        "PASAPORTE": "Passport"
+      },
+      "sinDatos": "This request predates personal details: it doesn't have them.",
       "motivo": "Outings they want to plan",
       "presentacion": "Public introduction",
       "idiomas": "Languages",
@@ -892,6 +1065,41 @@
           "altitud": "Enter numbers only."
         }
       }
+    },
+    "categorias": {
+      "titulo": "Categories",
+      "subtitulo": "What people choose when they sign up. This is how people and outings get connected.",
+      "nueva": "New category",
+      "editar": "Edit {nombre}",
+      "escondida": "Hidden",
+      "sinFoto": "No photo",
+      "campos": {
+        "nombre": "Name (Spanish)",
+        "nombreEn": "Name in English",
+        "detalle": "Detail in Spanish (optional)",
+        "detalleEn": "Detail in English (optional)",
+        "detalleAyuda": "A few short examples: “Hikes, lagoons and snowy peaks”.",
+        "color": "Color",
+        "orden": "Order",
+        "ordenAyuda": "Lower numbers come first.",
+        "activa": "Can be chosen",
+        "activaAyuda": "If you hide it, it's no longer offered, but people who had it keep it.",
+        "foto": "Photo",
+        "fotoAyuda": "A real photo that's clear at a glance. JPG, PNG or WebP, up to 8 MB."
+      },
+      "subirFoto": "Upload photo",
+      "quitarFoto": "Remove photo",
+      "guardar": "Save",
+      "crear": "Create category",
+      "guardada": "Category saved.",
+      "creada": "Category created. Now upload a photo.",
+      "fotoGuardada": "Photo updated.",
+      "codigo": "Code: {codigo}",
+      "vacio": "No categories yet.",
+      "errores": {
+        "nombre": "Enter a name of 2 to 60 characters.",
+        "orden": "A number from 0 to 9999."
+      }
     }
   },
   "portada": {
@@ -907,7 +1115,7 @@
       "preguntas": "FAQ",
       "ingresar": "Log in",
       "unete": "Join",
-      "irAlInicio": "Go to home"
+      "irAlInicio": "Join"
     },
     "presentacion": {
       "aviso": "So no one goes alone",
@@ -916,7 +1124,7 @@
       "despues": "this weekend?",
       "texto": "turismomach is the social network so you never go alone. Someone plans an outing to the lake, a viewpoint or a festival, and you join on your own, with a friend or with your group. You chat first and meet there.",
       "unete": "Join for free",
-      "explorar": "Explore without an account",
+      "explorar": "I have an account",
       "anfitriones": "{n} verified hosts",
       "anfitrion": "1 verified host",
       "lugares": "and {n} places to go",
@@ -1213,5 +1421,41 @@
       "hecho": "Made in Peru.",
       "creditos": "Photos from Wikimedia Commons"
     }
+  },
+  "bienvenida": {
+    "meta": "Welcome",
+    "paso": "Step {n} of {total}",
+    "atras": "Back",
+    "siguiente": "Next",
+    "origen": {
+      "titulo": "Where are you from?",
+      "subtitulo": "So we can show you outings close to home and people from your area.",
+      "peru": "I'm from Peru",
+      "otroPais": "I'm from another country",
+      "region": "Your region",
+      "pais": "Your country",
+      "eligePais": "Choose your country",
+      "faltaRegion": "Choose your region.",
+      "faltaPais": "Choose your country."
+    },
+    "gustos": {
+      "titulo": "What do you like to do?",
+      "subtitulo": "Pick at least 3. We'll use them to build your feed and connect you with people like you.",
+      "llevas": "{n} of 3",
+      "listas": "{n} picked",
+      "elegida": "Picked"
+    },
+    "listo": {
+      "titulo": "All set, {nombre}!",
+      "subtitulo": "Your feed is ready with what you love. Here's what's coming up:",
+      "entrar": "Enter turismomach",
+      "sinSalidas": "No matching outings yet, but we'll let you know. Meanwhile, see what people are organizing.",
+      "guardado": "We saved your interests."
+    },
+    "editar": {
+      "titulo": "Your interests",
+      "listo": "Save"
+    },
+    "salir": "Leave"
   }
 }

@@ -12,5 +12,5 @@ import java.util.UUID;
 
 /** Una oferta en un listado. {@code fotoUrl}: la de la oferta o, si no tiene, la del lugar. */
 public record OfertaTarjeta(UUID id, String titulo, Instant inicio, int duracionMin, BigDecimal precioPen,
-                            int cuposTotales, int cuposDisponibles, List<String> idiomas, EstadoOferta estado,
+                            int cuposTotales, int cuposDisponibles, List<String> idiomas, List<String> categorias, EstadoOferta estado,
                             boolean finalizada, LugarResumen lugar, PersonaResumen anfitrion, @Nullable String fotoUrl) {}

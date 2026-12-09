@@ -9,6 +9,7 @@ import type { z } from "zod";
 import { useComun, useRuta } from "@/components/app/contexto";
 import { Boton } from "@/components/ui/boton";
 import { Campo, Entrada, ariaCampo } from "@/components/ui/campo";
+import { EntradaContrasena } from "@/components/ui/entrada-contrasena";
 import type { Diccionario } from "@/i18n/diccionarios";
 import { destinoSeguro, mostrarErrorDeEnvio } from "@/lib/formularios";
 import { esquemaIngreso, esquemaOlvido, esquemaRegistro, esquemaRestablecer } from "./esquemas";
@@ -20,7 +21,12 @@ function Pie({ children }: { children: React.ReactNode }) {
   return <p className="mt-6 text-center text-sm text-tinta-suave">{children}</p>;
 }
 
-const enlace = "font-medium text-lago-600 hover:underline dark:text-lago-100";
+const enlace = "font-semibold text-inti-600 underline-offset-4 hover:underline dark:text-inti-400";
+
+/** A dónde ir al abrir la sesión: a la bienvenida (y de ahí a `destino`) si aún no respondió las preguntas. */
+function despuesDeEntrar(bienvenidaPendiente: boolean, destino: string, ruta: (camino: string) => string) {
+  return bienvenidaPendiente ? `${ruta("/bienvenida")}?volver=${encodeURIComponent(destino)}` : destino;
+}
 
 export function FormularioIngreso({ textos }: { textos: Textos }) {
   const comun = useComun();
@@ -33,7 +39,8 @@ export function FormularioIngreso({ textos }: { textos: Textos }) {
 
   const enviar = form.handleSubmit((valores) =>
     ingresar.mutate(valores, {
-      onSuccess: () => router.replace(destinoSeguro(volver, ruta("/inicio"))),
+      // Quien aún no contó qué le gusta pasa primero por la bienvenida, y de ahí sigue a donde iba.
+      onSuccess: (sesion) => router.replace(despuesDeEntrar(sesion.cuenta.bienvenidaPendiente, destinoSeguro(volver, ruta("/inicio")), ruta)),
       onError: (e) => mostrarErrorDeEnvio(e, form.setError, ["email", "password"], comun.errorGenerico),
     }),
   );
@@ -44,12 +51,12 @@ export function FormularioIngreso({ textos }: { textos: Textos }) {
         <Entrada type="email" autoComplete="email" inputMode="email" {...ariaCampo("email", errors.email?.message)} {...form.register("email")} />
       </Campo>
       <Campo id="password" etiqueta={textos.campos.password} error={errors.password?.message}>
-        <Entrada type="password" autoComplete="current-password" {...ariaCampo("password", errors.password?.message)} {...form.register("password")} />
+        <EntradaContrasena etiquetas={comun.contrasena} autoComplete="current-password" {...ariaCampo("password", errors.password?.message)} {...form.register("password")} />
       </Campo>
       <Link href={ruta("/recuperar")} className={`self-end text-sm ${enlace}`}>
         {textos.ingresar.olvide}
       </Link>
-      <Boton type="submit" tamano="lg" ancho="completo" cargando={ingresar.isPending}>
+      <Boton type="submit" variante="marca" tamano="xl" ancho="completo" cargando={ingresar.isPending}>
         {textos.ingresar.boton}
       </Boton>
       <Pie>
@@ -66,7 +73,7 @@ export function FormularioRegistro({ textos }: { textos: Textos }) {
   const comun = useComun();
   const ruta = useRuta();
   const router = useRouter();
-  // Desde la portada, "Quiero ser anfitrión" pide la cuenta y vuelve al panel del anfitrión.
+  // Desde la portada, "Quiero ser anfitrión" pide la cuenta y, después de la bienvenida, sigue al panel del anfitrión.
   const volver = useSearchParams().get("volver");
   const registrarse = useRegistrarse();
   const form = useForm<z.infer<ReturnType<typeof esquemaRegistro>>>({ resolver: zodResolver(esquemaRegistro(textos.validacion)) });
@@ -74,7 +81,7 @@ export function FormularioRegistro({ textos }: { textos: Textos }) {
 
   const enviar = form.handleSubmit((valores) =>
     registrarse.mutate(valores, {
-      onSuccess: () => router.replace(destinoSeguro(volver, ruta("/lugares"))),
+      onSuccess: () => router.replace(despuesDeEntrar(true, destinoSeguro(volver, ruta("/inicio")), ruta)),
       onError: (e) => mostrarErrorDeEnvio(e, form.setError, ["nombre", "email", "password"], comun.errorGenerico),
     }),
   );
@@ -88,9 +95,9 @@ export function FormularioRegistro({ textos }: { textos: Textos }) {
         <Entrada type="email" autoComplete="email" inputMode="email" {...ariaCampo("email", errors.email?.message)} {...form.register("email")} />
       </Campo>
       <Campo id="password" etiqueta={textos.campos.password} error={errors.password?.message} ayuda={textos.campos.ayudaPassword}>
-        <Entrada type="password" autoComplete="new-password" {...ariaCampo("password", errors.password?.message)} {...form.register("password")} />
+        <EntradaContrasena etiquetas={comun.contrasena} autoComplete="new-password" {...ariaCampo("password", errors.password?.message)} {...form.register("password")} />
       </Campo>
-      <Boton type="submit" tamano="lg" ancho="completo" cargando={registrarse.isPending}>
+      <Boton type="submit" variante="marca" tamano="xl" ancho="completo" cargando={registrarse.isPending}>
         {textos.registro.boton}
       </Boton>
       <Pie>
@@ -134,7 +141,7 @@ export function FormularioOlvido({ textos }: { textos: Textos }) {
       <Campo id="email" etiqueta={textos.campos.email} error={errors.email?.message}>
         <Entrada type="email" autoComplete="email" inputMode="email" {...ariaCampo("email", errors.email?.message)} {...form.register("email")} />
       </Campo>
-      <Boton type="submit" tamano="lg" ancho="completo" cargando={pedir.isPending}>
+      <Boton type="submit" variante="marca" tamano="xl" ancho="completo" cargando={pedir.isPending}>
         {textos.recuperar.boton}
       </Boton>
     </form>
@@ -174,9 +181,9 @@ export function FormularioRestablecer({ textos }: { textos: Textos }) {
   return (
     <form onSubmit={enviar} noValidate className="flex flex-col gap-4">
       <Campo id="nuevaPassword" etiqueta={textos.campos.nuevaPassword} error={errors.nuevaPassword?.message} ayuda={textos.campos.ayudaPassword}>
-        <Entrada type="password" autoComplete="new-password" {...ariaCampo("nuevaPassword", errors.nuevaPassword?.message)} {...form.register("nuevaPassword")} />
+        <EntradaContrasena etiquetas={comun.contrasena} autoComplete="new-password" {...ariaCampo("nuevaPassword", errors.nuevaPassword?.message)} {...form.register("nuevaPassword")} />
       </Campo>
-      <Boton type="submit" tamano="lg" ancho="completo" cargando={restablecer.isPending}>
+      <Boton type="submit" variante="marca" tamano="xl" ancho="completo" cargando={restablecer.isPending}>
         {textos.restablecer.boton}
       </Boton>
     </form>

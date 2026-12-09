@@ -52,7 +52,7 @@ Admin (`lugar:gestionar`):
 - **Worker de MapLibre**: con Turbopack, MapLibre no encuentra su worker (lo busca junto a su propio archivo) y el mapa se quedaba cargando para siempre. `scripts/copiar-worker-mapa.mjs` lo copia a `public/vendor/` (en `predev` y `prebuild`; la carpeta está en `.gitignore`) y `mapa.tsx` llama a `setWorkerUrl("/vendor/maplibre-gl-worker.mjs")`.
 - Admin: `features/admin/lugares-admin.tsx` y `editor-lugar.tsx` (el punto se marca con un clic en el mapa; fotos con orden y crédito).
 - Páginas: `/lugares`, `/lugares/[slug]`, `/admin/lugares`, `/admin/lugares/nuevo`, `/admin/lugares/[id]`.
-- Fotos con `next/image`: `next.config.ts` permite `/archivos/**` (desarrollo) y la URL de `ARCHIVOS_URL_REMOTA` (producción).
+- Fotos con `next/image` (AVIF/WebP, caché de un año): `next.config.ts` permite `/archivos/**` (desarrollo), `/fotos/**` (demo: se leen del bucket por la red interna con `ARCHIVOS_URL_INTERNA`) y `ARCHIVOS_URL_REMOTA` si algún día van en una CDN. Ver [[ADR-0020 Fotos rápidas]].
 
 ## Notas no obvias
 - JPA **no mapea** `ubicacion`: la calcula PostgreSQL (columna generada) y solo la usan las consultas nativas. Así no hace falta hibernate-spatial.

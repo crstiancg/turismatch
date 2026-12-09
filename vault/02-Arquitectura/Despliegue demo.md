@@ -52,3 +52,7 @@ Las de `deploy/demo/.env.example`. Viven solo en Dokploy. Las contraseñas gener
 - La primera vez se construyó en dos pasos para no saturar el servidor (8 GB, compartido): primero el backend (campo *Command* con `... up -d --build turismomach-api`) y luego todo con el comando por defecto. Ahora el *Command* está vacío (por defecto). Un redespliegue normal reusa la caché del backend.
 - Swagger queda abierto con `prod` (`/v3/api-docs`, `/swagger-ui.html`): hay que cerrarlo antes del entorno público.
 - Redesplegar sin entrar al panel: `POST http://<servidor>:3000/api/compose.deploy` con `{"composeId": …}` y la cabecera `x-api-key` (el token está en la carpeta de credenciales del usuario). El estado se lee con `GET /api/compose.one?composeId=…` (el último de `deployments`). Mientras arranca el backend, `/api/*` responde 500 un momento.
+
+## Fotos (2026-12-09, [[ADR-0020 Fotos rápidas]])
+- El backend da las fotos como `/fotos/...` (`S3_URL_PUBLICA: /fotos`). El navegador las pide a `/_next/image`; Next las lee del bucket por la red interna (`ARCHIVOS_URL_INTERNA=http://turismomach-minio:9000/fotos`, build arg del servicio web).
+- El caché de fotos optimizadas está en el volumen `cache-imagenes` (`/app/.next/cache`).

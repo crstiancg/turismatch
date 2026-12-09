@@ -38,6 +38,7 @@ Mapa del vault. Toda sesión de trabajo empieza aquí.
   - [[ADR-0017 Datos personales para ser anfitrión]]
   - [[ADR-0018 Publicaciones en el inicio]]
   - [[ADR-0019 Seguir y buscar anfitriones]]
+  - [[ADR-0020 Fotos rápidas]]
 
 ## Módulos
 

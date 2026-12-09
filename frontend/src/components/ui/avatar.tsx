@@ -28,7 +28,8 @@ export function Avatar({ nombre, fotoUrl, tamano = "md", className }: { nombre: 
   const px = tamano === "perfil" ? PERFIL.px : TAMANOS[tamano];
   const estilo = tamano === "perfil" ? undefined : { width: px, height: px, fontSize: px / 2.6 };
   const base = cn("shrink-0 rounded-full object-cover", tamano === "perfil" && PERFIL.clases, className);
-  if (fotoUrl) return <Image src={fotoUrl} alt={nombre} width={px} height={px} className={base} style={estilo && { width: px, height: px }} />;
+  // Mientras la foto llega, un círculo del color de los paneles (no un hueco).
+  if (fotoUrl) return <Image src={fotoUrl} alt={nombre} width={px} height={px} className={cn(base, "bg-superficie")} style={estilo && { width: px, height: px }} />;
   return (
     <span role="img" aria-label={nombre} className={cn(base, "inline-flex items-center justify-center font-semibold", tono(nombre))} style={estilo}>
       {iniciales(nombre)}

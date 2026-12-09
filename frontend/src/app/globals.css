@@ -221,18 +221,25 @@ body {
   color: #fff;
 }
 
-/* Las fotos entran suaves cuando terminan de cargar (ver `FotoSuave`), no de golpe. */
-img[data-foto] {
-  opacity: 0;
-  transform: scale(1.025);
-  transition:
-    opacity 500ms var(--ease-salida),
-    transform 900ms var(--ease-salida),
-    scale 700ms var(--ease-salida);
+/*
+ * Fotos (ver `FotoSuave`): mientras cargan, su espacio brilla suave (se nota que algo viene, no queda un hueco);
+ * al llegar, entran con un fundido y un leve acercamiento, no de golpe.
+ */
+img[data-foto]:not([data-cargada]) {
+  background-color: var(--superficie);
+  background-image: linear-gradient(100deg, transparent 30%, color-mix(in oklab, var(--tinta) 7%, transparent) 50%, transparent 70%);
+  background-size: 250% 100%;
+  animation: brillo-carga 1.6s ease-in-out infinite;
 }
 img[data-foto][data-cargada] {
-  opacity: 1;
-  transform: none;
+  animation: entrar-foto 500ms var(--ease-salida) both;
+}
+@keyframes brillo-carga {
+  from { background-position: 120% 0; }
+  to { background-position: -20% 0; }
+}
+@keyframes entrar-foto {
+  from { opacity: 0; transform: scale(1.025); }
 }
 
 /* Transición entre páginas (React ViewTransition con la clase "pagina"). */

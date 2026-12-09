@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, type ReactNode } from "react";
+import { useEffect, useRef, type ReactNode } from "react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { Toaster } from "sonner";
 import { ProveedorApp } from "@/components/app/contexto";
@@ -33,8 +33,14 @@ function CicloDeSesion({ queryClient }: { queryClient: QueryClient }) {
   useEffect(() => {
     if (estado === "autenticado") recordarQueConoce();
   }, [estado]);
+  const anterior = useRef(estado);
   useEffect(() => {
-    if (estado === "anonimo") queryClient.removeQueries({ predicate: (q) => q.queryKey[0] !== "publico" });
+    const habiaSesion = anterior.current === "autenticado";
+    anterior.current = estado;
+    // Solo al perder una sesión (cerrarla o que venza): al entrar como visitante no hay nada ajeno que borrar.
+    // `resetQueries` y no `removeQueries`: las consultas que están en pantalla se vuelven a pedir; si se borraran en
+    // pleno vuelo, su componente quedaría esperando para siempre.
+    if (estado === "anonimo" && habiaSesion) void queryClient.resetQueries({ predicate: (q) => q.queryKey[0] !== "publico" });
   }, [estado, queryClient]);
   return null;
 }

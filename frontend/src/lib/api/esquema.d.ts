@@ -577,6 +577,24 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/anfitriones/{id}/seguir": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Seguir a un anfitrión: sus salidas y publicaciones salen primero en tu inicio */
+        post: operations["seguir"];
+        /** Dejar de seguir a un anfitrión */
+        delete: operations["dejarDeSeguir"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/anfitriones/solicitud": {
         parameters: {
             query?: never;
@@ -1005,6 +1023,91 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/publicaciones/siguiendo": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Publicaciones de los anfitriones que sigo, de la más nueva a la más antigua */
+        get: operations["siguiendo"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/publicaciones/recientes": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Publicaciones de todos los anfitriones, de la más nueva a la más antigua, para el inicio (público) */
+        get: operations["recientes"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/publicaciones/portadas": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Las 4 fotos más nuevas de varios anfitriones a la vez, una por publicación (público, hasta 50) */
+        get: operations["portadas"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/publicaciones/para-ti": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Publicaciones para mi inicio: las de los anfitriones que sigo suben */
+        get: operations["paraTi"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/ofertas/siguiendo": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Próximas salidas de los anfitriones que sigo */
+        get: operations["siguiendo_1"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/ofertas/para-ti": {
         parameters: {
             query?: never;
@@ -1013,7 +1116,7 @@ export interface paths {
             cookie?: never;
         };
         /** Próximas salidas para mí: primero las que van con mis gustos y mi región */
-        get: operations["paraTi"];
+        get: operations["paraTi_1"];
         put?: never;
         post?: never;
         delete?: never;
@@ -1182,7 +1285,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** Anfitriones verificados, opcionalmente los que conocen un lugar (público) */
+        /** Anfitriones verificados: por nombre, lugar o categoría, primero los de tu región (público) */
         get: operations["buscar_3"];
         put?: never;
         post?: never;
@@ -1553,6 +1656,10 @@ export interface components {
             lugares: components["schemas"]["LugarResumen"][];
             /** Format: date-time */
             verificadoEn: string;
+            region?: string;
+            /** Format: int64 */
+            seguidores: number;
+            sigues: boolean;
         };
         ApiResponseAnfitrionPublico: {
             success: boolean;
@@ -1813,6 +1920,16 @@ export interface components {
             email: string;
             password: string;
         };
+        ApiResponseEstadoSeguir: {
+            success: boolean;
+            message?: string;
+            data?: components["schemas"]["EstadoSeguir"];
+        };
+        EstadoSeguir: {
+            sigues: boolean;
+            /** Format: int64 */
+            seguidores: number;
+        };
         EnviarSolicitudRequest: {
             nombres: string;
             apellidos: string;
@@ -2019,6 +2136,18 @@ export interface components {
             totalPages: number;
             last: boolean;
         };
+        ApiResponseMapUUIDListPortadaPublicacion: {
+            success: boolean;
+            message?: string;
+            data?: {
+                [key: string]: components["schemas"]["PortadaPublicacion"][];
+            };
+        };
+        PortadaPublicacion: {
+            /** Format: uuid */
+            publicacionId: string;
+            fotoUrl: string;
+        };
         ApiResponsePageResponseOfertaTarjeta: {
             success: boolean;
             message?: string;
@@ -2200,6 +2329,12 @@ export interface components {
             categorias: string[];
             /** Format: date-time */
             verificadoEn: string;
+            region?: string;
+            /** @enum {string} */
+            cercania?: "VIVE_EN_TU_REGION" | "CONOCE_TU_REGION";
+            /** Format: int64 */
+            seguidores: number;
+            sigues: boolean;
         };
         ApiResponsePageResponseAnfitrionTarjeta: {
             success: boolean;
@@ -3488,6 +3623,50 @@ export interface operations {
             };
         };
     };
+    seguir: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ApiResponseEstadoSeguir"];
+                };
+            };
+        };
+    };
+    dejarDeSeguir: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ApiResponseEstadoSeguir"];
+                };
+            };
+        };
+    };
     solicitar: {
         parameters: {
             query?: never;
@@ -4143,7 +4322,121 @@ export interface operations {
             };
         };
     };
+    siguiendo: {
+        parameters: {
+            query?: {
+                pagina?: number;
+                tamano?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ApiResponsePageResponsePublicacionDetalle"];
+                };
+            };
+        };
+    };
+    recientes: {
+        parameters: {
+            query?: {
+                pagina?: number;
+                tamano?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ApiResponsePageResponsePublicacionDetalle"];
+                };
+            };
+        };
+    };
+    portadas: {
+        parameters: {
+            query: {
+                anfitriones: string[];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ApiResponseMapUUIDListPortadaPublicacion"];
+                };
+            };
+        };
+    };
     paraTi: {
+        parameters: {
+            query?: {
+                pagina?: number;
+                tamano?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ApiResponsePageResponsePublicacionDetalle"];
+                };
+            };
+        };
+    };
+    siguiendo_1: {
+        parameters: {
+            query?: {
+                pagina?: number;
+                tamano?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ApiResponsePageResponseOfertaTarjeta"];
+                };
+            };
+        };
+    };
+    paraTi_1: {
         parameters: {
             query?: {
                 pagina?: number;
@@ -4369,7 +4662,9 @@ export interface operations {
     buscar_3: {
         parameters: {
             query?: {
+                q?: string | null;
                 lugar?: string | null;
+                categoria?: string | null;
                 pagina?: number;
                 tamano?: number;
             };

@@ -55,6 +55,10 @@ public class Anfitrion extends BaseEntity {
     @Column(name = "verificado_en", nullable = false)
     private Instant verificadoEn;
 
+    /** Dónde vive: slug del departamento (de su solicitud). Sirve para mostrarlo primero a la gente de su zona. */
+    @Column(length = 40)
+    private String region;
+
     @ElementCollection
     @CollectionTable(name = "anfitrion_lugar", joinColumns = @JoinColumn(name = "cuenta_id"))
     @Column(name = "lugar_id")
@@ -76,6 +80,11 @@ public class Anfitrion extends BaseEntity {
         this.categorias.addAll(categorias);
         this.lugares.clear();
         this.lugares.addAll(lugares);
+    }
+
+    /** Solo si trae una región: una solicitud sin datos (anterior a V17) no borra la que ya tenía. */
+    public void ubicarEn(String region) {
+        if (region != null && !region.isBlank()) this.region = region;
     }
 
     public void activar(boolean activo) {

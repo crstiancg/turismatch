@@ -3,6 +3,7 @@ package pe.turismomach.identidad;
 import pe.turismomach.compartido.seguridad.UsuarioAutenticado;
 
 import java.util.Collection;
+import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 import java.util.UUID;
@@ -21,6 +22,9 @@ public interface IdentidadApi {
     }
 
     Optional<String> email(UUID cuentaId);
+
+    /** Las cuentas cuyo nombre contiene el texto, sin tildes ni mayúsculas (hasta 500). Texto vacío: ninguna. */
+    List<UUID> buscarPorNombre(String texto);
 
     /** Sus gustos y su región, para recomendarle salidas. Sin perfil, {@link GustosDePersona#NINGUNO}. */
     GustosDePersona gustos(UUID cuentaId);

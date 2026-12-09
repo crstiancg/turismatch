@@ -52,7 +52,7 @@ Admin (`usuario:gestionar`):
 - Escucha: —
 
 ## API pública para otros módulos (`IdentidadApi`)
-`autenticarToken` (la usan `FiltroJwt` y el WebSocket del [[chat]]), `resumenes`/`resumen` (nombre y foto sin N+1), `email`, `tieneRol`, `asignarRol` (la usa [[anfitriones]]), `suspender` (la usa [[moderacion]]), `contarCuentas`, `contarConRol`, `gustos(cuentaId)` (intereses y región; la usa el «Para ti» de [[ofertas]]).
+`autenticarToken` (la usan `FiltroJwt` y el WebSocket del [[chat]]), `resumenes`/`resumen` (nombre y foto sin N+1), `email`, `tieneRol`, `asignarRol` (la usa [[anfitriones]]), `suspender` (la usa [[moderacion]]), `contarCuentas`, `contarConRol`, `gustos(cuentaId)` (intereses y región; la usa el «Para ti» de [[ofertas]]), `buscarPorNombre(texto)` (ids de perfiles cuyo nombre contiene el texto, sin acentos, hasta 500; la usa la búsqueda de [[anfitriones]]).
 
 ## Configuración
 - `app.identidad.jwt-secret` (base64, ≥ 32 bytes), `access-ttl` 15m, `refresh-ttl` 30d, `cookie-segura`, `frontend-url`
@@ -101,3 +101,4 @@ Admin (`usuario:gestionar`):
 - 2026-12-09: ojo para ver la contraseña (`EntradaContrasena`) en todos los formularios con contraseña
 - 2026-12-09: `/perfil` pasa de formulario a perfil tipo red social (cifras, rejilla de salidas Próximas · Fuiste); editar y configuración en `/perfil/editar` y `/perfil/ajustes`
 - 2026-12-09: Configuración rediseñada (apariencia, idioma, cuenta, anfitrión, salir) y el tema claro/oscuro se mudó ahí desde la barra lateral y la cabecera
+- 2026-12-09: `IdentidadApi.buscarPorNombre` para buscar anfitriones — [[ADR-0019 Seguir y buscar anfitriones]]

@@ -7,7 +7,7 @@ import { esIdioma } from "@/i18n/config";
 const REGLAS: readonly [RegExp, string][] = [
   [/^\/lugares\/[^/]+/, "/lugares"],
   [/^\/ofertas\/[^/]+/, "/ofertas"],
-  [/^\/anfitriones\/[^/]+/, "/inicio"],
+  [/^\/anfitriones\/[^/]+/, "/anfitriones"],
   [/^\/anfitrion\/ofertas\/[^/]+/, "/anfitrion/ofertas"],
   [/^\/anfitrion\/[^/]+/, "/anfitrion"],
   [/^\/avisos\/?$/, "/inicio"],

@@ -5,7 +5,7 @@ describe("destinoDeVuelta", () => {
   it("las páginas internas vuelven a su sección", () => {
     expect(destinoDeVuelta("/es/lugares/aramu-muru")).toBe("/es/lugares");
     expect(destinoDeVuelta("/en/ofertas/123")).toBe("/en/ofertas");
-    expect(destinoDeVuelta("/es/anfitriones/abc")).toBe("/es/inicio");
+    expect(destinoDeVuelta("/es/anfitriones/abc")).toBe("/es/anfitriones");
     expect(destinoDeVuelta("/es/anfitrion/ofertas/nueva")).toBe("/es/anfitrion/ofertas");
     expect(destinoDeVuelta("/es/anfitrion/ofertas/abc")).toBe("/es/anfitrion/ofertas");
     expect(destinoDeVuelta("/es/anfitrion/publicaciones/nueva")).toBe("/es/anfitrion");

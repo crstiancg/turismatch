@@ -86,7 +86,8 @@ public class OfertasService {
     }
 
     /**
-     * "Para ti": las próximas salidas, primero las que van con lo que le gusta a la persona y las de su región.
+     * "Para ti": las próximas salidas, primero las de los anfitriones que sigue, luego las que van con lo que
+     * le gusta a la persona y las de su región.
      * Ver {@link OfertaRepository#paraTi} para el puntaje.
      */
     @Transactional(readOnly = true)
@@ -96,7 +97,16 @@ public class OfertasService {
         Instant ahora = Instant.now();
         var pr = PageRequest.of(Math.max(pagina, 0), Math.clamp(tamano, 1, 50));
         return vista.tarjetas(ofertas.paraTi(ahora, ahora.plus(PRONTO), noVacia(gustos.intereses(), ""),
-                noVacia(cercaDeCasa, NINGUN_LUGAR), pr));
+                noVacia(cercaDeCasa, NINGUN_LUGAR), noVacia(anfitriones.seguidosPor(cuentaId), NINGUN_LUGAR), pr));
+    }
+
+    /** «Siguiendo»: las próximas salidas de los anfitriones que la persona sigue, de la más cercana en fecha. */
+    @Transactional(readOnly = true)
+    public PageResponse<OfertaTarjeta> siguiendo(UUID cuentaId, int pagina, int tamano) {
+        List<UUID> seguidos = anfitriones.seguidosPor(cuentaId);
+        var pr = PageRequest.of(Math.max(pagina, 0), Math.clamp(tamano, 1, 50), Sort.by("inicio").and(Sort.by("id")));
+        if (seguidos.isEmpty()) return PageResponse.of(org.springframework.data.domain.Page.empty(pr));
+        return vista.tarjetas(ofertas.findByEstadoAndInicioAfterAndAnfitrionIdIn(EstadoOferta.PUBLICADA, Instant.now(), seguidos, pr));
     }
 
     /** Detalle público: publicadas o canceladas (para que quien se había unido vea el motivo). Nunca borradores ajenos. */

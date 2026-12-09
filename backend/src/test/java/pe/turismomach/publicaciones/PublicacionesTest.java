@@ -89,6 +89,26 @@ class PublicacionesTest {
     }
 
     @Test
+    void lasPublicacionesDeTodosLosAnfitrionesSalenEnElInicioDeLaMasNuevaALaMasAntigua() throws Exception {
+        Sesion otro = Escenarios.anfitrion(mvc, admin);
+        String primera = publicar(anfitrion, "Primera");
+        String segunda = publicar(otro, "Segunda");
+
+        mvc.perform(get("/api/publicaciones/recientes").param("tamano", "30"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.data.content[0].id").value(segunda))
+                .andExpect(jsonPath("$.data.content[1].id").value(primera));
+
+        // Las portadas de la búsqueda de anfitriones: la más nueva primero, una foto por publicación.
+        String tercera = publicar(anfitrion, "Tercera");
+        mvc.perform(get("/api/publicaciones/portadas").param("anfitriones", anfitrion.id().toString(), otro.id().toString()))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.data['" + anfitrion.id() + "'][0].publicacionId").value(tercera))
+                .andExpect(jsonPath("$.data['" + anfitrion.id() + "'][1].publicacionId").value(primera))
+                .andExpect(jsonPath("$.data['" + otro.id() + "'].length()").value(1));
+    }
+
+    @Test
     void validaLasFotosElTextoYElLugar() throws Exception {
         mvc.perform(conFotos(0).param("texto", "Sin fotos").with(anfitrion.auth())).andExpect(status().isBadRequest());
         mvc.perform(conFotos(11).with(anfitrion.auth())).andExpect(status().isBadRequest());

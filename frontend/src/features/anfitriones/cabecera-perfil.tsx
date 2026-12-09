@@ -18,6 +18,7 @@ import type { Esquemas } from "@/lib/api/cliente";
 import { compartirEnlace } from "@/lib/compartir";
 import { fecha, interpolar, locale } from "@/lib/formato";
 import { cn } from "@/lib/utils";
+import { BotonSeguir } from "./boton-seguir";
 import { MarcaVerificado } from "./insignia-verificado";
 
 export type PestanaPerfil = "publicaciones" | "experiencias" | "resenas";
@@ -63,7 +64,7 @@ export function CabeceraPerfil({
         <MarcaVerificado etiqueta={textos.verificado} className="size-5 sm:size-6" />
       </h1>
 
-      <Cifras cifras={cifras} alElegir={alElegir} textos={t} />
+      <Cifras cifras={cifras} seguidores={a.seguidores} alElegir={alElegir} textos={t} />
 
       <div className="col-span-2 row-start-3 flex flex-col gap-3 sm:col-span-1 sm:col-start-2">
         <Presentacion texto={a.presentacion} textoMas={t.mas} />
@@ -76,21 +77,22 @@ export function CabeceraPerfil({
       </div>
 
       <div className="col-span-2 row-start-4 flex gap-2 pt-1 sm:col-span-1 sm:col-start-2 sm:pt-0">
-        {esPropio ? <AccionesPropias textos={t} /> : <AccionesVisita anfitrion={a} alElegir={alElegir} textos={t} textosReportes={textosReportes} />}
+        {esPropio ? <AccionesPropias textos={t} /> : <AccionesVisita anfitrion={a} textos={textos} textosReportes={textosReportes} />}
       </div>
     </header>
   );
 }
 
-/** Publicaciones, experiencias y reseñas. Cada cifra lleva a su pestaña. */
-function Cifras({ cifras, alElegir, textos: t }: { cifras: Cifras; alElegir: (p: PestanaPerfil) => void; textos: Textos["publico"] }) {
+/** Publicaciones, salidas, seguidores y reseñas. Cada cifra (menos seguidores) lleva a su pestaña. */
+function Cifras({ cifras, seguidores, alElegir, textos: t }: { cifras: Cifras; seguidores: number; alElegir: (p: PestanaPerfil) => void; textos: Textos["publico"] }) {
   const idioma = useIdioma();
   const resenas = cifras.resenas;
   const promedio = resenas && resenas.total > 0 ? new Intl.NumberFormat(locale(idioma), { minimumFractionDigits: 1, maximumFractionDigits: 1 }).format(resenas.promedio) : undefined;
   return (
-    <ul aria-label={t.cifras} className="col-start-2 row-start-1 grid grid-cols-3 gap-x-2 self-center sm:row-start-2 sm:flex sm:gap-10 sm:self-start">
+    <ul aria-label={t.cifras} className="col-start-2 row-start-1 grid grid-cols-4 gap-x-1 self-center sm:row-start-2 sm:flex sm:gap-8 sm:self-start md:gap-10">
       <Cifra valor={cifras.publicaciones} etiqueta={cifras.publicaciones === 1 ? t.publicacion : t.publicaciones} alPulsar={() => alElegir("publicaciones")} />
       <Cifra valor={cifras.experiencias} etiqueta={cifras.experiencias === 1 ? t.experiencia : t.experiencias} alPulsar={() => alElegir("experiencias")} />
+      <Cifra valor={new Intl.NumberFormat(locale(idioma), { notation: "compact" }).format(seguidores)} etiqueta={seguidores === 1 ? t.seguidor : t.seguidores} />
       <Cifra
         valor={resenas && (promedio ?? 0)}
         icono={promedio && <Star aria-hidden className="size-4 fill-current text-acento-500" />}
@@ -101,24 +103,36 @@ function Cifras({ cifras, alElegir, textos: t }: { cifras: Cifras; alElegir: (p:
   );
 }
 
-function Cifra({ valor, icono, etiqueta, alPulsar }: { valor: number | string | undefined; icono?: ReactNode; etiqueta: string; alPulsar: () => void }) {
+const claseCifra = "flex w-full flex-col items-center rounded-lg text-center sm:w-auto sm:flex-row sm:items-baseline sm:gap-1.5 sm:text-left";
+
+/** Una cifra; con `alPulsar` es un botón que lleva a su pestaña, sin él es solo texto. */
+function Cifra({ valor, icono, etiqueta, alPulsar }: { valor: number | string | undefined; icono?: ReactNode; etiqueta: string; alPulsar?: () => void }) {
+  const contenido = (
+    <>
+      {valor === undefined ? (
+        <Esqueleto className="h-6 w-8 rounded-md" />
+      ) : (
+        <span className="inline-flex items-center gap-1 text-lg leading-tight font-semibold tabular-nums">
+          {valor}
+          {icono}
+        </span>
+      )}
+      <span className="text-xs text-tinta-suave sm:text-base">{etiqueta}</span>
+    </>
+  );
   return (
     <li>
-      <button
-        type="button"
-        onClick={alPulsar}
-        className="flex w-full flex-col items-center rounded-lg text-center hover:opacity-75 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-lago-500 sm:w-auto sm:flex-row sm:items-baseline sm:gap-1.5 sm:text-left"
-      >
-        {valor === undefined ? (
-          <Esqueleto className="h-6 w-8 rounded-md" />
-        ) : (
-          <span className="inline-flex items-center gap-1 text-lg leading-tight font-semibold tabular-nums">
-            {valor}
-            {icono}
-          </span>
-        )}
-        <span className="text-xs text-tinta-suave sm:text-base">{etiqueta}</span>
-      </button>
+      {alPulsar ? (
+        <button
+          type="button"
+          onClick={alPulsar}
+          className={cn(claseCifra, "hover:opacity-75 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-lago-500")}
+        >
+          {contenido}
+        </button>
+      ) : (
+        <p className={claseCifra}>{contenido}</p>
+      )}
     </li>
   );
 }
@@ -169,8 +183,9 @@ function AccionesPropias({ textos: t }: { textos: Textos["publico"] }) {
   );
 }
 
-function AccionesVisita({ anfitrion, alElegir, textos: t, textosReportes }: { anfitrion: Esquemas["AnfitrionPublico"]; alElegir: (p: PestanaPerfil) => void; textos: Textos["publico"]; textosReportes: Diccionario["reportes"] }) {
+function AccionesVisita({ anfitrion, textos, textosReportes }: { anfitrion: Esquemas["AnfitrionPublico"]; textos: Textos; textosReportes: Diccionario["reportes"] }) {
   const ruta = useRuta();
+  const t = textos.publico;
   const compartir = () =>
     compartirEnlace({
       url: `${window.location.origin}${ruta(`/anfitriones/${anfitrion.id}`)}`,
@@ -179,9 +194,7 @@ function AccionesVisita({ anfitrion, alElegir, textos: t, textosReportes }: { an
     });
   return (
     <>
-      <Boton className={anchoPrincipal} onClick={() => alElegir("experiencias")}>
-        {t.verExperiencias}
-      </Boton>
+      <BotonSeguir anfitrionId={anfitrion.id} nombre={anfitrion.nombre} sigues={anfitrion.sigues} className={anchoPrincipal} textos={textos.seguir} />
       <Boton variante="suave" className={anchoBoton} onClick={() => void compartir()}>
         {t.compartir}
       </Boton>

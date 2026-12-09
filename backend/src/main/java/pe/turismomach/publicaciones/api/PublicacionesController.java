@@ -19,14 +19,19 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
+import pe.turismomach.compartido.exception.AppException;
 import pe.turismomach.compartido.response.ApiResponse;
 import pe.turismomach.compartido.response.PageResponse;
 import pe.turismomach.compartido.seguridad.UsuarioAutenticado;
 import pe.turismomach.publicaciones.application.PublicacionesService;
 import pe.turismomach.publicaciones.dto.CrearPublicacionRequest;
 import pe.turismomach.publicaciones.dto.EditarPublicacionRequest;
+import pe.turismomach.publicaciones.dto.PortadaPublicacion;
 import pe.turismomach.publicaciones.dto.PublicacionDetalle;
 
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
 import java.util.UUID;
 
 @RestController
@@ -43,6 +48,36 @@ public class PublicacionesController {
                                                                       @RequestParam(defaultValue = "0") int pagina,
                                                                       @RequestParam(defaultValue = "12") int tamano) {
         return ApiResponse.ok(service.delAnfitrion(anfitrion, pagina, tamano));
+    }
+
+    @GetMapping("/recientes")
+    @Operation(summary = "Publicaciones de todos los anfitriones, de la más nueva a la más antigua, para el inicio (público)")
+    public ApiResponse<PageResponse<PublicacionDetalle>> recientes(@RequestParam(defaultValue = "0") int pagina,
+                                                                   @RequestParam(defaultValue = "8") int tamano) {
+        return ApiResponse.ok(service.recientes(pagina, tamano));
+    }
+
+    @GetMapping("/portadas")
+    @Operation(summary = "Las 4 fotos más nuevas de varios anfitriones a la vez, una por publicación (público, hasta 50)")
+    public ApiResponse<Map<UUID, List<PortadaPublicacion>>> portadas(@RequestParam Set<UUID> anfitriones) {
+        if (anfitriones.size() > 50) throw AppException.badRequest("Pide como máximo 50 anfitriones a la vez.");
+        return ApiResponse.ok(service.portadas(anfitriones));
+    }
+
+    @GetMapping("/para-ti")
+    @Operation(summary = "Publicaciones para mi inicio: las de los anfitriones que sigo suben")
+    public ApiResponse<PageResponse<PublicacionDetalle>> paraTi(@AuthenticationPrincipal UsuarioAutenticado yo,
+                                                                @RequestParam(defaultValue = "0") int pagina,
+                                                                @RequestParam(defaultValue = "8") int tamano) {
+        return ApiResponse.ok(service.paraTi(yo.id(), pagina, tamano));
+    }
+
+    @GetMapping("/siguiendo")
+    @Operation(summary = "Publicaciones de los anfitriones que sigo, de la más nueva a la más antigua")
+    public ApiResponse<PageResponse<PublicacionDetalle>> siguiendo(@AuthenticationPrincipal UsuarioAutenticado yo,
+                                                                   @RequestParam(defaultValue = "0") int pagina,
+                                                                   @RequestParam(defaultValue = "8") int tamano) {
+        return ApiResponse.ok(service.siguiendo(yo.id(), pagina, tamano));
     }
 
     @GetMapping("/{id}")

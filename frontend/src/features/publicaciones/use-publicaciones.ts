@@ -17,6 +17,8 @@ export const clavesPublicaciones = {
   todas: ["publico", "publicaciones"] as const,
   deAnfitrion: (anfitrionId: string) => ["publico", "publicaciones", "anfitrion", anfitrionId] as const,
   detalle: (id: string) => ["publico", "publicaciones", "detalle", id] as const,
+  /** Las del inicio («Para ti» y «Siguiendo»), que se mezclan con las salidas. */
+  delInicio: ["feed"] as const,
 };
 
 /** Las publicaciones del perfil, de la más nueva a la más antigua, de 12 en 12. */
@@ -70,6 +72,7 @@ export function useCrearPublicacion() {
     onSuccess: (p) => {
       qc.setQueryData(clavesPublicaciones.detalle(p.id), p);
       void qc.invalidateQueries({ queryKey: clavesPublicaciones.deAnfitrion(p.anfitrion.id) });
+      void qc.invalidateQueries({ queryKey: clavesPublicaciones.delInicio });
     },
   });
 }
@@ -82,6 +85,7 @@ export function useEditarPublicacion() {
     onSuccess: (p) => {
       qc.setQueryData(clavesPublicaciones.detalle(p.id), p);
       enLasRejillas(qc, (actual) => (actual.id === p.id ? p : actual));
+      void qc.invalidateQueries({ queryKey: clavesPublicaciones.delInicio });
     },
   });
 }
@@ -96,6 +100,7 @@ export function useEliminarPublicacion() {
     onSuccess: (id) => {
       qc.removeQueries({ queryKey: clavesPublicaciones.detalle(id) });
       enLasRejillas(qc, (actual) => (actual.id === id ? null : actual));
+      void qc.invalidateQueries({ queryKey: clavesPublicaciones.delInicio });
     },
   });
 }

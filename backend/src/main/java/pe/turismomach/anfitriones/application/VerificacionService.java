@@ -147,6 +147,7 @@ public class VerificacionService {
         Anfitrion perfil = anfitriones.findById(s.getCuentaId())
                 .orElseGet(() -> new Anfitrion(s.getCuentaId(), s.getPresentacion(), s.getIdiomas(), s.getCategorias()));
         perfil.activar(true);
+        if (s.getDatos() != null) perfil.ubicarEn(s.getDatos().region());
         anfitriones.save(perfil);
         auditoria.registrar(adminId, "VERIFICACION_APROBADA", "VERIFICACION", solicitudId, null);
         eventos.publishEvent(new AnfitrionVerificado(s.getCuentaId()));

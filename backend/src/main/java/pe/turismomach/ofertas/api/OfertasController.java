@@ -63,6 +63,14 @@ public class OfertasController {
         return ApiResponse.ok(service.paraTi(yo.id(), pagina, tamano));
     }
 
+    @GetMapping("/siguiendo")
+    @Operation(summary = "Próximas salidas de los anfitriones que sigo")
+    public ApiResponse<PageResponse<OfertaTarjeta>> siguiendo(@AuthenticationPrincipal UsuarioAutenticado yo,
+                                                             @RequestParam(defaultValue = "0") int pagina,
+                                                             @RequestParam(defaultValue = "20") int tamano) {
+        return ApiResponse.ok(service.siguiendo(yo.id(), pagina, tamano));
+    }
+
     @GetMapping("/{id}")
     @Operation(summary = "Detalle de una oferta (público; un borrador solo lo ve su anfitrión)")
     public ApiResponse<OfertaDetalle> detalle(@AuthenticationPrincipal @Nullable UsuarioAutenticado yo, @PathVariable UUID id) {

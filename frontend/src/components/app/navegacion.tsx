@@ -50,6 +50,7 @@ function useItems(textos: Textos) {
   const items: Item[] = [
     { href: ruta("/inicio"), texto: textos.inicio, icono: "inicio", exacto: true, ver: true },
     { href: ruta("/ofertas"), texto: textos.explorar, icono: "explorar", ver: true },
+    { href: ruta("/anfitriones"), texto: textos.anfitriones, icono: "grupo", ver: true },
     { href: ruta("/lugares"), texto: textos.lugares, icono: "lugares", ver: true },
     { href: ruta("/mensajes"), texto: textos.mensajes, icono: "mensajes", contador: mensajes, ver: CHAT_ACTIVO && autenticado && tienePermiso(cuenta, "chat:usar") },
     { href: ruta("/avisos"), texto: textos.avisos, icono: "avisos", contador: avisos, ver: autenticado },

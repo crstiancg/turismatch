@@ -32,6 +32,7 @@ Públicos:
 
 Con sesión:
 - `GET /api/ofertas/para-ti?pagina&tamano`: el feed del inicio, ordenado por la puntuación del «Para ti» (ver Notas no obvias)
+- `GET /api/ofertas/siguiendo?pagina&tamano`: próximas salidas de los anfitriones que sigo, por fecha (vacío si no sigo a nadie)
 
 Anfitrión (`oferta:publicar`; solo las propias):
 - `GET /api/ofertas/mias`
@@ -65,7 +66,7 @@ Anfitrión (`oferta:publicar`; solo las propias):
 - La propiedad se valida con el id de la sesión; una oferta ajena responde 404 (no 403), para no revelar que existe.
 - La cercanía usa `LugaresApi.idsCerca`: ofertas no lee las tablas de lugares.
 - El precio es **informativo** (sin cobro en el MVP) y solo en soles.
-- **«Para ti»** (`OfertaRepository.paraTi`, SQL nativo): 3 puntos por cada categoría que coincide con los gustos de la persona, 2 si el lugar está en su región (`LugaresApi.idsEnRegion`), 1 si empieza en 14 días o menos; después por `inicio` e `id` (paginación estable). Las listas vacías se cambian por un valor que no coincide con nada (`""`, UUID cero), porque `in ()` no es SQL válido. El feed (`features/feed/use-feed.ts`) usa esta ruta con la clave `["feed", "para-ti"]`.
+- **«Para ti»** (`OfertaRepository.paraTi`, SQL nativo): 10 puntos si es de un anfitrión que sigue (`AnfitrionesApi.seguidosPor`; siempre quedan arriba), 3 puntos por cada categoría que coincide con los gustos de la persona, 2 si el lugar está en su región (`LugaresApi.idsEnRegion`), 1 si empieza en 14 días o menos; después por `inicio` e `id` (paginación estable). Las listas vacías se cambian por un valor que no coincide con nada (`""`, UUID cero), porque `in ()` no es SQL válido. El feed (`features/feed/use-feed.ts`) usa esta ruta o `/siguiendo` según la pestaña, con la clave `["feed", modo, "salidas"]`.
 - Matiz de Spring: con un cuerpo inválido, la validación (400) corre antes que `@PreAuthorize` (403).
 
 ## Pendientes
@@ -86,3 +87,4 @@ Anfitrión (`oferta:publicar`; solo las propias):
 - 2026-12-09: panel de la salida rediseñado: quiénes van con sus caras, contador de personas, mensaje con ideas y estados "Pediste unirte" / "¡Vas!"
 - 2026-12-09: `OfertaResumen` lleva `fotoUrl` (la de la oferta o la del lugar), para la rejilla de salidas del perfil
 - 2026-12-09: `features/ofertas/mosaico-salida.tsx` (`RejillaMosaicos`, `MosaicoSalida`, `InsigniaMosaico`): la salida como foto cuadrada en rejilla de 3, compartida por el perfil de anfitrión y el perfil propio
+- 2026-12-09: «Para ti» sube las salidas de quienes sigues (+10) y nueva `/api/ofertas/siguiendo` — [[ADR-0019 Seguir y buscar anfitriones]]

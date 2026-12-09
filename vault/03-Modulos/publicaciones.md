@@ -7,7 +7,7 @@ tags: [modulo]
 # publicaciones
 
 ## Propósito
-Que cada anfitrión tenga su propio perfil de fotos, como en Instagram: anuncios, fotos con sus grupos, los lugares que recorre. Cada publicación tiene de 1 a 10 fotos, un texto opcional y, si quiere, un lugar del catálogo. Se ven en el perfil del anfitrión (`/anfitriones/[id]`); **no** aparecen en el inicio (el feed sigue siendo de experiencias). Ver [[ADR-0010 Publicaciones en un módulo propio]].
+Que cada anfitrión tenga su propio perfil de fotos, como en Instagram: anuncios, fotos con sus grupos, los lugares que recorre. Cada publicación tiene de 1 a 10 fotos, un texto opcional y, si quiere, un lugar del catálogo. Se ven en el perfil del anfitrión (`/anfitriones/[id]`) y en el inicio, una cada dos salidas. Ver [[ADR-0010 Publicaciones en un módulo propio]] y [[ADR-0018 Publicaciones en el inicio]].
 
 ## Dónde está el código
 - Backend: `backend/src/main/java/pe/turismomach/publicaciones/`
@@ -18,7 +18,7 @@ Que cada anfitrión tenga su propio perfil de fotos, como en Instagram: anuncios
   - `dto/`: `CrearPublicacionRequest` (multipart: `fotos`, `texto?`, `lugarId?`), `EditarPublicacionRequest`, `PublicacionDetalle`, `FotoPublicacion`
   - `infrastructure/`: `PublicacionRepository`, `PublicacionFotoRepository`
 - Compartido: `compartido/transaccion/SiSeRevierte` (borra archivos ya guardados si la transacción se revierte; pareja de `DespuesDelCommit`).
-- Migraciones: `V13__publicaciones.sql` (tablas, índice y permiso), `V14__moderacion_publicaciones.sql` (tipo de reporte PUBLICACION).
+- Migraciones: `V13__publicaciones.sql` (tablas, índice y permiso), `V14__moderacion_publicaciones.sql` (tipo de reporte PUBLICACION), `V18__publicaciones_recientes.sql` (índice `ix_publicacion_recientes` para el inicio).
 - Tests: `backend/src/test/java/pe/turismomach/publicaciones/PublicacionesTest.java` (integración; compila, pero no se pudo correr sin Docker).
 - Frontend: `frontend/src/features/publicaciones/` (ver abajo).
 
@@ -30,6 +30,9 @@ Que cada anfitrión tenga su propio perfil de fotos, como en Instagram: anuncios
 ## API (endpoints)
 - Públicas (en `SecurityConfig.LECTURAS_PUBLICAS`):
   - `GET /api/publicaciones?anfitrion=<id>&pagina&tamano=12`: las de un anfitrión, de la más nueva a la más antigua. 404 si el anfitrión no existe o no está activo.
+  - `GET /api/publicaciones/recientes?pagina&tamano=8`: las de todos los anfitriones activos, de la más nueva a la más antigua.
+  - `GET /api/publicaciones/portadas?anfitriones=…` (público, hasta 50): las 4 más nuevas de cada anfitrión, una foto por publicación (para la búsqueda de anfitriones).
+  - Con sesión: `GET /api/publicaciones/para-ti` (las de quienes sigues cuentan 3 días más nuevas) y `GET /api/publicaciones/siguiendo` (solo las de quienes sigues). Son las que usa el inicio.
   - `GET /api/publicaciones/{id}`: una sola (para enlaces directos). 404 si está oculta.
 - Con `publicacion:crear` (rol ANFITRION):
   - `POST /api/publicaciones` (multipart) → 201. 403 "Solo los anfitriones verificados pueden publicar." si el perfil no está activo; 400 sin fotos, con más de 10, con un archivo que no es imagen (JPG, PNG o WebP por sus bytes, ≤ 8 MB cada una), texto de más de 2200 o un lugar que no está publicado.
@@ -62,10 +65,13 @@ Que cada anfitrión tenga su propio perfil de fotos, como en Instagram: anuncios
 - Los datos demo traen 41 publicaciones con 52 fotos de Wikimedia Commons (ver [[demo]]); el crédito va al final del texto.
 
 ## Pendientes
-- Me gusta y comentarios; video; publicaciones en el inicio; seguir anfitriones.
+- Me gusta y comentarios; video; seguir anfitriones (y con eso ordenar las del inicio).
 - Reordenar fotos arrastrando (hoy solo "usar como portada").
 - Hay dos carruseles: `components/ui/carrusel-fotos.tsx` (lugar y oferta) y el de publicaciones. Unificarlos.
 - Correr `PublicacionesTest` con Docker.
 
 ## Historial
 - 2026-12-07: módulo creado (backend, frontend y datos demo). Probado con curl contra el backend real (crear, editar, eliminar, validaciones, 401/403, reportar) y recorrido en Chrome (perfil, visor, enlace directo, atrás, publicar, editar y eliminar) en escritorio y celular, claro y oscuro.
+- 2026-12-09: salen en el inicio, una cada dos salidas (`/api/publicaciones/recientes`, `feed/foto-anfitrion.tsx`, `feed/intercalar.ts`); crear, editar y eliminar refrescan el inicio
+- 2026-12-09: el inicio usa `/para-ti` y `/siguiendo` (pestañas «Para ti · Siguiendo»); la clave de caché del inicio pasa a `["feed", …]` — [[ADR-0019 Seguir y buscar anfitriones]]
+- 2026-12-09: `GET /api/publicaciones/portadas` para mostrar el trabajo de cada anfitrión en `/anfitriones`

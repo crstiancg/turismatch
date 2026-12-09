@@ -22,18 +22,21 @@ Convertir a un viajero en anfitrión **verificado** (datos personales, documento
 ## Modelo (tablas)
 - `solicitud_verificacion`: cuenta, `dni_clave` y `selfie_clave` (almacenamiento **privado**), motivo (solo lo ve el admin), presentación (pública), idiomas, estado `PENDIENTE|APROBADA|RECHAZADA`, observación, revisado_por/en. Índice único parcial: una sola PENDIENTE por cuenta. Desde V17, datos personales (nombres, apellidos, tipo_documento `DNI|CE|PASAPORTE`, numero_documento, fecha_nacimiento, celular, region, ciudad; índice por documento).
 - `solicitud_verificacion_categoria`: las categorías que pidió (1 a 6); pasan a `anfitrion_categoria` al aprobar
-- `anfitrion`: cuenta_id (pk), presentación, idiomas, `activo`, verificado_en (`especialidades` se quitó en V16)
+- `anfitrion`: cuenta_id (pk), presentación, idiomas, `activo`, verificado_en, `region` (V19, de la solicitud aprobada) (`especialidades` se quitó en V16)
+- `anfitrion_seguidor` (V19): (anfitrion_id, seguidor_id) pk, created_at; no a uno mismo ([[ADR-0019 Seguir y buscar anfitriones]])
 - `anfitrion_categoria`: de qué sabe, hasta 6 ([[categorias]])
 - `anfitrion_lugar`: lugares que conoce (máx. 20)
 
 ## API (endpoints)
 Públicos:
-- `GET /api/anfitriones?lugar(slug)&pagina&tamano` · `GET /api/anfitriones/{id}`
+- `GET /api/anfitriones?q&lugar(slug)&categoria&pagina&tamano`: por nombre (sin acentos); primero los que viven en tu región, luego los que tienen un lugar ahí (`cercania`), después el resto, los más seguidos antes. Con sesión opcional (`sigues`).
+- `GET /api/anfitriones/{id}` (con `region`, `seguidores` y `sigues`)
 
 Con sesión:
 - `POST /api/anfitriones/solicitud` (multipart: `nombres`, `apellidos`, `tipoDocumento`, `numeroDocumento`, `fechaNacimiento`, `celular`, `region`, `ciudad`, `categorias[]`, `dni`, `selfie`, `motivo`, `presentacion`, `idiomas[]`; permiso `anfitrion:solicitar`)
 - `GET /api/anfitriones/solicitud/mia` (`data` vacío si nunca pidió)
 - `GET|PUT /api/anfitriones/yo` (rol ANFITRION); `categorias` se valida con `CategoriasApi`
+- `POST|DELETE /api/anfitriones/{id}/seguir` → `{sigues, seguidores}` (idempotentes; 400 a uno mismo, 404 si no es anfitrión activo)
 
 Admin (`anfitrion:verificar`):
 - `GET /api/admin/verificaciones?estado=PENDIENTE` (con `datos` (edad calculada) y `categorias`; `datos` es null en solicitudes anteriores a V17)
@@ -45,7 +48,7 @@ Admin (`anfitrion:verificar`):
 - Escucha: `CuentaSuspendida` → `activo=false`; `CuentaReactivada` → `activo=true` (de [[identidad]])
 
 ## API pública para otros módulos (`AnfitrionesApi`)
-`esAnfitrionActivo(cuentaId)` (la usa [[ofertas]]), `contarAnfitriones()`, `contarVerificacionesPendientes()`.
+`esAnfitrionActivo(cuentaId)` (la usa [[ofertas]]), `contarAnfitriones()`, `contarVerificacionesPendientes()`, `seguidosPor(cuentaId)` (la usan [[ofertas]] y [[publicaciones]] para el inicio).
 
 ## Frontend
 - `features/anfitriones/`:
@@ -85,3 +88,6 @@ Admin (`anfitrion:verificar`):
 - 2026-12-09: las especialidades en texto pasan a categorías predefinidas (`anfitrion_categoria`, hasta 6)
 - 2026-12-09: la solicitud pide datos personales y categorías (V17) y pasa a un flujo por pasos a pantalla completa; invitación nueva en `/anfitrion`; el admin ve los datos
 - 2026-12-09: la pestaña Salidas del perfil público pasa de tarjetas a rejilla de fotos (`MosaicoSalida`)
+- 2026-12-09: `/anfitriones` (`buscar-anfitriones.tsx`): buscador, «Cerca de ti» y «Más anfitriones», botón Seguir (`boton-seguir.tsx`, `useSeguir` optimista). Pestañas «Salidas · Anfitriones» (`components/app/pestanas-busqueda.tsx`) en `/ofertas` y aquí; ítem «Anfitriones» en la barra lateral. En el perfil, cifra de seguidores y «Seguir» en lugar de «Ver salidas».
+- 2026-12-09: seguir anfitriones y buscarlos (región del anfitrión, `anfitrion_seguidor`, V19, `ConsultaAnfitriones`, `Seguidores`, `SeguirService`) — [[ADR-0019 Seguir y buscar anfitriones]]
+- 2026-12-09: `/anfitriones` rediseñada: cada anfitrión con sus 4 últimas fotos, región en su color y filtro por categoría (`?categoria=`)

@@ -6,18 +6,40 @@ import { datos } from "@/lib/api/errores";
 
 const POR_PAGINA = 8;
 
+/** «Para ti»: lo de quien sigues primero y luego lo que va contigo. «Siguiendo»: solo lo de quien sigues. */
+export type ModoFeed = "para-ti" | "siguiendo";
+
 export const clavesFeed = {
-  // Personal: depende de los gustos de quien mira (se invalida al cambiarlos, ver use-gustos).
-  experiencias: ["feed", "para-ti"] as const,
+  // Personales: dependen de los gustos de quien mira y de a quién sigue (se invalidan al cambiarlos).
+  todo: ["feed"] as const,
+  experiencias: (modo: ModoFeed) => ["feed", modo, "salidas"] as const,
+  publicaciones: (modo: ModoFeed) => ["feed", modo, "publicaciones"] as const,
   valoraciones: (ids: readonly string[]) => ["publico", "feed", "valoraciones", ids] as const,
 };
 
-/** Salidas próximas "para ti" (primero las que van con tus gustos y tu región), de 8 en 8, con scroll infinito. */
-export function useFeed() {
+/** Las próximas salidas del modo elegido, de 8 en 8, con scroll infinito. */
+export function useFeed(modo: ModoFeed) {
   return useInfiniteQuery({
-    queryKey: clavesFeed.experiencias,
-    queryFn: async ({ pageParam }) =>
-      datos(await api.GET("/api/ofertas/para-ti", { params: { query: { pagina: pageParam, tamano: POR_PAGINA } } })),
+    queryKey: clavesFeed.experiencias(modo),
+    queryFn: async ({ pageParam }) => {
+      const query = { query: { pagina: pageParam, tamano: POR_PAGINA } };
+      return datos(modo === "siguiendo" ? await api.GET("/api/ofertas/siguiendo", { params: query }) : await api.GET("/api/ofertas/para-ti", { params: query }));
+    },
+    initialPageParam: 0,
+    getNextPageParam: (ultima) => (ultima.last ? undefined : ultima.page + 1),
+  });
+}
+
+/** Las publicaciones de los anfitriones (en «Para ti», las de quien sigues suben), para mezclarlas con las salidas. */
+export function usePublicacionesDelFeed(modo: ModoFeed) {
+  return useInfiniteQuery({
+    queryKey: clavesFeed.publicaciones(modo),
+    queryFn: async ({ pageParam }) => {
+      const query = { query: { pagina: pageParam, tamano: POR_PAGINA / 2 } };
+      return datos(
+        modo === "siguiendo" ? await api.GET("/api/publicaciones/siguiendo", { params: query }) : await api.GET("/api/publicaciones/para-ti", { params: query }),
+      );
+    },
     initialPageParam: 0,
     getNextPageParam: (ultima) => (ultima.last ? undefined : ultima.page + 1),
   });

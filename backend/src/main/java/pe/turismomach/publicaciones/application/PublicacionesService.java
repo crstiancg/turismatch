@@ -1,6 +1,8 @@
 package pe.turismomach.publicaciones.application;
 
 import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageImpl;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
@@ -19,6 +21,7 @@ import pe.turismomach.publicaciones.domain.Publicacion;
 import pe.turismomach.publicaciones.domain.PublicacionFoto;
 import pe.turismomach.publicaciones.dto.CrearPublicacionRequest;
 import pe.turismomach.publicaciones.dto.EditarPublicacionRequest;
+import pe.turismomach.publicaciones.dto.PortadaPublicacion;
 import pe.turismomach.publicaciones.dto.PublicacionDetalle;
 import pe.turismomach.publicaciones.infrastructure.PublicacionFotoRepository;
 import pe.turismomach.publicaciones.infrastructure.PublicacionRepository;
@@ -27,7 +30,11 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.io.UncheckedIOException;
 import java.util.ArrayList;
+import java.util.Collection;
+import java.util.HashMap;
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.UUID;
 
 /** Ver, compartir, editar y eliminar las publicaciones del perfil de un anfitrión. */
@@ -52,6 +59,54 @@ public class PublicacionesService {
         }
         PageRequest pr = PageRequest.of(Math.max(pagina, 0), Math.clamp(tamano, 1, 30), MAS_NUEVAS_PRIMERO);
         return vista.pagina(publicaciones.findByAnfitrionIdAndOcultaFalse(anfitrionId, pr));
+    }
+
+    /**
+     * Las de todos los anfitriones, de la más nueva a la más antigua, para el inicio. Las de un anfitrión suspendido
+     * se saltan.
+     */
+    @Transactional(readOnly = true)
+    public PageResponse<PublicacionDetalle> recientes(int pagina, int tamano) {
+        PageRequest pr = PageRequest.of(Math.max(pagina, 0), Math.clamp(tamano, 1, 30), MAS_NUEVAS_PRIMERO);
+        return deActivos(publicaciones.findByOcultaFalse(pr));
+    }
+
+    /** «Para ti»: como {@link #recientes}, pero las de los anfitriones que la persona sigue suben. */
+    @Transactional(readOnly = true)
+    public PageResponse<PublicacionDetalle> paraTi(UUID cuentaId, int pagina, int tamano) {
+        List<UUID> seguidos = anfitriones.seguidosPor(cuentaId);
+        if (seguidos.isEmpty()) return recientes(pagina, tamano);
+        return deActivos(publicaciones.paraTi(seguidos, PageRequest.of(Math.max(pagina, 0), Math.clamp(tamano, 1, 30))));
+    }
+
+    /** «Siguiendo»: solo las de los anfitriones que la persona sigue, de la más nueva a la más antigua. */
+    @Transactional(readOnly = true)
+    public PageResponse<PublicacionDetalle> siguiendo(UUID cuentaId, int pagina, int tamano) {
+        List<UUID> seguidos = anfitriones.seguidosPor(cuentaId);
+        PageRequest pr = PageRequest.of(Math.max(pagina, 0), Math.clamp(tamano, 1, 30), MAS_NUEVAS_PRIMERO);
+        if (seguidos.isEmpty()) return vista.pagina(Page.empty(pr));
+        return deActivos(publicaciones.findByAnfitrionIdInAndOcultaFalse(seguidos, pr));
+    }
+
+    /** Las 4 fotos más nuevas de cada anfitrión (una por publicación), para mostrar su trabajo en la búsqueda. */
+    @Transactional(readOnly = true)
+    public Map<UUID, List<PortadaPublicacion>> portadas(Collection<UUID> anfitrionIds) {
+        if (anfitrionIds.isEmpty()) return Map.of();
+        Map<UUID, List<PortadaPublicacion>> porAnfitrion = new LinkedHashMap<>();
+        for (PublicacionRepository.Portada p : publicaciones.portadas(anfitrionIds)) {
+            porAnfitrion.computeIfAbsent(p.getAnfitrionId(), k -> new ArrayList<>())
+                    .add(new PortadaPublicacion(p.getPublicacionId(), archivos.urlPublica(p.getClave())));
+        }
+        return porAnfitrion;
+    }
+
+    /** Salta las de anfitriones suspendidos (la página puede venir con alguna menos; el total y "última" siguen bien). */
+    private PageResponse<PublicacionDetalle> deActivos(Page<Publicacion> page) {
+        Map<UUID, Boolean> activos = new HashMap<>();
+        List<Publicacion> visibles = page.getContent().stream()
+                .filter(p -> activos.computeIfAbsent(p.getAnfitrionId(), anfitriones::esAnfitrionActivo))
+                .toList();
+        return vista.pagina(new PageImpl<>(visibles, page.getPageable(), page.getTotalElements()));
     }
 
     @Transactional(readOnly = true)

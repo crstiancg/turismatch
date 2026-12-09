@@ -36,6 +36,22 @@
       "anfitrionTexto": "Verificamos tu identidad y publicas tus salidas para que otros se sumen.",
       "anfitrionBoton": "Quiero ser anfitrión",
       "queEs": "¿Qué es turismomach?"
+    },
+    "fotoAnfitrion": {
+      "mas": "más",
+      "verPerfil": "Ver más de {nombre}",
+      "fotoDe": "Foto de {nombre}",
+      "fotoDeEn": "Foto de {nombre} en {lugar}"
+    },
+    "pestanas": {
+      "etiqueta": "Qué ver en el inicio",
+      "paraTi": "Para ti",
+      "siguiendo": "Siguiendo"
+    },
+    "siguiendo": {
+      "vacio": "Aquí verás a quienes sigues",
+      "vacioAyuda": "Sigue a anfitriones y sus salidas y fotos te saldrán primero.",
+      "buscar": "Buscar anfitriones"
     }
   },
   "comun": {
@@ -100,7 +116,13 @@
     "crearExperiencia": "Salida",
     "crearExperienciaAyuda": "Un plan con fecha y cupos",
     "volver": "Volver",
-    "ajustes": "Configuración"
+    "ajustes": "Configuración",
+    "anfitriones": "Anfitriones",
+    "busqueda": {
+      "etiqueta": "Qué buscar",
+      "salidas": "Salidas",
+      "anfitriones": "Anfitriones"
+    }
   },
   "acceso": {
     "campos": {
@@ -466,7 +488,9 @@
       "sinExperienciasAyuda": "Cuando publique una nueva salida, aparecerá aquí.",
       "sinExperienciasPropio": "No tienes salidas programadas",
       "sinExperienciasPropioAyuda": "Publica una salida con fecha y cupos para que otros se sumen.",
-      "nuevaExperiencia": "Nueva salida"
+      "nuevaExperiencia": "Nueva salida",
+      "seguidores": "seguidores",
+      "seguidor": "seguidor"
     },
     "panel": {
       "titulo": "Tu panel de anfitrión",
@@ -634,6 +658,33 @@
       "lugares": "Lugares que conoces",
       "lugaresAyuda": "Aparecerás en la página de cada uno (hasta {max}).",
       "guardado": "Perfil de anfitrión actualizado."
+    },
+    "seguir": {
+      "seguir": "Seguir",
+      "siguiendo": "Siguiendo",
+      "dejarDeSeguir": "Dejar de seguir"
+    },
+    "buscar": {
+      "titulo": "Anfitriones",
+      "subtitulo": "La gente que arma las salidas. Síguelos y verás primero lo suyo en tu inicio.",
+      "etiqueta": "Buscar anfitriones por nombre",
+      "placeholder": "Buscar por nombre",
+      "cercaDeTi": "Cerca de ti",
+      "mas": "Más anfitriones",
+      "conoceTuRegion": "Sale por tu región",
+      "seguidores": "{n} seguidores",
+      "unSeguidor": "1 seguidor",
+      "vacio": "Aún no hay anfitriones",
+      "sinResultados": "Nadie se llama «{texto}»",
+      "sinResultadosAyuda": "Prueba con otro nombre o solo con una parte.",
+      "limpiar": "Ver todos",
+      "cercaDeTiAyuda": "Viven en tu región o salen por ahí.",
+      "porCategoria": "Filtrar por lo que les gusta",
+      "todos": "Todos",
+      "sinCategoria": "Nadie con esa categoría todavía",
+      "sinFotos": "Aún no sube fotos.",
+      "fotosDe": "Fotos de {nombre}",
+      "fotoDe": "Una foto de {nombre}"
     }
   },
   "publicaciones": {
@@ -663,7 +714,7 @@
     "vacioAyuda": "Cuando {nombre} comparta fotos, aparecerán aquí.",
     "formulario": {
       "titulo": "Nueva publicación",
-      "subtitulo": "Fotos con tus grupos, de los lugares que recorres o un anuncio. Aparecerán en tu perfil.",
+      "subtitulo": "Fotos con tus grupos, de los lugares que recorres o un anuncio. Aparecerán en tu perfil y en el inicio de todos.",
       "fotos": "Fotos",
       "arrastrar": "Arrastra tus fotos aquí",
       "elegir": "Elegir fotos",

@@ -130,6 +130,11 @@ public class PerfilService {
                 .collect(Collectors.toMap(PersonaResumen::id, Function.identity()));
     }
 
+    @Transactional(readOnly = true)
+    public List<UUID> idsConNombre(String texto) {
+        return texto.isBlank() ? List.of() : perfiles.idsConNombre(texto.trim());
+    }
+
     private Perfil perfil(UUID cuentaId) {
         return perfiles.findById(cuentaId).orElseThrow(() -> AppException.notFound("Perfil no encontrado."));
     }

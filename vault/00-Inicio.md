@@ -36,6 +36,8 @@ Mapa del vault. Toda sesión de trabajo empieza aquí.
   - [[ADR-0015 La app con los colores de la portada]]
   - [[ADR-0016 Acceso solo con cuenta, bienvenida y categorías]]
   - [[ADR-0017 Datos personales para ser anfitrión]]
+  - [[ADR-0018 Publicaciones en el inicio]]
+  - [[ADR-0019 Seguir y buscar anfitriones]]
 
 ## Módulos
 

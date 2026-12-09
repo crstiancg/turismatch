@@ -16,7 +16,7 @@ type Textos = Diccionario["bienvenida"];
 /** Paso 3: listo. Muestra tres salidas del nuevo inicio "Para ti", para que se note que ya lo armamos con sus gustos. */
 export function PasoListo({ nombre, intereses, alEntrar, textos }: { nombre: string; intereses: string[]; alEntrar: () => void; textos: Textos }) {
   const idioma = useIdioma();
-  const feed = useFeed();
+  const feed = useFeed("para-ti");
   const salidas = feed.data?.pages[0]?.content.slice(0, 3) ?? [];
   return (
     <section aria-labelledby="paso-titulo" className="flex flex-col gap-8">

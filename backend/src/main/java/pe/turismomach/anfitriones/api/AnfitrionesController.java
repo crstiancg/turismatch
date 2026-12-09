@@ -9,6 +9,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
+import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -20,11 +21,13 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
 import pe.turismomach.anfitriones.application.PerfilAnfitrionService;
+import pe.turismomach.anfitriones.application.SeguirService;
 import pe.turismomach.anfitriones.application.VerificacionService;
 import pe.turismomach.anfitriones.dto.ActualizarAnfitrionRequest;
 import pe.turismomach.anfitriones.dto.AnfitrionPublico;
 import pe.turismomach.anfitriones.dto.AnfitrionTarjeta;
 import pe.turismomach.anfitriones.dto.EnviarSolicitudRequest;
+import pe.turismomach.anfitriones.dto.EstadoSeguir;
 import pe.turismomach.anfitriones.dto.MiSolicitud;
 import pe.turismomach.compartido.response.ApiResponse;
 import pe.turismomach.compartido.response.PageResponse;
@@ -40,19 +43,36 @@ public class AnfitrionesController {
 
     private final VerificacionService verificacion;
     private final PerfilAnfitrionService perfiles;
+    private final SeguirService seguir;
 
     @GetMapping
-    @Operation(summary = "Anfitriones verificados, opcionalmente los que conocen un lugar (público)")
-    public ApiResponse<PageResponse<AnfitrionTarjeta>> buscar(@RequestParam(required = false) @Nullable String lugar,
+    @Operation(summary = "Anfitriones verificados: por nombre, lugar o categoría, primero los de tu región (público)")
+    public ApiResponse<PageResponse<AnfitrionTarjeta>> buscar(@AuthenticationPrincipal @Nullable UsuarioAutenticado yo,
+                                                             @RequestParam(required = false) @Nullable String q,
+                                                             @RequestParam(required = false) @Nullable String lugar,
+                                                             @RequestParam(required = false) @Nullable String categoria,
                                                              @RequestParam(defaultValue = "0") int pagina,
                                                              @RequestParam(defaultValue = "20") int tamano) {
-        return ApiResponse.ok(perfiles.buscar(lugar, pagina, tamano));
+        return ApiResponse.ok(perfiles.buscar(q, lugar, categoria, yo == null ? null : yo.id(), pagina, tamano));
     }
 
     @GetMapping("/{id}")
     @Operation(summary = "Perfil público de un anfitrión (público)")
-    public ApiResponse<AnfitrionPublico> perfil(@PathVariable UUID id) {
-        return ApiResponse.ok(perfiles.publico(id));
+    public ApiResponse<AnfitrionPublico> perfil(@AuthenticationPrincipal @Nullable UsuarioAutenticado yo,
+                                                @PathVariable UUID id) {
+        return ApiResponse.ok(perfiles.publico(id, yo == null ? null : yo.id()));
+    }
+
+    @PostMapping("/{id}/seguir")
+    @Operation(summary = "Seguir a un anfitrión: sus salidas y publicaciones salen primero en tu inicio")
+    public ApiResponse<EstadoSeguir> seguir(@AuthenticationPrincipal UsuarioAutenticado yo, @PathVariable UUID id) {
+        return ApiResponse.ok(seguir.seguir(yo.id(), id));
+    }
+
+    @DeleteMapping("/{id}/seguir")
+    @Operation(summary = "Dejar de seguir a un anfitrión")
+    public ApiResponse<EstadoSeguir> dejarDeSeguir(@AuthenticationPrincipal UsuarioAutenticado yo, @PathVariable UUID id) {
+        return ApiResponse.ok(seguir.dejar(yo.id(), id));
     }
 
     @PostMapping(value = "/solicitud", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)

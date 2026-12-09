@@ -119,7 +119,7 @@ export function Publicacion({
   );
 }
 
-function Verificado({ etiqueta }: { etiqueta: string }) {
+export function Verificado({ etiqueta }: { etiqueta: string }) {
   return (
     <svg role="img" aria-label={etiqueta} viewBox="0 0 16 16" className="size-4 shrink-0 text-lago-500">
       <title>{etiqueta}</title>

@@ -25,6 +25,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.awaitility.Awaitility.await;
 import static org.hamcrest.Matchers.hasItem;
 import static org.springframework.security.test.web.servlet.setup.SecurityMockMvcConfigurers.springSecurity;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.delete;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.multipart;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
@@ -195,5 +196,65 @@ class AnfitrionesTest {
     void sinSesionNoSePuedeSolicitarNiVerMiPerfil() throws Exception {
         mvc.perform(solicitud()).andExpect(status().isUnauthorized());
         mvc.perform(get("/api/anfitriones/yo")).andExpect(status().isUnauthorized());
+    }
+
+    @Test
+    void seguirAUnAnfitrionLoSubeEnElInicioYSuma1Seguidor() throws Exception {
+        Sesion admin = Escenarios.admin(mvc, identidad);
+        Sesion anfitrion = Escenarios.anfitrion(mvc, admin);
+        Sesion viajera = ClienteDePrueba.registrar(mvc, "Seguidora");
+        String seguir = "/api/anfitriones/" + anfitrion.id() + "/seguir";
+
+        mvc.perform(post(seguir)).andExpect(status().isUnauthorized());
+        mvc.perform(post(seguir).with(anfitrion.auth())).andExpect(status().isBadRequest());
+        mvc.perform(post("/api/anfitriones/" + viajera.id() + "/seguir").with(anfitrion.auth())).andExpect(status().isNotFound());
+        mvc.perform(get("/api/ofertas/siguiendo").with(viajera.auth()))
+                .andExpect(status().isOk()).andExpect(jsonPath("$.data.content").isEmpty());
+
+        // Seguir dos veces no suma dos.
+        mvc.perform(post(seguir).with(viajera.auth())).andExpect(status().isOk());
+        mvc.perform(post(seguir).with(viajera.auth()))
+                .andExpect(jsonPath("$.data.sigues").value(true))
+                .andExpect(jsonPath("$.data.seguidores").value(1));
+        mvc.perform(get("/api/anfitriones/" + anfitrion.id()).with(viajera.auth()))
+                .andExpect(jsonPath("$.data.sigues").value(true))
+                .andExpect(jsonPath("$.data.seguidores").value(1));
+        mvc.perform(get("/api/anfitriones/" + anfitrion.id())).andExpect(jsonPath("$.data.sigues").value(false));
+
+        // Su salida sale en «Siguiendo» y arriba de todo en «Para ti», aunque sea la más lejana en fecha.
+        java.util.UUID salida = Escenarios.ofertaPublicada(mvc, anfitrion, 4, Duration.ofDays(300));
+        mvc.perform(get("/api/ofertas/siguiendo").with(viajera.auth()))
+                .andExpect(jsonPath("$.data.content[*].id", hasItem(salida.toString())));
+        mvc.perform(get("/api/ofertas/para-ti").param("tamano", "1").with(viajera.auth()))
+                .andExpect(jsonPath("$.data.content[0].anfitrion.id").value(anfitrion.id().toString()));
+
+        mvc.perform(delete(seguir).with(viajera.auth()))
+                .andExpect(jsonPath("$.data.sigues").value(false))
+                .andExpect(jsonPath("$.data.seguidores").value(0));
+        mvc.perform(get("/api/ofertas/siguiendo").with(viajera.auth())).andExpect(jsonPath("$.data.content").isEmpty());
+        mvc.perform(get("/api/publicaciones/siguiendo")).andExpect(status().isUnauthorized());
+    }
+
+    @Test
+    void laBusquedaEncuentraPorNombreYPoneArribaALosDeTuRegion() throws Exception {
+        Sesion admin = Escenarios.admin(mvc, identidad);
+        Sesion deCusco = ClienteDePrueba.registrar(mvc, "Wayra Ccollatupa");
+        mvc.perform(solicitud().param("region", "cusco").with(deCusco.auth())).andExpect(status().isCreated());
+        String cola = mvc.perform(get("/api/admin/verificaciones").param("tamano", "50").with(admin.auth()))
+                .andReturn().getResponse().getContentAsString();
+        String id = JsonPath.<List<String>>read(cola, "$.data.content[?(@.persona.id == '" + deCusco.id() + "')].id").getFirst();
+        mvc.perform(post("/api/admin/verificaciones/" + id + "/aprobar").with(admin.auth())).andExpect(status().isOk());
+
+        // Sin acentos ni mayúsculas.
+        mvc.perform(get("/api/anfitriones").param("q", "wayra ccollatupá"))
+                .andExpect(jsonPath("$.data.content[*].id", hasItem(deCusco.id().toString())))
+                .andExpect(jsonPath("$.data.content[0].region").value("cusco"));
+
+        Sesion cusquena = ClienteDePrueba.registrar(mvc, "Cusqueña");
+        mvc.perform(json(put("/api/yo/gustos"), """
+                        {"pais":"PE","region":"cusco","intereses":["cultura"]}""").with(cusquena.auth()))
+                .andExpect(status().isOk());
+        mvc.perform(get("/api/anfitriones").param("tamano", "1").with(cusquena.auth()))
+                .andExpect(jsonPath("$.data.content[0].cercania").value("VIVE_EN_TU_REGION"));
     }
 }

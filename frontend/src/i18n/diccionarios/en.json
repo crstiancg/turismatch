@@ -36,6 +36,22 @@
       "anfitrionTexto": "We verify your identity and you post your outings so others can join.",
       "anfitrionBoton": "Become a host",
       "queEs": "What is turismomach?"
+    },
+    "fotoAnfitrion": {
+      "mas": "more",
+      "verPerfil": "See more from {nombre}",
+      "fotoDe": "Photo by {nombre}",
+      "fotoDeEn": "Photo by {nombre} at {lugar}"
+    },
+    "pestanas": {
+      "etiqueta": "What to see on home",
+      "paraTi": "For you",
+      "siguiendo": "Following"
+    },
+    "siguiendo": {
+      "vacio": "People you follow show up here",
+      "vacioAyuda": "Follow hosts and their outings and photos will come first.",
+      "buscar": "Find hosts"
     }
   },
   "comun": {
@@ -100,7 +116,13 @@
     "crearExperiencia": "Outing",
     "crearExperienciaAyuda": "A plan with a date and spots",
     "volver": "Back",
-    "ajustes": "Settings"
+    "ajustes": "Settings",
+    "anfitriones": "Hosts",
+    "busqueda": {
+      "etiqueta": "What to search",
+      "salidas": "Outings",
+      "anfitriones": "Hosts"
+    }
   },
   "acceso": {
     "campos": {
@@ -466,7 +488,9 @@
       "sinExperienciasAyuda": "When they publish a new outing, it will show up here.",
       "sinExperienciasPropio": "You have no outings scheduled",
       "sinExperienciasPropioAyuda": "Post an outing with a date and spots so others can join.",
-      "nuevaExperiencia": "New outing"
+      "nuevaExperiencia": "New outing",
+      "seguidores": "followers",
+      "seguidor": "follower"
     },
     "panel": {
       "titulo": "Your host dashboard",
@@ -634,6 +658,33 @@
       "lugares": "Places you know",
       "lugaresAyuda": "You'll appear on each one's page (up to {max}).",
       "guardado": "Host profile updated."
+    },
+    "seguir": {
+      "seguir": "Follow",
+      "siguiendo": "Following",
+      "dejarDeSeguir": "Unfollow"
+    },
+    "buscar": {
+      "titulo": "Hosts",
+      "subtitulo": "The people who put outings together. Follow them to see their posts first on your home.",
+      "etiqueta": "Search hosts by name",
+      "placeholder": "Search by name",
+      "cercaDeTi": "Near you",
+      "mas": "More hosts",
+      "conoceTuRegion": "Goes out in your region",
+      "seguidores": "{n} followers",
+      "unSeguidor": "1 follower",
+      "vacio": "No hosts yet",
+      "sinResultados": "No one is called “{texto}”",
+      "sinResultadosAyuda": "Try another name or just part of it.",
+      "limpiar": "See all",
+      "cercaDeTiAyuda": "They live in your region or go out there.",
+      "porCategoria": "Filter by what they like",
+      "todos": "All",
+      "sinCategoria": "No one in that category yet",
+      "sinFotos": "No photos yet.",
+      "fotosDe": "Photos by {nombre}",
+      "fotoDe": "A photo by {nombre}"
     }
   },
   "publicaciones": {
@@ -663,7 +714,7 @@
     "vacioAyuda": "When {nombre} shares photos, they'll show up here.",
     "formulario": {
       "titulo": "New post",
-      "subtitulo": "Photos with your groups, of the places you visit or an announcement. They'll show up on your profile.",
+      "subtitulo": "Photos with your groups, of the places you visit or an announcement. They'll show up on your profile and in everyone's home feed.",
       "fotos": "Photos",
       "arrastrar": "Drag your photos here",
       "elegir": "Choose photos",

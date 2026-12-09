@@ -16,6 +16,7 @@ import pe.turismomach.identidad.infrastructure.CuentaRepository;
 
 import java.time.temporal.ChronoUnit;
 import java.util.Collection;
+import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 import java.util.UUID;
@@ -49,6 +50,11 @@ class IdentidadApiImpl implements IdentidadApi {
     @Override
     public Optional<String> email(UUID cuentaId) {
         return cache.obtener(cuentaId).map(CuentasEnCache.Entrada::email);
+    }
+
+    @Override
+    public List<UUID> buscarPorNombre(String texto) {
+        return perfiles.idsConNombre(texto);
     }
 
     @Override

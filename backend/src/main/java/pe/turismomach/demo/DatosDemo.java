@@ -187,6 +187,7 @@ class DatosDemo implements ApplicationRunner {
             UUID id = idDe(a.usuario());
             if (id == null) continue;
             if (marcarGustos(id, "PE", a.region(), a.categorias())) personas++;
+            jdbc.update("update anfitrion set region = ? where cuenta_id = ? and region is null", a.region(), id);
             if (contar("select count(*) from anfitrion_categoria where cuenta_id = ?", id) == 0) {
                 for (String c : a.categorias()) {
                     jdbc.update("insert into anfitrion_categoria (cuenta_id, categoria) values (?, ?)", id, c);
@@ -206,8 +207,20 @@ class DatosDemo implements ApplicationRunner {
             UUID id = idDe(v.usuario());
             if (id != null && marcarGustos(id, v.pais(), v.region(), v.intereses())) personas++;
         }
+        seguirAlgunos(contenido);
         completarVerificaciones();
         return personas;
+    }
+
+    /** Sofía sigue a los dos primeros anfitriones, para que «Siguiendo» no salga vacío en la demo. Solo la primera vez. */
+    private void seguirAlgunos(Archivo contenido) {
+        UUID sofia = idDe("sofia");
+        if (sofia == null || contar("select count(*) from anfitrion_seguidor where seguidor_id = ?", sofia) > 0) return;
+        contenido.anfitriones().stream().limit(2).map(a -> idDe(a.usuario())).filter(java.util.Objects::nonNull)
+                .forEach(anfitrion -> jdbc.update("""
+                        insert into anfitrion_seguidor (anfitrion_id, seguidor_id) select ?, ?
+                        where exists (select 1 from anfitrion where cuenta_id = ?) on conflict do nothing""",
+                        anfitrion, sofia, anfitrion));
     }
 
     private boolean marcarGustos(UUID cuentaId, String pais, String region, List<String> intereses) {

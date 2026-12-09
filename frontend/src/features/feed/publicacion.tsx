@@ -1,10 +1,11 @@
 "use client";
 
 import Link from "next/link";
-import { CalendarDays, Clock, MapPin, Star, Users } from "lucide-react";
+import { Star } from "lucide-react";
 import { useIdioma, useRuta } from "@/components/app/contexto";
 import { Avatar } from "@/components/ui/avatar";
 import { botonVariantes } from "@/components/ui/boton";
+import { Icono } from "@/components/ui/iconos";
 import { FotoLugar } from "@/features/lugares/tarjeta-lugar";
 import type { Diccionario } from "@/i18n/diccionarios";
 import type { Esquemas } from "@/lib/api/cliente";
@@ -51,7 +52,7 @@ export function Publicacion({
             <Verificado etiqueta={textos.verificado} />
           </p>
           <Link href={ruta(`/lugares/${oferta.lugar.slug}`)} className="flex items-center gap-1 truncate text-xs text-tinta-suave hover:text-tinta">
-            <MapPin aria-hidden className="size-3 shrink-0" />
+            <Icono nombre="lugares" aria-hidden className="size-3 shrink-0" />
             {oferta.lugar.nombre}
           </Link>
         </div>
@@ -92,15 +93,15 @@ export function Publicacion({
 
         <ul className="flex flex-wrap gap-x-4 gap-y-1 text-sm text-tinta-suave [&_svg]:text-tinta">
           <li className="flex items-center gap-1.5">
-            <CalendarDays aria-hidden className="size-4" />
+            <Icono nombre="fecha" aria-hidden className="size-4" />
             {fechaHora(oferta.inicio, oferta.lugar.zonaHoraria, idioma)}
           </li>
           <li className="flex items-center gap-1.5">
-            <Clock aria-hidden className="size-4" />
+            <Icono nombre="duracion" aria-hidden className="size-4" />
             {duracion(oferta.duracionMin)}
           </li>
           <li className="flex items-center gap-1.5">
-            <Users aria-hidden className="size-4" />
+            <Icono nombre="grupo" aria-hidden className="size-4" />
             {agotada
               ? textos.agotada
               : interpolar(oferta.cuposDisponibles === 1 ? textos.unCupo : textos.cupos, { n: oferta.cuposDisponibles })}

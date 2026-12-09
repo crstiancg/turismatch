@@ -1,7 +1,7 @@
 import Link from "next/link";
-import { Mountain } from "lucide-react";
 import { Esqueleto } from "@/components/ui/estados";
 import { FotoSuave } from "@/components/ui/foto-suave";
+import { Icono } from "@/components/ui/iconos";
 import type { Esquemas } from "@/lib/api/cliente";
 
 export function FotoLugar({
@@ -20,7 +20,7 @@ export function FotoLugar({
   if (url) return <FotoSuave src={url} alt={alt} fill sizes={sizes} priority={prioridad} className="object-cover" onLoad={alCargar} />;
   return (
     <div aria-hidden className="flex size-full items-center justify-center bg-superficie text-tinta-suave">
-      <Mountain className="size-10" strokeWidth={1.25} />
+      <Icono nombre="altitud" className="size-10" strokeWidth={1.25} />
     </div>
   );
 }

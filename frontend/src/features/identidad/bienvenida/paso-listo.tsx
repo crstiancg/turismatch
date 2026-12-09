@@ -1,6 +1,5 @@
 "use client";
 
-import { CalendarDays } from "lucide-react";
 import { useIdioma } from "@/components/app/contexto";
 import { Boton } from "@/components/ui/boton";
 import { Esqueleto } from "@/components/ui/estados";
@@ -10,6 +9,7 @@ import { useFeed } from "@/features/feed/use-feed";
 import type { Diccionario } from "@/i18n/diccionarios";
 import { fecha, interpolar } from "@/lib/formato";
 import { TituloPaso } from "@/components/app/marco-pasos";
+import { Icono } from "@/components/ui/iconos";
 
 type Textos = Diccionario["bienvenida"];
 
@@ -34,7 +34,7 @@ export function PasoListo({ nombre, intereses, alEntrar, textos }: { nombre: str
             <div className="relative aspect-[4/5] overflow-hidden rounded-[1.75rem] bg-superficie">
               {o.fotoUrl && <FotoSuave src={o.fotoUrl} alt="" fill sizes="(min-width: 640px) 30vw, 100vw" className="object-cover" />}
               <span className="absolute top-3 left-3 inline-flex -rotate-3 items-center gap-1.5 rounded-xl bg-inti-500 px-2.5 py-1 text-sm font-extrabold text-chicha-950">
-                <CalendarDays aria-hidden className="size-4" />
+                <Icono nombre="fecha" aria-hidden className="size-4" />
                 {fecha(o.inicio, idioma)}
               </span>
             </div>

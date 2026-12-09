@@ -2,13 +2,14 @@
 
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore, type ReactNode, type SyntheticEvent } from "react";
-import { ArrowLeft, ChevronLeft, ChevronRight, Ellipsis, MapPin, Pencil, Share, Trash2, X } from "lucide-react";
+import { ArrowLeft, ChevronLeft, ChevronRight, Ellipsis, Pencil, Share, Trash2, X } from "lucide-react";
 import { toast } from "sonner";
 import { useComun, useIdioma, useRuta } from "@/components/app/contexto";
 import { Avatar } from "@/components/ui/avatar";
 import { Boton } from "@/components/ui/boton";
 import { AreaTexto, Selector } from "@/components/ui/campo";
 import { MenuEmergente, OpcionMenu } from "@/components/ui/menu-emergente";
+import { Icono } from "@/components/ui/iconos";
 import { useLugaresDelMapa } from "@/features/lugares/use-lugares";
 import { BotonReportar } from "@/features/moderacion/boton-reportar";
 import type { Diccionario } from "@/i18n/diccionarios";
@@ -290,7 +291,7 @@ function ContenidoPublicacion({
         </Link>
         {p.lugar && (
           <Link href={ruta(`/lugares/${p.lugar.slug}`)} className="mt-0.5 flex items-center gap-1 truncate text-xs text-tinta-suave hover:text-tinta">
-            <MapPin aria-hidden className="size-3 shrink-0" />
+            <Icono nombre="lugares" aria-hidden className="size-3 shrink-0" />
             {p.lugar.nombre}
           </Link>
         )}

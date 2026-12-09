@@ -4,7 +4,7 @@ import { useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { ArrowDown, ArrowUp, ImagePlus, Trash2 } from "lucide-react";
+import { ArrowDown, ArrowUp, Trash2 } from "lucide-react";
 import { useForm, useWatch } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { toast } from "sonner";
@@ -18,6 +18,7 @@ import { Chip } from "@/components/ui/chip";
 import { Dialogo } from "@/components/ui/dialogo";
 import { Cargando, ErrorCarga } from "@/components/ui/estados";
 import { TituloPagina } from "@/components/ui/titulo-pagina";
+import { Icono } from "@/components/ui/iconos";
 import { CATEGORIAS } from "@/features/lugares/categorias";
 import { useRegiones } from "@/features/lugares/use-lugares";
 import type { Diccionario } from "@/i18n/diccionarios";
@@ -220,7 +221,7 @@ function Fotos({ lugar, textos }: { lugar: Esquemas["LugarDetalle"]; textos: Tex
           <Entrada id="credito" maxLength={120} value={credito} onChange={(e) => setCredito(e.target.value)} />
         </Campo>
         <Boton variante="secundario" cargando={agregarFoto.isPending} onClick={() => archivo.current?.click()}>
-          <ImagePlus aria-hidden className="size-4" />
+          <Icono nombre="nuevaFoto" aria-hidden className="size-4" />
           {textos.agregarFoto}
         </Boton>
         <input ref={archivo} type="file" accept={TIPOS_IMAGEN} className="sr-only" tabIndex={-1} aria-hidden onChange={(e) => void alElegir(e.target.files?.[0])} />

@@ -60,3 +60,4 @@ Admin (`categoria:gestionar`, nuevo permiso del ADMIN):
 
 ## Historial
 - 2026-12-09: módulo creado: lista de 14, panel admin, bienvenida, anfitriones y salidas con categorías, y «Para ti» en el inicio
+- 2026-12-09: un ícono propio por categoría (`icono-categoria.tsx`): nevado, sol en el mar, olla de barro, chakana, banderines, hoja, parapente, cámara, manta de Taquile, aguas termales, pelota, copa, casitas y palmera; se ven en los chips, el selector y el mosaico

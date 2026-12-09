@@ -2,10 +2,11 @@
 
 import { useRef } from "react";
 import { useSearchParams } from "next/navigation";
-import { CalendarDays, Grid3x3, Star } from "lucide-react";
+import { Grid3x3, Star } from "lucide-react";
 import { useComun } from "@/components/app/contexto";
 import { Cargando, ErrorCarga, Vacio } from "@/components/ui/estados";
 import { Pestanas } from "@/components/ui/pestanas";
+import { Icono } from "@/components/ui/iconos";
 import { useBuscarOfertas } from "@/features/ofertas/use-ofertas";
 import { RejillaPublicaciones } from "@/features/publicaciones/rejilla-publicaciones";
 import { usePublicacionesDe } from "@/features/publicaciones/use-publicaciones";
@@ -91,7 +92,7 @@ export function PerfilAnfitrion({ textos, textosPublicaciones, textosResenas, te
           alCambiar={elegirPestana}
           opciones={[
             { valor: "publicaciones", texto: t.pestanas.publicaciones, icono: <Grid3x3 aria-hidden className="size-4" /> },
-            { valor: "experiencias", texto: t.pestanas.experiencias, icono: <CalendarDays aria-hidden className="size-4" /> },
+            { valor: "experiencias", texto: t.pestanas.experiencias, icono: <Icono nombre="fecha" aria-hidden className="size-4" /> },
             { valor: "resenas", texto: t.pestanas.resenas, icono: <Star aria-hidden className="size-4" /> },
           ]}
         />

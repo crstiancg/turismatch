@@ -2,12 +2,13 @@
 
 import { useRef, useState } from "react";
 import Link from "next/link";
-import { CalendarDays, Clock } from "lucide-react";
+import { Clock } from "lucide-react";
 import { useComun, useRuta } from "@/components/app/contexto";
 import { Protegido } from "@/components/app/protegido";
 import { botonVariantes } from "@/components/ui/boton";
 import { Cargando, ErrorCarga } from "@/components/ui/estados";
 import { Pestanas } from "@/components/ui/pestanas";
+import { Icono } from "@/components/ui/iconos";
 import { useMisResenas } from "@/features/resenas/use-resenas";
 import { useMisSolicitudes } from "@/features/solicitudes/use-solicitudes";
 import type { Diccionario } from "@/i18n/diccionarios";
@@ -71,7 +72,7 @@ function Contenido({ textos: t, textoVerificado }: { textos: Textos; textoVerifi
           valor={pestana}
           alCambiar={setElegida}
           opciones={[
-            { valor: "proximas", texto: t.pestanas.proximas, icono: <CalendarDays aria-hidden className="size-4" /> },
+            { valor: "proximas", texto: t.pestanas.proximas, icono: <Icono nombre="fecha" aria-hidden className="size-4" /> },
             { valor: "fuiste", texto: t.pestanas.fuiste, icono: <Clock aria-hidden className="size-4" /> },
           ]}
         />

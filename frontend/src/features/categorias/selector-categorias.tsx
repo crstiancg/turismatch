@@ -4,6 +4,7 @@ import { Check } from "lucide-react";
 import { useIdioma } from "@/components/app/contexto";
 import { cn } from "@/lib/utils";
 import { COLORES_CATEGORIA } from "./colores";
+import { IconoCategoria } from "./icono-categoria";
 import { nombreCategoria, useCategorias } from "./use-categorias";
 
 type Props = {
@@ -46,7 +47,7 @@ export function SelectorCategorias({ valor, alCambiar, maximo, etiqueta, descrit
               elegida ? cn(color.fondo, color.tinta) : "bg-superficie text-tinta hover:bg-chicha-100 dark:hover:bg-white/10",
             )}
           >
-            {elegida && <Check aria-hidden className="size-4" strokeWidth={3} />}
+            {elegida ? <Check aria-hidden className="size-4" strokeWidth={3} /> : <IconoCategoria codigo={c.codigo} className="size-4" />}
             {nombreCategoria(c, idioma)}
           </button>
         );

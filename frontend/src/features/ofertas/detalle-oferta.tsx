@@ -1,14 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import {
-  Clock,
-  Languages,
-  MapPin,
-  MapPinned,
-  Mountain,
-  Star,
-} from "lucide-react";
+import { Languages, MapPinned, Star } from "lucide-react";
 import type { ReactNode } from "react";
 import { useComun, useRuta } from "@/components/app/contexto";
 import { useNombresIdiomas } from "@/components/app/elegir-idiomas";
@@ -16,6 +9,7 @@ import { Avatar } from "@/components/ui/avatar";
 import { CarruselFotos } from "@/components/ui/carrusel-fotos";
 import { Cargando, ErrorCarga, Vacio } from "@/components/ui/estados";
 import { Estrellas } from "@/components/ui/estrellas";
+import { Icono } from "@/components/ui/iconos";
 import { InsigniaVerificado } from "@/features/anfitriones/insignia-verificado";
 import { ChipsCategorias } from "@/features/categorias/chips-categorias";
 import { BotonReportar } from "@/features/moderacion/boton-reportar";
@@ -130,7 +124,7 @@ function CabeceraPublicacion({
           href={ruta(`/lugares/${oferta.lugar.slug}`)}
           className="flex items-center gap-1 text-sm text-tinta-suave hover:text-tinta"
         >
-          <MapPin aria-hidden className="size-3.5" />
+          <Icono nombre="lugares" aria-hidden className="size-3.5" />
           {oferta.lugar.nombre}, {oferta.lugar.ciudad}
         </Link>
       </div>
@@ -222,7 +216,7 @@ export function DetalleOferta({
               }}
               vacio={
                 <div aria-hidden className="flex size-full items-center justify-center text-tinta-suave">
-                  <Mountain className="size-12" strokeWidth={1.25} />
+                  <Icono nombre="altitud" className="size-12" strokeWidth={1.25} />
                 </div>
               }
             />
@@ -232,7 +226,7 @@ export function DetalleOferta({
         </div>
         {/* La fecha va en el panel, como sticker. */}
         <dl className="grid gap-5 sm:grid-cols-2">
-          <Dato icono={<Clock className="size-5" />} titulo={textos.detalle.duracion}>
+          <Dato icono={<Icono nombre="duracion" className="size-5" />} titulo={textos.detalle.duracion}>
             {duracion(o.duracionMin)}
           </Dato>
           <Dato icono={<Languages className="size-5" />} titulo={textos.detalle.idiomas}>

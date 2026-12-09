@@ -3,7 +3,7 @@
 import { useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ImagePlus, Trash2 } from "lucide-react";
+import { Trash2 } from "lucide-react";
 import { toast } from "sonner";
 import { useComun, useIdioma, useRuta } from "@/components/app/contexto";
 import { Protegido } from "@/components/app/protegido";
@@ -12,6 +12,7 @@ import { AreaTexto, Campo } from "@/components/ui/campo";
 import { Chip } from "@/components/ui/chip";
 import { Dialogo } from "@/components/ui/dialogo";
 import { Cargando, ErrorCarga } from "@/components/ui/estados";
+import { Icono } from "@/components/ui/iconos";
 import type { Diccionario } from "@/i18n/diccionarios";
 import type { Esquemas } from "@/lib/api/cliente";
 import { mensajeDeError } from "@/lib/api/errores";
@@ -55,7 +56,7 @@ function Fotos({ oferta, textos }: { oferta: Esquemas["OfertaDetalle"]; textos: 
         ))}
         <li>
           <button type="button" onClick={() => archivo.current?.click()} className="flex aspect-square w-full flex-col items-center justify-center gap-2 rounded-2xl border border-dashed border-linea text-sm text-tinta-suave hover:border-lago-500" disabled={agregarFoto.isPending}>
-            <ImagePlus aria-hidden className="size-6" />
+            <Icono nombre="nuevaFoto" aria-hidden className="size-6" />
             {agregarFoto.isPending ? comun.cargando : textos.agregarFoto}
           </button>
           <input ref={archivo} type="file" accept={TIPOS_IMAGEN} className="sr-only" tabIndex={-1} aria-hidden onChange={(e) => void alElegir(e.target.files?.[0])} />

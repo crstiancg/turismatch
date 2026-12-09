@@ -2,9 +2,9 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { Mountain } from "lucide-react";
 import { useComun, useRuta } from "@/components/app/contexto";
 import { FilaDesplazable } from "@/components/ui/fila-desplazable";
+import { Icono } from "@/components/ui/iconos";
 import { useLugaresDelMapa } from "@/features/lugares/use-lugares";
 import { anilloMarca } from "@/lib/colores-marca";
 import { cn } from "@/lib/utils";
@@ -48,7 +48,7 @@ export function HistoriasLugares({ etiqueta }: { etiqueta: string }) {
                 {l.fotoUrl ? (
                   <Image src={l.fotoUrl} alt="" fill sizes="64px" className="object-cover transition-transform duration-500 ease-salida group-hover:scale-115" />
                 ) : (
-                  <Mountain aria-hidden className="absolute inset-0 m-auto size-6 text-tinta-suave" />
+                  <Icono nombre="altitud" aria-hidden className="absolute inset-0 m-auto size-6 text-tinta-suave" />
                 )}
               </span>
               <span className="mt-1 w-full truncate text-center text-xs font-medium text-tinta">{nombreCorto(l.nombre)}</span>

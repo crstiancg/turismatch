@@ -6,6 +6,7 @@ import { Esqueleto } from "@/components/ui/estados";
 import { FotoSuave } from "@/components/ui/foto-suave";
 import { cn } from "@/lib/utils";
 import { COLORES_CATEGORIA } from "./colores";
+import { IconoCategoria } from "./icono-categoria";
 import { detalleCategoria, nombreCategoria, useCategorias, type Categoria } from "./use-categorias";
 
 /**
@@ -84,7 +85,10 @@ function Ficha({ categoria: c, elegida, apagada, alPulsar, textoElegida }: { cat
         </span>
       )}
       <span className="absolute inset-x-3 bottom-3 flex flex-col items-start gap-1.5">
-        <span className="rounded-full bg-white px-3 py-1.5 text-sm leading-tight font-bold text-chicha-950 sm:text-base">{nombre}</span>
+        <span className="inline-flex items-center gap-1.5 rounded-full bg-white py-1.5 pr-3 pl-2 text-sm leading-tight font-bold text-chicha-950 sm:text-base">
+          <IconoCategoria codigo={c.codigo} className="size-[1.15em]" strokeWidth={2} />
+          {nombre}
+        </span>
         {detalle && <span className="hidden rounded-full bg-chicha-950 px-2.5 py-1 text-xs font-medium text-white sm:inline">{detalle}</span>}
       </span>
     </button>

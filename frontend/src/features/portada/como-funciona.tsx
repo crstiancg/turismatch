@@ -1,7 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import { BadgeCheck, Heart, MapPin } from "lucide-react";
+import { Icono } from "@/components/ui/iconos";
+import { BadgeCheck, Heart } from "lucide-react";
 import type { Diccionario } from "@/i18n/diccionarios";
 import { cn } from "@/lib/utils";
 import { ANCHO, NumeroPaso, TITULO_SECCION } from "./partes";
@@ -85,7 +86,7 @@ function Stickers({ paso }: { paso: number }) {
         <BadgeCheck className="size-7" strokeWidth={2.25} />
       </span>
       <span className={cn(base, "bottom-20 -left-12 size-[4.5rem] animate-flotar bg-lago-500 text-white [animation-delay:-4s]", paso === 2 && "scale-115")}>
-        <MapPin className="size-8" strokeWidth={2.25} />
+        <Icono nombre="lugares" className="size-8" strokeWidth={2.25} />
       </span>
     </div>
   );

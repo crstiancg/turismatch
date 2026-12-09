@@ -2,7 +2,6 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { CalendarPlus } from "lucide-react";
 import { useComun, useRuta } from "@/components/app/contexto";
 import { Protegido } from "@/components/app/protegido";
 import { botonVariantes } from "@/components/ui/boton";
@@ -10,6 +9,7 @@ import { ErrorCarga, Vacio } from "@/components/ui/estados";
 import { Paginacion } from "@/components/ui/paginacion";
 import { Rejilla, RejillaCargando } from "@/components/ui/rejilla";
 import { TituloPagina } from "@/components/ui/titulo-pagina";
+import { Icono } from "@/components/ui/iconos";
 import type { Diccionario } from "@/i18n/diccionarios";
 import { mensajeDeError } from "@/lib/api/errores";
 import { TarjetaOferta } from "./tarjeta-oferta";
@@ -24,7 +24,7 @@ function Contenido({ textos }: { textos: Textos }) {
   const ofertas = useMisOfertas(pagina);
   const nueva = (
     <Link href={ruta("/anfitrion/ofertas/nueva")} className={botonVariantes()}>
-      <CalendarPlus aria-hidden className="size-4" />
+      <Icono nombre="nuevaSalida" aria-hidden className="size-4" />
       {textos.mias.nueva}
     </Link>
   );

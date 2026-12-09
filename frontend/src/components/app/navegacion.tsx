@@ -3,7 +3,6 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import type { ReactNode } from "react";
-import { CalendarPlus, ImagePlus } from "lucide-react";
 import { BotonVolver } from "@/components/app/boton-volver";
 import { useRuta } from "@/components/app/contexto";
 import { Marca } from "@/components/app/marca";
@@ -177,8 +176,8 @@ export function BarraLateral({ textos }: { textos: Textos }) {
 function OpcionesCrear({ textos }: { textos: Textos }) {
   const ruta = useRuta();
   const opciones = [
-    { href: ruta("/anfitrion/publicaciones/nueva"), titulo: textos.crearPublicacion, ayuda: textos.crearPublicacionAyuda, icono: <ImagePlus className="size-5" /> },
-    { href: ruta("/anfitrion/ofertas/nueva"), titulo: textos.crearExperiencia, ayuda: textos.crearExperienciaAyuda, icono: <CalendarPlus className="size-5" /> },
+    { href: ruta("/anfitrion/publicaciones/nueva"), titulo: textos.crearPublicacion, ayuda: textos.crearPublicacionAyuda, icono: <Icono nombre="nuevaFoto" className="size-5" /> },
+    { href: ruta("/anfitrion/ofertas/nueva"), titulo: textos.crearExperiencia, ayuda: textos.crearExperienciaAyuda, icono: <Icono nombre="nuevaSalida" className="size-5" /> },
   ];
   return (
     <>

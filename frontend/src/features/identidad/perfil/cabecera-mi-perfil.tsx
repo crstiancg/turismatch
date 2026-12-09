@@ -2,7 +2,6 @@
 
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { MapPin } from "lucide-react";
 import { useIdioma, useRuta } from "@/components/app/contexto";
 import { useNombresIdiomas } from "@/components/app/elegir-idiomas";
 import { Avatar } from "@/components/ui/avatar";
@@ -77,7 +76,7 @@ export function CabeceraMiPerfil({
         <p className="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm">
           {deDonde && (
             <span className="inline-flex items-center gap-1">
-              <MapPin aria-hidden className="size-4 text-tinta-suave" />
+              <Icono nombre="lugares" aria-hidden className="size-4 text-tinta-suave" />
               {deDonde}
             </span>
           )}

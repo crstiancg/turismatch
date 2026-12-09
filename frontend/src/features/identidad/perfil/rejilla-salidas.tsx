@@ -1,10 +1,11 @@
 "use client";
 
 import Link from "next/link";
-import { CalendarDays, Compass, Hourglass } from "lucide-react";
+import { Compass, Hourglass } from "lucide-react";
 import { useRuta } from "@/components/app/contexto";
 import { botonVariantes } from "@/components/ui/boton";
 import { VacioConIcono } from "@/components/ui/estados";
+import { Icono } from "@/components/ui/iconos";
 import { InsigniaMosaico, MosaicoSalida, RejillaMosaicos } from "@/features/ofertas/mosaico-salida";
 import type { Diccionario } from "@/i18n/diccionarios";
 import type { Esquemas } from "@/lib/api/cliente";
@@ -30,7 +31,7 @@ export function RejillaSalidas({ salidas, cargando, tipo, textos: t }: { salidas
         }
       />
     ) : (
-      <VacioConIcono icono={<CalendarDays className="size-8" />} titulo={t.vacioFuiste} texto={t.vacioFuisteAyuda} />
+      <VacioConIcono icono={<Icono nombre="fecha" className="size-8" />} titulo={t.vacioFuiste} texto={t.vacioFuisteAyuda} />
     );
   }
   return (

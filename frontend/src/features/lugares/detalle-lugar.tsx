@@ -1,13 +1,13 @@
 "use client";
 
 import Link from "next/link";
-import { Mountain } from "lucide-react";
 import { useComun, useRuta } from "@/components/app/contexto";
 import { Mapa } from "@/components/mapa/mapa";
 import { Avatar } from "@/components/ui/avatar";
 import { CarruselFotos } from "@/components/ui/carrusel-fotos";
 import { Cargando, ErrorCarga, Vacio } from "@/components/ui/estados";
 import { Seccion } from "@/components/ui/seccion";
+import { Icono } from "@/components/ui/iconos";
 import { TarjetaAnfitrion } from "@/features/anfitriones/tarjeta-anfitrion";
 import { useAnfitriones } from "@/features/anfitriones/use-anfitriones";
 import { Publicacion, type TextosPublicacion } from "@/features/feed/publicacion";
@@ -50,7 +50,7 @@ function Portada({ lugar, textos, anfitriones }: { lugar: Esquemas["LugarDetalle
           textos={{ anterior: comun.fotoAnterior, siguiente: comun.fotoSiguiente, posicion: (n, total) => interpolar(comun.fotoPosicion, { n, total }) }}
           vacio={
             <div aria-hidden className="flex size-full items-center justify-center bg-superficie text-tinta-suave">
-              <Mountain className="size-12" strokeWidth={1.25} />
+              <Icono nombre="altitud" className="size-12" strokeWidth={1.25} />
             </div>
           }
         />

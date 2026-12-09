@@ -7,7 +7,9 @@ import { cn } from "@/lib/utils";
  * Llevan detalles andinos donde suma: el anfitrión es un chullo y los lugares tienen cordillera.
  * Al activarse hacen un pequeño "pop" (respeta prefers-reduced-motion por la regla global).
  */
-export type NombreIcono = "inicio" | "explorar" | "lugares" | "mensajes" | "avisos" | "planes" | "anfitrion" | "crear" | "buscar" | "admin" | "perfil" | "sol" | "luna" | "auto" | "ajustes";
+export type NombreIcono = "inicio" | "explorar" | "lugares" | "mensajes" | "avisos" | "planes" | "anfitrion" | "crear" | "buscar" | "admin" | "perfil" | "sol" | "luna" | "auto" | "ajustes"
+  // De viaje: reemplazan a los genéricos donde el ícono cuenta algo de la salida.
+  | "fecha" | "nuevaSalida" | "altitud" | "duracion" | "nuevaFoto" | "grupo";
 
 type Dibujo = (lleno: boolean) => ReactNode;
 
@@ -107,6 +109,54 @@ const DIBUJOS: Record<NombreIcono, Dibujo> = {
     <>
       <path d="M4 7h3M11.5 7H20M4 12h8.5M17 12h3M4 17h2M10.5 17H20" />
       <path fill={relleno(lleno)} d={circulo(9.25, 7, 2.25) + circulo(14.75, 12, 2.25) + circulo(8.25, 17, 2.25)} />
+    </>
+  ),
+  // La hoja del calendario con el sol saliendo: el día de la salida.
+  fecha: (lleno) => (
+    <>
+      <path fill={relleno(lleno)} d="M6.25 5.25h11.5a2.5 2.5 0 0 1 2.5 2.5v10a2.5 2.5 0 0 1-2.5 2.5H6.25a2.5 2.5 0 0 1-2.5-2.5v-10a2.5 2.5 0 0 1 2.5-2.5Z" />
+      <path className={lleno ? "stroke-fondo" : undefined} d="M3.75 10h16.5M7.75 17.25h8.5M9.4 17.25a2.6 2.6 0 0 1 5.2 0M12 12.6v.4M8.75 13.9l.3.3M15.25 13.9l-.3.3" />
+      <path d="M8.5 3.5v3.25M15.5 3.5v3.25" />
+    </>
+  ),
+  // Calendario con un "+": armar una salida.
+  nuevaSalida: () => (
+    <>
+      <path d="M6.25 5.25h11.5a2.5 2.5 0 0 1 2.5 2.5v10a2.5 2.5 0 0 1-2.5 2.5H6.25a2.5 2.5 0 0 1-2.5-2.5v-10a2.5 2.5 0 0 1 2.5-2.5ZM3.75 10h16.5M8.5 3.5v3.25M15.5 3.5v3.25" />
+      <path d="M12 12.6v5M9.5 15.1h5" />
+    </>
+  ),
+  // Un apu nevado con el sol al lado: la altitud.
+  altitud: (lleno) => (
+    <>
+      <path fill={relleno(lleno)} d="M2.75 19.25 9 8.5l3.2 5.2 2.3-3.7 6.75 9.25Z" />
+      <path className={lleno ? "stroke-fondo" : undefined} d="m7.2 11.6.9.7.9-.8.9.8 1-.7" />
+      <path fill={relleno(lleno)} d={circulo(18, 5.25, 1.6)} />
+    </>
+  ),
+  // Un sol con reloj adentro: cuánto dura (de día).
+  duracion: () => (
+    <>
+      <path d={circulo(12, 12, 5.5)} />
+      <path d="M12 9.25V12l1.9 1.4" />
+      <path d="M12 3v1.5M12 19.5V21M3 12h1.5M19.5 12H21M5.64 5.64l1.06 1.06M17.3 17.3l1.06 1.06M5.64 18.36l1.06-1.06M17.3 6.7l1.06-1.06" />
+    </>
+  ),
+  // Un marco con cerro y sol, y un "+": subir fotos.
+  nuevaFoto: () => (
+    <>
+      <path d="M13 4.75H6.25a2.5 2.5 0 0 0-2.5 2.5v9.5a2.5 2.5 0 0 0 2.5 2.5h11.5a2.5 2.5 0 0 0 2.5-2.5V11" />
+      <path d="m4 16.4 4.25-4.4 3.75 3.75 2.25-2.25 5.6 5.3" />
+      <path d={circulo(9, 8.6, 1.35)} />
+      <path d="M18.25 2.75v6M15.25 5.75h6" />
+    </>
+  ),
+  // Dos personas: la que va y la que se suma.
+  grupo: (lleno) => (
+    <>
+      <path fill={relleno(lleno)} d={circulo(9.25, 8.5, 3.25)} />
+      <path fill={relleno(lleno)} d="M3.25 19.75c.5-3.6 3-5.75 6-5.75s5.5 2.15 6 5.75Z" />
+      <path d="M15 5.55a3.1 3.1 0 1 1 .9 5.95M17.4 14.2c1.95.5 3.2 2.4 3.5 5.3" />
     </>
   ),
   perfil: (lleno) => (

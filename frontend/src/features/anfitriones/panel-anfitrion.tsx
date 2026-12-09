@@ -1,12 +1,13 @@
 "use client";
 
 import Link from "next/link";
-import { ChevronRight, CalendarPlus, Grid3x3, ImagePlus, Inbox, LayoutList, UserRoundPen } from "lucide-react";
+import { ChevronRight, Grid3x3, Inbox, LayoutList, UserRoundPen } from "lucide-react";
 import type { ReactNode } from "react";
 import { useRuta } from "@/components/app/contexto";
 import { Protegido } from "@/components/app/protegido";
 import { botonVariantes } from "@/components/ui/boton";
 import { TituloPagina } from "@/components/ui/titulo-pagina";
+import { Icono } from "@/components/ui/iconos";
 import { useSolicitudesRecibidas } from "@/features/solicitudes/use-solicitudes";
 import type { Diccionario } from "@/i18n/diccionarios";
 import { interpolar } from "@/lib/formato";
@@ -46,11 +47,11 @@ function PanelVerificado({ textos }: { textos: Textos }) {
         accion={
           <div className="flex flex-wrap gap-2">
             <Link href={ruta("/anfitrion/publicaciones/nueva")} className={botonVariantes({ variante: "suave" })}>
-              <ImagePlus aria-hidden className="size-4" />
+              <Icono nombre="nuevaFoto" aria-hidden className="size-4" />
               {textos.panel.nuevaPublicacion}
             </Link>
             <Link href={ruta("/anfitrion/ofertas/nueva")} className={botonVariantes()}>
-              <CalendarPlus aria-hidden className="size-4" />
+              <Icono nombre="nuevaSalida" aria-hidden className="size-4" />
               {textos.panel.nuevaOferta}
             </Link>
           </div>

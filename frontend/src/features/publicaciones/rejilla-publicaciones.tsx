@@ -3,12 +3,13 @@
 import Link from "next/link";
 import { usePathname, useSearchParams } from "next/navigation";
 import { useCallback, useEffect, useRef, useState, type MouseEvent } from "react";
-import { Camera, ImagePlus, MapPin } from "lucide-react";
+import { Camera } from "lucide-react";
 import { toast } from "sonner";
 import { useComun, useRuta } from "@/components/app/contexto";
 import { Boton, botonVariantes } from "@/components/ui/boton";
 import { ErrorCarga, Esqueleto, VacioConIcono } from "@/components/ui/estados";
 import { FotoSuave } from "@/components/ui/foto-suave";
+import { Icono } from "@/components/ui/iconos";
 import type { Diccionario } from "@/i18n/diccionarios";
 import { mensajeDeError } from "@/lib/api/errores";
 import { interpolar } from "@/lib/formato";
@@ -202,7 +203,7 @@ function Mosaico({ publicacion: p, href, alAbrir, textos, prioridad }: { publica
         <span aria-hidden className="pointer-events-none absolute inset-0 hidden items-end bg-black/0 p-3 transition-colors duration-300 group-hover:bg-black/30 sm:flex">
           {p.lugar && (
             <span className="flex min-w-0 translate-y-1 items-center gap-1 text-sm font-semibold text-white opacity-0 transition-[opacity,translate] duration-300 ease-salida group-hover:translate-y-0 group-hover:opacity-100">
-              <MapPin className="size-4 shrink-0" strokeWidth={2.25} />
+              <Icono nombre="lugares" className="size-4 shrink-0" strokeWidth={2.25} />
               <span className="truncate">{p.lugar.nombre}</span>
             </span>
           )}
@@ -227,7 +228,7 @@ function SinPublicaciones({ esPropio, nombre, textos }: { esPropio: boolean; nom
   if (!esPropio) return <VacioConIcono icono={<Camera />} titulo={textos.vacio} texto={interpolar(textos.vacioAyuda, { nombre })} />;
   return (
     <VacioConIcono
-      icono={<ImagePlus />}
+      icono={<Icono nombre="nuevaFoto" />}
       titulo={textos.vacioPropio}
       texto={textos.vacioPropioAyuda}
       accion={

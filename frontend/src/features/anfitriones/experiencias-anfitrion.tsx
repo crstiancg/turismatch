@@ -2,11 +2,11 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { CalendarDays, CalendarPlus, UsersRound } from "lucide-react";
 import { useComun, useRuta } from "@/components/app/contexto";
 import { botonVariantes } from "@/components/ui/boton";
 import { ErrorCarga, VacioConIcono } from "@/components/ui/estados";
 import { Paginacion } from "@/components/ui/paginacion";
+import { Icono } from "@/components/ui/iconos";
 import { InsigniaMosaico, MosaicoSalida, RejillaMosaicos } from "@/features/ofertas/mosaico-salida";
 import { useBuscarOfertas } from "@/features/ofertas/use-ofertas";
 import type { Diccionario } from "@/i18n/diccionarios";
@@ -35,7 +35,7 @@ export function ExperienciasAnfitrion({ anfitrionId, esPropio, textos, textosTar
   if (ofertas.data.content.length === 0) {
     return esPropio ? (
       <VacioConIcono
-        icono={<CalendarPlus />}
+        icono={<Icono nombre="nuevaSalida" />}
         titulo={textos.sinExperienciasPropio}
         texto={textos.sinExperienciasPropioAyuda}
         accion={
@@ -45,7 +45,7 @@ export function ExperienciasAnfitrion({ anfitrionId, esPropio, textos, textosTar
         }
       />
     ) : (
-      <VacioConIcono icono={<CalendarDays />} titulo={textos.sinExperiencias} texto={textos.sinExperienciasAyuda} />
+      <VacioConIcono icono={<Icono nombre="fecha" />} titulo={textos.sinExperiencias} texto={textos.sinExperienciasAyuda} />
     );
   }
 
@@ -65,7 +65,7 @@ export function ExperienciasAnfitrion({ anfitrionId, esPropio, textos, textosTar
               zonaHoraria={o.lugar.zonaHoraria}
               detalle={cupos}
               apagada={o.cuposDisponibles === 0}
-              insignia={<InsigniaMosaico icono={<UsersRound aria-hidden />} corto={String(o.cuposDisponibles)} largo={cupos} tono={o.cuposDisponibles === 0 ? "acento" : "oscuro"} />}
+              insignia={<InsigniaMosaico icono={<Icono nombre="grupo" aria-hidden />} corto={String(o.cuposDisponibles)} largo={cupos} tono={o.cuposDisponibles === 0 ? "acento" : "oscuro"} />}
             />
           );
         })}

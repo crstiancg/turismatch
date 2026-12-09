@@ -1,9 +1,10 @@
 "use client";
 
 import { useEffect, useId, useRef, useState, type DragEvent } from "react";
-import { ImagePlus, Plus, X } from "lucide-react";
+import { Plus, X } from "lucide-react";
 import { toast } from "sonner";
 import { botonVariantes } from "@/components/ui/boton";
+import { Icono } from "@/components/ui/iconos";
 import type { Diccionario } from "@/i18n/diccionarios";
 import { interpolar } from "@/lib/formato";
 import { TIPOS_IMAGEN } from "@/lib/imagen";
@@ -114,7 +115,7 @@ export function ElegirFotos({ fotos, actual, setActual, agregar, quitar, hacerPo
             encima ? "border-lago-500 bg-lago-50 dark:bg-lago-500/10" : error ? "border-error" : "border-linea hover:border-tinta-suave",
           )}
         >
-          <ImagePlus aria-hidden className="size-14 text-tinta" strokeWidth={1.25} />
+          <Icono nombre="nuevaFoto" aria-hidden className="size-14 text-tinta" strokeWidth={1.25} />
           <span className="hidden text-xl font-semibold tracking-tight pointer-fine:block">{textos.arrastrar}</span>
           <span className={botonVariantes()}>{textos.elegir}</span>
         </label>

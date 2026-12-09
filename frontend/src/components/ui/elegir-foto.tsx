@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useId, useMemo } from "react";
-import { ImagePlus } from "lucide-react";
+import { Icono } from "@/components/ui/iconos";
 import { TIPOS_IMAGEN } from "@/lib/imagen";
 import { cn } from "@/lib/utils";
 
@@ -26,7 +26,7 @@ export function ElegirFoto({ etiqueta, ayuda, archivo, alElegir, error, camara }
           // eslint-disable-next-line @next/next/no-img-element -- vista previa local (blob:), no pasa por el optimizador
           <img src={vista} alt="" className="absolute inset-0 size-full object-cover" />
         ) : (
-          <ImagePlus aria-hidden className="size-8" strokeWidth={1.5} />
+          <Icono nombre="nuevaFoto" aria-hidden className="size-8" strokeWidth={1.5} />
         )}
         <span className={cn("relative z-10 rounded-full px-3 py-1 font-medium", vista ? "bg-fondo/85 text-tinta backdrop-blur" : "text-tinta")}>{etiqueta}</span>
         <input

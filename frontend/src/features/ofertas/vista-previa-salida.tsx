@@ -2,12 +2,12 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { MapPin, Mountain } from "lucide-react";
 import { useIdioma, useRuta } from "@/components/app/contexto";
 import { Marca } from "@/components/app/marca";
 import { Avatar } from "@/components/ui/avatar";
 import { botonVariantes } from "@/components/ui/boton";
 import { FotoSuave } from "@/components/ui/foto-suave";
+import { Icono } from "@/components/ui/iconos";
 import type { Diccionario } from "@/i18n/diccionarios";
 import type { Esquemas } from "@/lib/api/cliente";
 import { fechaHora } from "@/lib/formato";
@@ -42,7 +42,7 @@ export function VistaPreviaSalida({ oferta: o, textos }: { oferta: Esquemas["Ofe
             <div className="min-w-0">
               <p className="truncate font-semibold">{o.anfitrion.nombre}</p>
               <p className="flex items-center gap-1 text-sm text-tinta-suave">
-                <MapPin className="size-3.5" />
+                <Icono nombre="lugares" className="size-3.5" />
                 {o.lugar.nombre}, {o.lugar.ciudad}
               </p>
             </div>
@@ -51,7 +51,7 @@ export function VistaPreviaSalida({ oferta: o, textos }: { oferta: Esquemas["Ofe
             {foto ? (
               <FotoSuave src={foto} alt="" fill sizes="(min-width: 1024px) 34rem, (min-width: 640px) 36rem, 100vw" className="object-cover" />
             ) : (
-              <Mountain className="absolute inset-0 m-auto size-12 text-tinta-suave" strokeWidth={1.25} />
+              <Icono nombre="altitud" className="absolute inset-0 m-auto size-12 text-tinta-suave" strokeWidth={1.25} />
             )}
             <span className="absolute top-4 left-4 -rotate-3 rounded-xl bg-inti-500 px-3 py-1.5 text-sm font-extrabold text-chicha-950 shadow-[0_4px_0_rgb(22_9_38/0.3)]">
               {fechaHora(o.inicio, o.lugar.zonaHoraria, idioma)}

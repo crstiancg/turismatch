@@ -1,7 +1,7 @@
 "use client";
 
 import type { ReactNode } from "react";
-import { Bell, CalendarDays, MapPin, UsersRound } from "lucide-react";
+import { Bell } from "lucide-react";
 import { useIdioma } from "@/components/app/contexto";
 import { Avatar } from "@/components/ui/avatar";
 import { Icono, type NombreIcono } from "@/components/ui/iconos";
@@ -161,18 +161,18 @@ function PantallaVas({ oferta, textos }: { oferta?: Oferta; textos: Textos }) {
         {oferta && (
           <ul className="flex animate-aparecer flex-col gap-1.5 text-[0.625rem] [animation-delay:1000ms]">
             <li className="flex items-center gap-1.5">
-              <CalendarDays className="size-3.5 shrink-0 text-lago-500" strokeWidth={2.25} />
+              <Icono nombre="fecha" className="size-3.5 shrink-0 text-lago-500" strokeWidth={2.25} />
               <span className="truncate">{fechaHora(oferta.inicio, oferta.lugar.zonaHoraria, idioma)}</span>
             </li>
             <li className="flex items-center gap-1.5">
-              <MapPin className="size-3.5 shrink-0 text-lago-500" strokeWidth={2.25} />
+              <Icono nombre="lugares" className="size-3.5 shrink-0 text-lago-500" strokeWidth={2.25} />
               <span className="truncate">
                 <span className="text-tinta-suave">{textos.encuentro}:</span> {oferta.lugar.nombre}
               </span>
             </li>
             {van > 0 && (
               <li className="flex items-center gap-1.5">
-                <UsersRound className="size-3.5 shrink-0 text-lago-500" strokeWidth={2.25} />
+                <Icono nombre="grupo" className="size-3.5 shrink-0 text-lago-500" strokeWidth={2.25} />
                 {interpolar(textos.van, { n: van })}
               </li>
             )}

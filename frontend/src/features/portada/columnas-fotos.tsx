@@ -1,6 +1,6 @@
 import Image from "next/image";
-import { MapPin } from "lucide-react";
 import { Chakana } from "@/components/app/marca";
+import { Icono } from "@/components/ui/iconos";
 import { cn } from "@/lib/utils";
 import { FOTOS, type ClaveFoto } from "./fotos";
 import type { ClaveRegion } from "./regiones";
@@ -105,7 +105,7 @@ function FichaCollage({ ficha, fichas, regiones, fija = false, className }: { fi
     <div className={cn("relative overflow-hidden rounded-[1.75rem] bg-chicha-800", !fija && ficha.forma, className)}>
       <Image src={foto.imagen} alt="" placeholder="blur" sizes="(min-width: 1536px) 14vw, (min-width: 1024px) 18vw, 13rem" className="size-full object-cover" />
       <span className="absolute bottom-3 left-3 inline-flex items-center gap-1 rounded-full bg-white px-2.5 py-1 text-xs font-semibold text-chicha-950">
-        <MapPin className="size-3" strokeWidth={2.5} />
+        <Icono nombre="lugares" className="size-3" strokeWidth={2.5} />
         {regiones[ficha.region]}
       </span>
     </div>

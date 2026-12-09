@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { useIdioma } from "@/components/app/contexto";
-import { Selector } from "@/components/ui/campo";
+import { Desplegable } from "@/components/ui/desplegable";
 import { FOTOS, type ClaveFoto } from "@/features/portada/fotos";
 import type { Diccionario } from "@/i18n/diccionarios";
 import { REGIONES_PERU, paises } from "@/lib/origen";
@@ -75,21 +75,19 @@ export function PasoOrigen({ valor, alCambiar, error, textos }: { valor: Origen;
           <label htmlFor="pais" className="text-sm font-medium">
             {textos.pais}
           </label>
-          <Selector
+          <Desplegable
             id="pais"
-            value={valor.pais}
-            onChange={(e) => alCambiar({ ...valor, pais: e.target.value })}
+            valor={valor.pais}
+            alCambiar={(pais) => alCambiar({ ...valor, pais })}
+            opciones={paises(idioma).map((p) => ({ valor: p.codigo, etiqueta: p.nombre }))}
+            placeholder={textos.eligePais}
+            etiqueta={textos.pais}
+            buscar={textos.buscarPais}
+            sinResultados={textos.sinPaises}
             aria-invalid={error ? true : undefined}
             aria-describedby={error ? "origen-error" : undefined}
             className="min-h-14 text-lg"
-          >
-            <option value="">{textos.eligePais}</option>
-            {paises(idioma).map((p) => (
-              <option key={p.codigo} value={p.codigo}>
-                {p.nombre}
-              </option>
-            ))}
-          </Selector>
+          />
         </div>
       )}
       {error && (

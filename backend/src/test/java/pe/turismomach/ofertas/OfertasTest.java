@@ -80,6 +80,15 @@ class OfertasTest {
                 .andExpect(jsonPath("$.data.content[*].id", not(hasItem(id.toString()))));
         mvc.perform(get("/api/ofertas/mias").with(anfitrion.auth()))
                 .andExpect(jsonPath("$.data.content[*].id", hasItem(id.toString())));
+        // Por región (Taquile está en Puno) y por categoría (la salida es de cultura y comunidades).
+        mvc.perform(get("/api/ofertas").param("region", "puno").param("tamano", "50"))
+                .andExpect(jsonPath("$.data.content[*].id", hasItem(id.toString())));
+        mvc.perform(get("/api/ofertas").param("region", "cusco").param("tamano", "50"))
+                .andExpect(jsonPath("$.data.content[*].id", not(hasItem(id.toString()))));
+        mvc.perform(get("/api/ofertas").param("categoria", "comunidades").param("tamano", "50"))
+                .andExpect(jsonPath("$.data.content[*].id", hasItem(id.toString())));
+        mvc.perform(get("/api/ofertas").param("categoria", "playa").param("tamano", "50"))
+                .andExpect(jsonPath("$.data.content[*].id", not(hasItem(id.toString()))));
     }
 
     @Test

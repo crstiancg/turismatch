@@ -8,13 +8,13 @@ import { Avatar } from "@/components/ui/avatar";
 import { Boton } from "@/components/ui/boton";
 import { Entrada } from "@/components/ui/campo";
 import { ErrorCarga, Esqueleto, Vacio } from "@/components/ui/estados";
-import { FilaDesplazable } from "@/components/ui/fila-desplazable";
 import { FotoSuave } from "@/components/ui/foto-suave";
 import { Paginacion } from "@/components/ui/paginacion";
 import { COLORES_CATEGORIA } from "@/features/categorias/colores";
 import { IconoCategoria } from "@/features/categorias/icono-categoria";
-import { nombreCategoria, useCategorias, useCategoriasDe } from "@/features/categorias/use-categorias";
-import { REGIONES } from "@/features/portada/regiones";
+import { FiltroCategorias } from "@/features/categorias/filtro-categorias";
+import { useCategoriasDe } from "@/features/categorias/use-categorias";
+import { colorDeRegion } from "@/features/portada/regiones";
 import type { Diccionario } from "@/i18n/diccionarios";
 import type { Esquemas } from "@/lib/api/cliente";
 import { mensajeDeError } from "@/lib/api/errores";
@@ -74,7 +74,12 @@ export function BuscarAnfitriones({ textos }: { textos: Textos }) {
         <Search aria-hidden className="pointer-events-none absolute top-1/2 left-4 size-5 -translate-y-1/2 text-tinta-suave" />
         <Entrada id="buscar-anfitrion" type="search" value={texto} onChange={(e) => alEscribir(e.target.value)} placeholder={t.placeholder} autoComplete="off" className="min-h-12 rounded-full pl-12 text-base" />
       </form>
-      <FiltroCategorias elegida={categoria} alElegir={(c) => filtros.cambiar({ categoria: c ?? null, pagina: null })} textos={t} />
+      <FiltroCategorias
+        elegida={categoria}
+        alElegir={(c) => filtros.cambiar({ categoria: c ?? null, pagina: null })}
+        textos={{ etiqueta: t.porCategoria, todas: t.todos }}
+        className="-mx-4 mt-4 mb-10 px-4 sm:mx-0 sm:px-0"
+      />
 
       {busqueda.isPending ? (
         <ListaCargando />
@@ -103,40 +108,6 @@ export function BuscarAnfitriones({ textos }: { textos: Textos }) {
   );
 }
 
-/** «Todos» y una píldora por categoría, con su ícono y su color; la elegida se llena de su color. Desliza en el celular. */
-function FiltroCategorias({ elegida, alElegir, textos: t }: { elegida: string | undefined; alElegir: (c: string | undefined) => void; textos: Textos["buscar"] }) {
-  const idioma = useIdioma();
-  const comun = useComun();
-  const { data: categorias } = useCategorias();
-  const pildora = "inline-flex min-h-10 shrink-0 items-center gap-2 rounded-full px-4 text-sm font-semibold transition-[background-color,color,scale] duration-200 ease-resorte active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lago-500";
-  const apagada = "bg-black/[0.05] text-tinta hover:bg-black/10 dark:bg-white/[0.07] dark:hover:bg-white/[0.12]";
-  return (
-    <div className="-mx-4 mt-4 mb-10 sm:mx-0">
-      <FilaDesplazable etiqueta={t.porCategoria} textos={{ anterior: comun.verAnteriores, siguiente: comun.verMas }} className="gap-2 px-4 sm:px-0">
-        <li className="shrink-0">
-          <button type="button" aria-pressed={!elegida} onClick={() => alElegir(undefined)} className={cn(pildora, !elegida ? "bg-tinta text-fondo" : apagada)}>
-            {t.todos}
-          </button>
-        </li>
-        {(categorias ?? []).map((c) => {
-          const activa = elegida === c.codigo;
-          const color = COLORES_CATEGORIA[c.color];
-          return (
-            <li key={c.codigo} className="shrink-0">
-              <button type="button" aria-pressed={activa} onClick={() => alElegir(activa ? undefined : c.codigo)} className={cn(pildora, "pl-2", activa ? cn(color.fondo, color.tinta) : apagada)}>
-                <span aria-hidden className={cn("inline-flex size-7 items-center justify-center rounded-full", activa ? "bg-white/20" : cn(color.fondo, color.tinta))}>
-                  <IconoCategoria codigo={c.codigo} className="size-4" strokeWidth={2.25} />
-                </span>
-                {nombreCategoria(c, idioma)}
-              </button>
-            </li>
-          );
-        })}
-      </FilaDesplazable>
-    </div>
-  );
-}
-
 function Grupo({ titulo, ayuda, anfitriones, portadas, textos, desde = 0 }: { titulo?: string; ayuda?: string; anfitriones: Tarjeta[]; portadas: Record<string, Portada[]> | undefined; textos: Textos; desde?: number }) {
   return (
     <section>
@@ -157,8 +128,8 @@ function Grupo({ titulo, ayuda, anfitriones, portadas, textos, desde = 0 }: { ti
 
 /** Color de tejido de la región (el de la portada); las que la portada no presenta, en neutro. */
 function colorRegion(slug: string | null | undefined) {
-  const r = REGIONES.find((x) => x.slug === slug);
-  return r ? cn(r.fondo, r.tinta) : "bg-black/[0.06] text-tinta dark:bg-white/10";
+  const color = colorDeRegion(slug);
+  return color ? cn(color.fondo, color.tinta) : "bg-black/[0.06] text-tinta dark:bg-white/10";
 }
 
 /**
@@ -183,9 +154,10 @@ function FilaAnfitrion({ anfitrion: a, portadas, cargandoFotos, retraso, textos 
         <Link href={perfil} className="group flex min-w-0 flex-1 items-center gap-3 rounded-2xl focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-lago-500 lg:w-full lg:flex-none lg:gap-4">
           <Avatar nombre={a.nombre} fotoUrl={a.fotoUrl} tamano="ml" className="transition-transform duration-300 ease-resorte group-hover:scale-105" />
           <span className="flex min-w-0 flex-col gap-1.5">
-            <span className="flex min-w-0 items-center gap-1.5">
-              <span className="truncate text-[1.05rem] leading-tight font-bold group-hover:underline lg:line-clamp-2 lg:text-lg lg:whitespace-normal">{a.nombre}</span>
-              <MarcaVerificado etiqueta={textos.verificado} className="size-4 shrink-0" />
+            {/* En el celular el nombre se corta en una línea; en escritorio baja a dos y la marca sigue pegada a la última palabra. */}
+            <span className="flex min-w-0 items-center gap-1.5 lg:block">
+              <span className="truncate text-[1.05rem] leading-tight font-bold group-hover:underline lg:inline lg:text-lg lg:whitespace-normal">{a.nombre}</span>
+              <MarcaVerificado etiqueta={textos.verificado} className="size-4 shrink-0 lg:ml-1.5 lg:align-[-0.15em]" />
             </span>
             <span className="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-tinta-suave">
               {region && <span className={cn("rounded-full px-2.5 py-0.5 text-xs font-bold", colorRegion(a.region))}>{region}</span>}

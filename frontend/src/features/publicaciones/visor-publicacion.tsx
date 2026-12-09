@@ -7,9 +7,11 @@ import { toast } from "sonner";
 import { useComun, useIdioma, useRuta } from "@/components/app/contexto";
 import { Avatar } from "@/components/ui/avatar";
 import { Boton } from "@/components/ui/boton";
-import { AreaTexto, Selector } from "@/components/ui/campo";
+import { AreaTexto } from "@/components/ui/campo";
+import { Desplegable } from "@/components/ui/desplegable";
 import { MenuEmergente, OpcionMenu } from "@/components/ui/menu-emergente";
 import { Icono } from "@/components/ui/iconos";
+import { opcionesDeLugar } from "@/features/lugares/opciones-lugar";
 import { useLugaresDelMapa } from "@/features/lugares/use-lugares";
 import { BotonReportar } from "@/features/moderacion/boton-reportar";
 import type { Diccionario } from "@/i18n/diccionarios";
@@ -404,14 +406,16 @@ function FormularioEdicion({ publicacion, textos, alTerminar }: { publicacion: P
       <label htmlFor={`editar-lugar-${publicacion.id}`} className="text-sm font-medium">
         {textos.formulario.lugar}
       </label>
-      <Selector id={`editar-lugar-${publicacion.id}`} value={lugarId} onChange={(e) => setLugarId(e.target.value)}>
-        <option value="">{textos.formulario.sinLugar}</option>
-        {lugares.data?.map((l) => (
-          <option key={l.id} value={l.id}>
-            {l.nombre}
-          </option>
-        ))}
-      </Selector>
+      <Desplegable
+        id={`editar-lugar-${publicacion.id}`}
+        valor={lugarId}
+        alCambiar={setLugarId}
+        opciones={opcionesDeLugar(lugares.data, { vacio: textos.formulario.sinLugar })}
+        placeholder={textos.formulario.sinLugar}
+        etiqueta={textos.formulario.lugar}
+        buscar={textos.formulario.buscarLugar}
+        sinResultados={textos.formulario.sinLugares}
+      />
       <div className="mt-1 flex justify-end gap-2">
         <Boton variante="secundario" tamano="sm" onClick={alTerminar}>
           {comun.cancelar}

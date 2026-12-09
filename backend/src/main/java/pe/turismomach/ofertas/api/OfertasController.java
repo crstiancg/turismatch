@@ -42,8 +42,10 @@ public class OfertasController {
     private final OfertasService service;
 
     @GetMapping
-    @Operation(summary = "Próximas ofertas publicadas, por lugar, anfitrión, fechas o cercanía (público)")
+    @Operation(summary = "Próximas ofertas publicadas, por lugar, región, categoría, anfitrión, fechas o cercanía (público)")
     public ApiResponse<PageResponse<OfertaTarjeta>> buscar(@RequestParam(required = false) @Nullable String lugar,
+                                                          @RequestParam(required = false) @Nullable String region,
+                                                          @RequestParam(required = false) @Nullable String categoria,
                                                           @RequestParam(required = false) @Nullable UUID anfitrion,
                                                           @RequestParam(required = false) @Nullable Instant desde,
                                                           @RequestParam(required = false) @Nullable Instant hasta,
@@ -52,7 +54,7 @@ public class OfertasController {
                                                           @RequestParam(required = false) @Nullable Double radioKm,
                                                           @RequestParam(defaultValue = "0") int pagina,
                                                           @RequestParam(defaultValue = "20") int tamano) {
-        return ApiResponse.ok(service.buscar(new OfertasService.Busqueda(lugar, anfitrion, desde, hasta, lat, lng, radioKm), pagina, tamano));
+        return ApiResponse.ok(service.buscar(new OfertasService.Busqueda(lugar, region, categoria, anfitrion, desde, hasta, lat, lng, radioKm), pagina, tamano));
     }
 
     @GetMapping("/para-ti")

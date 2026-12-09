@@ -327,7 +327,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** Próximas ofertas publicadas, por lugar, anfitrión, fechas o cercanía (público) */
+        /** Próximas ofertas publicadas, por lugar, región, categoría, anfitrión, fechas o cercanía (público) */
         get: operations["buscar"];
         put?: never;
         /** Crear una oferta (queda en borrador) */
@@ -3217,6 +3217,8 @@ export interface operations {
         parameters: {
             query?: {
                 lugar?: string | null;
+                region?: string | null;
+                categoria?: string | null;
                 anfitrion?: string | null;
                 desde?: string | null;
                 hasta?: string | null;

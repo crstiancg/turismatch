@@ -7,8 +7,10 @@ import { useComun, useRuta } from "@/components/app/contexto";
 import { Protegido } from "@/components/app/protegido";
 import { Avatar } from "@/components/ui/avatar";
 import { Boton } from "@/components/ui/boton";
-import { AreaTexto, Campo, Selector, ariaCampo } from "@/components/ui/campo";
+import { AreaTexto, Campo, ariaCampo } from "@/components/ui/campo";
+import { Desplegable } from "@/components/ui/desplegable";
 import { TituloPagina } from "@/components/ui/titulo-pagina";
+import { opcionesDeLugar } from "@/features/lugares/opciones-lugar";
 import { useLugaresDelMapa } from "@/features/lugares/use-lugares";
 import type { Diccionario } from "@/i18n/diccionarios";
 import { mensajeDeError } from "@/lib/api/errores";
@@ -109,14 +111,17 @@ function Formulario({ textos }: { textos: Textos }) {
           />
         </Campo>
         <Campo id="publicacion-lugar" etiqueta={textos.lugar} ayuda={textos.lugarAyuda}>
-          <Selector {...ariaCampo("publicacion-lugar")} value={lugarId} onChange={(e) => setLugarId(e.target.value)} disabled={ocupado}>
-            <option value="">{textos.sinLugar}</option>
-            {lugares.data?.map((l) => (
-              <option key={l.id} value={l.id}>
-                {l.nombre}
-              </option>
-            ))}
-          </Selector>
+          <Desplegable
+            {...ariaCampo("publicacion-lugar")}
+            valor={lugarId}
+            alCambiar={setLugarId}
+            opciones={opcionesDeLugar(lugares.data, { vacio: textos.sinLugar })}
+            placeholder={textos.sinLugar}
+            etiqueta={textos.lugar}
+            buscar={textos.buscarLugar}
+            sinResultados={textos.sinLugares}
+            disabled={ocupado}
+          />
         </Campo>
         {error && (
           <p role="alert" className="rounded-2xl bg-error/10 px-4 py-3 text-sm text-error">

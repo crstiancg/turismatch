@@ -1,4 +1,4 @@
-import type { HTMLAttributes } from "react";
+import type { ComponentProps } from "react";
 import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "@/lib/utils";
 
@@ -15,6 +15,6 @@ const chipVariantes = cva("inline-flex items-center gap-1 rounded-full px-2.5 py
   defaultVariants: { tono: "neutro" },
 });
 
-export function Chip({ className, tono, ...props }: HTMLAttributes<HTMLSpanElement> & VariantProps<typeof chipVariantes>) {
+export function Chip({ className, tono, ...props }: ComponentProps<"span"> & VariantProps<typeof chipVariantes>) {
   return <span className={cn(chipVariantes({ tono }), className)} {...props} />;
 }

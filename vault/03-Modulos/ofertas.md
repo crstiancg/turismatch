@@ -27,7 +27,7 @@ Lo que un anfitrión verificado propone en un lugar: fecha y hora, duración, cu
 
 ## API (endpoints)
 Públicos:
-- `GET /api/ofertas?lugar(slug)&anfitrion(id)&desde&hasta&lat&lng&radioKm&pagina&tamano`: solo publicadas que no empezaron, por fecha. `anfitrion` lo usa la pestaña Experiencias del perfil.
+- `GET /api/ofertas?lugar(slug)&region(slug)&categoria&anfitrion(id)&desde&hasta&lat&lng&radioKm&pagina&tamano`: solo publicadas que no empezaron, por fecha. `anfitrion` lo usa la pestaña Experiencias del perfil.
 - `GET /api/ofertas/{id}`: publicadas y canceladas; un borrador solo lo ve su anfitrión
 
 Con sesión:
@@ -48,7 +48,7 @@ Anfitrión (`oferta:publicar`; solo las propias):
 
 ## Frontend
 - `features/ofertas/`:
-  - `explorar-ofertas.tsx` (`/ofertas`): lugar, fechas y "cerca de mí", con los filtros en la URL.
+  - `explorar-ofertas.tsx` (`/ofertas`): tres botones Cuándo · Dónde · Qué (`FiltrosSalidas` en `filtros-salidas.tsx`) que abren su panel (hoja desde abajo en el celular), con los filtros en la URL.
   - `vista-previa-salida.tsx`: lo que ve quien abre `/ofertas/[id]` sin cuenta (foto, título y la invitación a crear la cuenta o entrar, con `?volver=`).
   - `panel-unirse.tsx`: la columna de la decisión. Fecha como sticker amarillo y precio; **Quiénes van** (`quienes-van.tsx`, lógica en `asientos.ts` con tests): cada cupo es un círculo, con la foto de quien va y un anillo de color, sus acompañantes del mismo color y los libres punteados (hasta 7 y luego "+N"), más los nombres de pila; contador − / + de cuántos van; "Escríbele a {anfitrión}" con ideas para empezar el mensaje en una fila deslizable; "Quiero ir" y el total referencial si van varios. Si ya pidió, en vez del formulario ve "Pediste unirte" o "¡Vas!" (de `GET /api/solicitudes/oferta/{id}/grupo`, que se refresca al pedir).
   - `detalle-oferta.tsx` (`/ofertas/[id]`): en el celular el panel va después de los datos y antes de quién la arma y la descripción; en escritorio, fijo a la derecha (rejilla de dos filas con el panel ocupando ambas). Con las categorías bajo el título; cabecera como de publicación (anfitrión, verificado, lugar, valoración), carrusel de fotos y el panel "Quiero unirme" fijo a la derecha en escritorio; crea la solicitud de [[solicitudes]].
@@ -66,7 +66,7 @@ Anfitrión (`oferta:publicar`; solo las propias):
 - La propiedad se valida con el id de la sesión; una oferta ajena responde 404 (no 403), para no revelar que existe.
 - La cercanía usa `LugaresApi.idsCerca`: ofertas no lee las tablas de lugares.
 - El precio es **informativo** (sin cobro en el MVP) y solo en soles.
-- **«Para ti»** (`OfertaRepository.paraTi`, SQL nativo): 10 puntos si es de un anfitrión que sigue (`AnfitrionesApi.seguidosPor`; siempre quedan arriba), 3 puntos por cada categoría que coincide con los gustos de la persona, 2 si el lugar está en su región (`LugaresApi.idsEnRegion`), 1 si empieza en 14 días o menos; después por `inicio` e `id` (paginación estable). Las listas vacías se cambian por un valor que no coincide con nada (`""`, UUID cero), porque `in ()` no es SQL válido. El feed (`features/feed/use-feed.ts`) usa esta ruta o `/siguiendo` según la pestaña, con la clave `["feed", modo, "salidas"]`.
+- **«Para ti»** (`OfertaRepository.paraTi`, SQL nativo): primero todas las de anfitriones que sigue (`AnfitrionesApi.seguidosPor`; criterio de orden aparte, no puntos); luego 3 puntos por cada categoría que coincide con los gustos de la persona, 2 si el lugar está en su región (`LugaresApi.idsEnRegion`), 1 si empieza en 14 días o menos; después por `inicio` e `id` (paginación estable). Las listas vacías se cambian por un valor que no coincide con nada (`""`, UUID cero), porque `in ()` no es SQL válido. El feed (`features/feed/use-feed.ts`) usa esta ruta con la clave `["feed", "para-ti", "salidas"]`. `/siguiendo` existe pero el frontend no la usa (el inicio no tiene pestañas).
 - Matiz de Spring: con un cuerpo inválido, la validación (400) corre antes que `@PreAuthorize` (403).
 
 ## Pendientes
@@ -88,3 +88,8 @@ Anfitrión (`oferta:publicar`; solo las propias):
 - 2026-12-09: `OfertaResumen` lleva `fotoUrl` (la de la oferta o la del lugar), para la rejilla de salidas del perfil
 - 2026-12-09: `features/ofertas/mosaico-salida.tsx` (`RejillaMosaicos`, `MosaicoSalida`, `InsigniaMosaico`): la salida como foto cuadrada en rejilla de 3, compartida por el perfil de anfitrión y el perfil propio
 - 2026-12-09: «Para ti» sube las salidas de quienes sigues (+10) y nueva `/api/ofertas/siguiendo` — [[ADR-0019 Seguir y buscar anfitriones]]
+- 2026-12-09: «Para ti»: lo de quienes sigues pasa de +10 puntos a ir siempre primero (una salida ajena con muchos gustos se colaba)
+- 2026-12-09: Explorar sin formulario ni calendario: tira de días (`TiraDias`: Todas, Este finde, próximos 21 días), «Cerca de mí» + regiones con su color (`FiltroDonde`) y categorías (`FiltroCategorias`, compartido con anfitriones), en `features/ofertas/filtros-salidas.tsx`. URL: `?cuando=finde|AAAA-MM-DD&region=&categoria=`. Backend: filtros `region` y `categoria` en la búsqueda (test en `OfertasTest`). Fechas en `lib/dias.ts` (6 tests).
+- 2026-12-09: Los filtros de Explorar dejan de mostrarse todos de golpe: tres botones Cuándo · Dónde · Qué (`FiltrosSalidas`) con su panel (`MenuEmergente`, hoja en el celular) que muestran lo elegido; «Quitar filtros» al lado. Se quitaron `TiraDias`/`FiltroDonde`. Las pestañas «Salidas · Anfitriones» solo se ven en el celular (`PestanasBusqueda`, `lg:hidden`).
+- 2026-12-09: Formulario de salida rehecho en tres secciones (El plan · Cuándo y dónde se juntan · El grupo) sin controles nativos: lugar con `Desplegable` (fotos, buscador, por región; `features/lugares/opciones-lugar.ts`), fecha y hora con `ElegirFechaHora` (`components/app/`: calendario del mes + horas cada 30 min, valor `AAAA-MM-DDTHH:mm`), duración con `Desplegable`, cupos con `ElegirNumero` (− / +) y precio con «S/» y botón «Gratis».
+- 2026-12-09: Festejo al publicar (`gestionar-oferta.tsx`): la etiqueta salta a «Publicada», aparece un aviso grande (compartir salida / ver cómo la ven) y una lluvia de papelitos (`components/ui/festejo.tsx`, `lanzarFestejo`: Web Animations API, dos cañones desde las esquinas + estallido desde el aviso; nada con `prefers-reduced-motion`). Reemplaza al aviso corto «Salida publicada».

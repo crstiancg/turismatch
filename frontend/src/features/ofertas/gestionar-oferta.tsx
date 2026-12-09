@@ -1,9 +1,9 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { Trash2 } from "lucide-react";
+import { Trash2, X } from "lucide-react";
 import { toast } from "sonner";
 import { useComun, useIdioma, useRuta } from "@/components/app/contexto";
 import { Protegido } from "@/components/app/protegido";
@@ -11,14 +11,17 @@ import { Boton } from "@/components/ui/boton";
 import { AreaTexto, Campo } from "@/components/ui/campo";
 import { Chip } from "@/components/ui/chip";
 import { Dialogo } from "@/components/ui/dialogo";
+import { lanzarFestejo } from "@/components/ui/festejo";
 import { Cargando, ErrorCarga } from "@/components/ui/estados";
 import { Icono } from "@/components/ui/iconos";
 import type { Diccionario } from "@/i18n/diccionarios";
 import type { Esquemas } from "@/lib/api/cliente";
 import { mensajeDeError } from "@/lib/api/errores";
+import { compartirEnlace } from "@/lib/compartir";
 import { fechaHora, interpolar } from "@/lib/formato";
 import { MAXIMO_IMAGEN_BYTES, TIPOS_IMAGEN, reducirImagen } from "@/lib/imagen";
 import { useParametro } from "@/lib/use-parametro";
+import { cn } from "@/lib/utils";
 import { FormularioOferta } from "./formulario-oferta";
 import { useAccionesOferta, useOferta } from "./use-ofertas";
 
@@ -66,6 +69,38 @@ function Fotos({ oferta, textos }: { oferta: Esquemas["OfertaDetalle"]; textos: 
   );
 }
 
+/** El aviso grande después de publicar: ya está en Explorar, y lo siguiente es compartirla. */
+function Festejo({ oferta, textos, alCerrar }: { oferta: Esquemas["OfertaDetalle"]; textos: Textos["gestionar"]["festejo"]; alCerrar: () => void }) {
+  const ruta = useRuta();
+  const aviso = useRef<HTMLElement>(null);
+  const lanzado = useRef(false);
+  // Una sola vez al aparecer (el modo estricto de React corre los efectos dos veces en desarrollo).
+  useEffect(() => {
+    if (lanzado.current) return;
+    lanzado.current = true;
+    lanzarFestejo(aviso.current);
+  }, []);
+  const compartir = () =>
+    compartirEnlace({ url: `${window.location.origin}${ruta(`/ofertas/${oferta.id}`)}`, titulo: oferta.titulo, alCopiar: () => toast.success(textos.enlaceCopiado) });
+  return (
+    <section ref={aviso} role="status" className="relative animate-subir overflow-hidden rounded-3xl bg-violeta-500 p-6 text-white sm:p-8 dark:bg-inti-400 dark:text-chicha-950">
+      <button type="button" onClick={alCerrar} aria-label={textos.cerrar} className="absolute top-3 right-3 inline-flex size-10 items-center justify-center rounded-full hover:bg-white/15 dark:hover:bg-black/10">
+        <X aria-hidden className="size-5" />
+      </button>
+      <p className="pr-10 text-3xl font-bold tracking-tight text-balance sm:text-4xl">{textos.titulo}</p>
+      <p className="mt-2 max-w-prose text-pretty opacity-90">{textos.texto}</p>
+      <div className="mt-6 flex flex-wrap gap-2">
+        <Boton onClick={() => void compartir()} className="bg-white text-chicha-950 hover:bg-white/90 dark:bg-chicha-950 dark:text-white dark:hover:bg-chicha-950/90">
+          {textos.compartir}
+        </Boton>
+        <Link href={ruta(`/ofertas/${oferta.id}`)} className="inline-flex min-h-11 items-center rounded-full px-4 font-semibold underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-current">
+          {textos.ver}
+        </Link>
+      </div>
+    </section>
+  );
+}
+
 function Contenido({ textos }: { textos: Textos }) {
   const id = useParametro("id");
   const comun = useComun();
@@ -75,6 +110,9 @@ function Contenido({ textos }: { textos: Textos }) {
   const { publicar, cancelar } = useAccionesOferta();
   const [cancelando, setCancelando] = useState(false);
   const [motivo, setMotivo] = useState("");
+  // Recién publicada en esta visita: la etiqueta salta a "Publicada" y aparece el aviso con los papelitos.
+  const [recien, setRecien] = useState(false);
+  const publicada = oferta.data?.estado === "PUBLICADA";
 
   if (oferta.isPending) return <Cargando texto={comun.cargando} />;
   if (oferta.isError) return <ErrorCarga mensaje={mensajeDeError(oferta.error, comun.errorGenerico)} reintentar={() => oferta.refetch()} textoReintentar={comun.reintentar} />;
@@ -86,7 +124,9 @@ function Contenido({ textos }: { textos: Textos }) {
     <div className="mx-auto flex max-w-3xl flex-col gap-8">
       <header className="flex flex-col gap-3">
         <div className="flex flex-wrap items-center gap-2">
-          <Chip tono={o.estado === "PUBLICADA" ? "exito" : o.estado === "CANCELADA" ? "error" : "neutro"}>{g.estados[o.estado]}</Chip>
+          <Chip key={o.estado} tono={o.estado === "PUBLICADA" ? "exito" : o.estado === "CANCELADA" ? "error" : "neutro"} className={cn(recien && publicada && "animate-pop")}>
+            {g.estados[o.estado]}
+          </Chip>
           {o.finalizada && <Chip>{g.finalizada}</Chip>}
         </div>
         <h1 className="text-3xl font-semibold tracking-tight text-balance">{o.titulo}</h1>
@@ -95,7 +135,7 @@ function Contenido({ textos }: { textos: Textos }) {
         </p>
         <div className="flex flex-wrap gap-2">
           {o.estado === "BORRADOR" && (
-            <Boton cargando={publicar.isPending} onClick={() => publicar.mutate(o.id, { onSuccess: () => toast.success(g.publicada), onError: (e) => toast.error(mensajeDeError(e, comun.errorGenerico)) })}>
+            <Boton cargando={publicar.isPending} onClick={() => publicar.mutate(o.id, { onSuccess: () => setRecien(true), onError: (e) => toast.error(mensajeDeError(e, comun.errorGenerico)) })}>
               {g.publicar}
             </Boton>
           )}
@@ -115,6 +155,8 @@ function Contenido({ textos }: { textos: Textos }) {
         </div>
         {o.estado === "CANCELADA" && o.motivoCancelacion && <p className="text-sm text-error">{interpolar(g.motivoCancelacion, { motivo: o.motivoCancelacion })}</p>}
       </header>
+
+      {recien && publicada && <Festejo oferta={o} textos={g.festejo} alCerrar={() => setRecien(false)} />}
 
       {o.estado !== "CANCELADA" && <Fotos oferta={o} textos={g} />}
 

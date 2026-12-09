@@ -10,17 +10,20 @@ import { FotoAnfitrion } from "./foto-anfitrion";
 import { intercalar } from "./intercalar";
 import { Publicacion, PublicacionCargando, type TextosPublicacion } from "./publicacion";
 import { sinRepetir } from "./sin-repetir";
-import { type ModoFeed, useFeed, usePublicacionesDelFeed, useValoraciones } from "./use-feed";
+import { useFeed, usePublicacionesDelFeed, useValoraciones } from "./use-feed";
 import type { Diccionario } from "@/i18n/diccionarios";
 
 type Textos = Diccionario["feed"];
 
-/** Columna central: las salidas del modo elegido y, cada dos, una publicación de un anfitrión; con scroll infinito. */
-export function Feed({ modo, textos }: { modo: ModoFeed; textos: Textos }) {
+/**
+ * Columna central: las salidas "para ti" y, cada dos, una publicación de un anfitrión; con scroll infinito. Lo de
+ * quienes sigues sale primero en las dos listas (lo ordena el backend).
+ */
+export function Feed({ textos }: { textos: Textos }) {
   const comun = useComun();
   const ruta = useRuta();
-  const feed = useFeed(modo);
-  const fotos = usePublicacionesDelFeed(modo);
+  const feed = useFeed();
+  const fotos = usePublicacionesDelFeed();
   const ofertas = sinRepetir(feed.data?.pages.flatMap((p) => p.content) ?? []);
   const publicaciones = sinRepetir(fotos.data?.pages.flatMap((p) => p.content) ?? []);
   // Si fallan las publicaciones, el inicio sigue con las salidas: no se pierde todo por una parte.
@@ -57,19 +60,6 @@ export function Feed({ modo, textos }: { modo: ModoFeed; textos: Textos }) {
     );
   }
   if (feed.isError) return <ErrorCarga mensaje={comun.errorGenerico} reintentar={() => void feed.refetch()} textoReintentar={comun.reintentar} />;
-  if (elementos.length === 0 && modo === "siguiendo") {
-    return (
-      <Vacio
-        titulo={textos.siguiendo.vacio}
-        texto={textos.siguiendo.vacioAyuda}
-        accion={
-          <Link href={ruta("/anfitriones")} className={botonVariantes({ variante: "secundario" })}>
-            {textos.siguiendo.buscar}
-          </Link>
-        }
-      />
-    );
-  }
   if (elementos.length === 0) {
     return (
       <Vacio

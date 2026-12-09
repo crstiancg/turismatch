@@ -75,3 +75,5 @@ Que cada anfitrión tenga su propio perfil de fotos, como en Instagram: anuncios
 - 2026-12-09: salen en el inicio, una cada dos salidas (`/api/publicaciones/recientes`, `feed/foto-anfitrion.tsx`, `feed/intercalar.ts`); crear, editar y eliminar refrescan el inicio
 - 2026-12-09: el inicio usa `/para-ti` y `/siguiendo` (pestañas «Para ti · Siguiendo»); la clave de caché del inicio pasa a `["feed", …]` — [[ADR-0019 Seguir y buscar anfitriones]]
 - 2026-12-09: `GET /api/publicaciones/portadas` para mostrar el trabajo de cada anfitrión en `/anfitriones`
+- 2026-12-09: el inicio sin pestañas usa solo `/para-ti`; `/siguiendo` queda sin uso en el frontend
+- 2026-12-09: El lugar al publicar y al editar una publicación se elige con `Desplegable` (fotos, buscador, por región) en vez del `<select>` nativo.

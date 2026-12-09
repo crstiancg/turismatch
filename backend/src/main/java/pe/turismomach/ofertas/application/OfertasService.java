@@ -58,7 +58,7 @@ public class OfertasService {
     private final VistaOfertas vista;
     private final ApplicationEventPublisher eventos;
 
-    public record Busqueda(String lugar, UUID anfitrion, Instant desde, Instant hasta, Double lat, Double lng, Double radioKm) {}
+    public record Busqueda(String lugar, String region, String categoria, UUID anfitrion, Instant desde, Instant hasta, Double lat, Double lng, Double radioKm) {}
 
     // ───────────── Catálogo público ─────────────
 
@@ -73,6 +73,14 @@ public class OfertasService {
         if (b.lugar() != null && !b.lugar().isBlank()) {
             UUID lugarId = lugares.idPorSlug(b.lugar()).orElseThrow(() -> AppException.notFound("No encontramos ese lugar."));
             filtros.add((r, q, cb) -> cb.equal(r.get("lugarId"), lugarId));
+        }
+        if (b.region() != null && !b.region().isBlank()) {
+            List<UUID> deLaRegion = lugares.idsEnRegion(b.region());
+            if (deLaRegion.isEmpty()) return PageResponse.of(org.springframework.data.domain.Page.empty());
+            filtros.add((r, q, cb) -> r.get("lugarId").in(deLaRegion));
+        }
+        if (b.categoria() != null && !b.categoria().isBlank()) {
+            filtros.add((r, q, cb) -> cb.isMember(b.categoria(), r.<java.util.Collection<String>>get("categorias")));
         }
         if (b.anfitrion() != null) filtros.add((r, q, cb) -> cb.equal(r.get("anfitrionId"), b.anfitrion()));
         if ((b.lat() == null) != (b.lng() == null)) throw AppException.badRequest("Para buscar cerca envía latitud y longitud.");

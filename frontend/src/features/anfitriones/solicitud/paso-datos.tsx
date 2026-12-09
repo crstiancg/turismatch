@@ -2,7 +2,8 @@
 
 import { LockKeyhole } from "lucide-react";
 import { TituloPaso } from "@/components/app/marco-pasos";
-import { Campo, Entrada, Selector, ariaCampo } from "@/components/ui/campo";
+import { Campo, Entrada, ariaCampo } from "@/components/ui/campo";
+import { Desplegable } from "@/components/ui/desplegable";
 import type { Diccionario } from "@/i18n/diccionarios";
 import { interpolar } from "@/lib/formato";
 import { REGIONES_PERU } from "@/lib/origen";
@@ -83,14 +84,17 @@ export function PasoDatos({
             <Entrada {...ariaCampo("celular", errores.celular)} type="tel" inputMode="tel" autoComplete="tel" placeholder="+51 987 654 321" maxLength={18} value={valor.celular} onChange={(e) => poner("celular", soloCelular(e.target.value))} onBlur={() => alSalir("celular")} className={CONTROL_GRANDE} />
           </Campo>
           <Campo id="region" etiqueta={textos.region} error={errores.region}>
-            <Selector {...ariaCampo("region", errores.region)} value={valor.region} onChange={(e) => poner("region", e.target.value)} onBlur={() => alSalir("region")} className={CONTROL_GRANDE}>
-              <option value="">{textos.eligeRegion}</option>
-              {REGIONES_PERU.map((r) => (
-                <option key={r.slug} value={r.slug}>
-                  {r.nombre}
-                </option>
-              ))}
-            </Selector>
+            <Desplegable
+              {...ariaCampo("region", errores.region)}
+              valor={valor.region}
+              alCambiar={(region) => poner("region", region)}
+              opciones={REGIONES_PERU.map((r) => ({ valor: r.slug, etiqueta: r.nombre }))}
+              placeholder={textos.eligeRegion}
+              etiqueta={textos.region}
+              buscar={textos.buscarRegion}
+              sinResultados={textos.sinRegiones}
+              className={CONTROL_GRANDE}
+            />
           </Campo>
           <Campo id="ciudad" etiqueta={textos.ciudad} error={errores.ciudad}>
             <Entrada {...ariaCampo("ciudad", errores.ciudad)} autoComplete="address-level2" maxLength={80} value={valor.ciudad} onChange={(e) => poner("ciudad", soloNombre(e.target.value))} onBlur={() => alSalir("ciudad")} className={CONTROL_GRANDE} />

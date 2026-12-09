@@ -5,7 +5,7 @@ import { api, type Esquemas } from "@/lib/api/cliente";
 import { datos } from "@/lib/api/errores";
 import { formulario } from "@/lib/api/multipart";
 
-export type FiltroOfertas = { lugar?: string; anfitrion?: string; desde?: string; hasta?: string; cerca?: { lat: number; lng: number }; pagina: number; tamano?: number };
+export type FiltroOfertas = { lugar?: string; region?: string; categoria?: string; anfitrion?: string; desde?: string; hasta?: string; cerca?: { lat: number; lng: number }; pagina: number; tamano?: number };
 
 export const clavesOfertas = {
   busqueda: (f: FiltroOfertas) => ["publico", "ofertas", "busqueda", f] as const,
@@ -24,6 +24,8 @@ export function useBuscarOfertas(f: FiltroOfertas) {
           params: {
             query: {
               lugar: f.lugar,
+              region: f.region,
+              categoria: f.categoria,
               anfitrion: f.anfitrion,
               desde: f.desde,
               hasta: f.hasta,

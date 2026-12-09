@@ -1,6 +1,6 @@
 import { Suspense } from "react";
 import { BienvenidaCompacta, ColumnaLateral } from "@/features/feed/columna-lateral";
-import { FeedConPestanas } from "@/features/feed/feed-con-pestanas";
+import { Feed } from "@/features/feed/feed";
 import { HistoriasLugares } from "@/features/feed/historias-lugares";
 import { PublicacionCargando } from "@/features/feed/publicacion";
 import { obtenerDiccionario } from "@/i18n/diccionarios";
@@ -19,7 +19,7 @@ export default async function Inicio() {
           <BienvenidaCompacta textos={t.feed.lateral} />
         </Suspense>
         <Suspense fallback={<PublicacionCargando />}>
-          <FeedConPestanas textos={t.feed} />
+          <Feed textos={t.feed} />
         </Suspense>
       </main>
       <aside className="hidden lg:block">

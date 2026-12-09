@@ -42,16 +42,6 @@
       "verPerfil": "See more from {nombre}",
       "fotoDe": "Photo by {nombre}",
       "fotoDeEn": "Photo by {nombre} at {lugar}"
-    },
-    "pestanas": {
-      "etiqueta": "What to see on home",
-      "paraTi": "For you",
-      "siguiendo": "Following"
-    },
-    "siguiendo": {
-      "vacio": "People you follow show up here",
-      "vacioAyuda": "Follow hosts and their outings and photos will come first.",
-      "buscar": "Find hosts"
     }
   },
   "comun": {
@@ -303,16 +293,25 @@
     "explorar": {
       "titulo": "Explore",
       "subtitulo": "Upcoming outings: join on your own, with a friend or with your group.",
-      "lugar": "Place",
-      "todosLosLugares": "All places",
-      "desde": "From",
-      "hasta": "To",
       "cercaDeMi": "Near me",
       "sinOfertas": "No outings scheduled yet",
       "sinOfertasAyuda": "Meanwhile, browse the places and who usually goes.",
       "sinResultados": "No outings match those filters",
-      "sinResultadosAyuda": "Try other dates or another place.",
-      "limpiar": "Clear filters"
+      "sinResultadosAyuda": "Try another day, region or category.",
+      "limpiar": "Clear filters",
+      "cuando": "When",
+      "donde": "Where",
+      "que": "What",
+      "esteFinde": "This weekend",
+      "hoy": "Today",
+      "resultados": "{n} outings",
+      "unResultado": "1 outing",
+      "manana": "Tomorrow",
+      "cualquierDia": "Any day",
+      "otroDia": "Pick a day",
+      "todoElPeru": "All of Peru",
+      "regiones": "Regions",
+      "todoTipo": "Anything"
     },
     "detalle": {
       "cuando": "When",
@@ -399,7 +398,7 @@
       "dias": "{n} days",
       "cupos": "Spots",
       "cuposAyuda": "How many people can join (up to 50).",
-      "precio": "Cost per person (S/)",
+      "precio": "Cost per person",
       "precioAyuda": "What it costs to go: fares, tickets, food. 0 if it's free. Sorted out with you.",
       "puntoEncuentro": "Meeting point",
       "puntoEncuentroAyuda": "An easy place to find: “Puno port, dock 3”.",
@@ -419,6 +418,20 @@
         "puntoEncuentro": "Add the meeting point.",
         "idiomas": "Choose at least one language.",
         "categorias": "Pick 1 to 3 categories."
+      },
+      "buscarLugar": "Search a place or region",
+      "sinLugares": "No places with that name.",
+      "eligeFecha": "Pick the day and time",
+      "hora": "Time",
+      "mesAnterior": "Previous month",
+      "mesSiguiente": "Next month",
+      "menosCupos": "One spot less",
+      "masCupos": "One spot more",
+      "gratis": "Free",
+      "secciones": {
+        "plan": "The plan",
+        "cuando": "When and where you meet",
+        "grupo": "The group"
       }
     },
     "mias": {
@@ -437,7 +450,6 @@
       "finalizada": "Past",
       "reservados": "{n} of {total} spots booked",
       "publicar": "Publish",
-      "publicada": "Outing published. It now shows up in Explore.",
       "cancelar": "Cancel outing",
       "cancelarTitulo": "Cancel this outing?",
       "cancelarAviso": "It will no longer be shown to others.",
@@ -454,7 +466,15 @@
       "agregarFoto": "Add photo",
       "quitarFoto": "Remove photo",
       "fotoMuyGrande": "The photo can't be larger than 8 MB.",
-      "editar": "Outing details"
+      "editar": "Outing details",
+      "festejo": {
+        "titulo": "Your outing is live!",
+        "texto": "It now shows in Explore and in the feed of people who like this. Share it so others join sooner.",
+        "compartir": "Share outing",
+        "ver": "See it as others do",
+        "enlaceCopiado": "Link copied. Paste it on WhatsApp or anywhere.",
+        "cerrar": "Close"
+      }
     }
   },
   "anfitriones": {
@@ -562,7 +582,9 @@
         "ficha": "Your details",
         "privado": "Only our team sees this",
         "edad": "{n} years old",
-        "sinDato": "—"
+        "sinDato": "—",
+        "buscarRegion": "Search your region",
+        "sinRegiones": "We couldn't find that region."
       },
       "salidas": {
         "titulo": "What outings do you put together?",
@@ -736,7 +758,9 @@
       "maximo": "You can upload up to {max} photos per post.",
       "noEsFoto": "{nombre} isn't a JPG, PNG or WebP photo.",
       "muyPesada": "{nombre} is larger than 8 MB.",
-      "demasiadoPeso": "The photos are too large together. Remove some or share them in two posts."
+      "demasiadoPeso": "The photos are too large together. Remove some or share them in two posts.",
+      "buscarLugar": "Search a place or region",
+      "sinLugares": "No places with that name."
     }
   },
   "solicitudes": {
@@ -1532,7 +1556,9 @@
       "pais": "Your country",
       "eligePais": "Choose your country",
       "faltaRegion": "Choose your region.",
-      "faltaPais": "Choose your country."
+      "faltaPais": "Choose your country.",
+      "buscarPais": "Search your country",
+      "sinPaises": "We couldn't find that country."
     },
     "gustos": {
       "titulo": "What do you like to do?",

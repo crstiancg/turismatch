@@ -1,3 +1,4 @@
+import { ChevronDown } from "lucide-react";
 import type { InputHTMLAttributes, ReactNode, SelectHTMLAttributes, TextareaHTMLAttributes } from "react";
 import { cn } from "@/lib/utils";
 
@@ -42,6 +43,15 @@ export function AreaTexto({ className, ...props }: TextareaHTMLAttributes<HTMLTe
   return <textarea className={cn(control, "min-h-28 resize-y", className)} {...props} />;
 }
 
+/**
+ * El `<select>` nativo, con flecha propia en vez de la del navegador. Para formularios de la gente, mejor
+ * {@link Desplegable} (fotos, grupos, buscador); este queda para listas cortas del panel.
+ */
 export function Selector({ className, ...props }: SelectHTMLAttributes<HTMLSelectElement>) {
-  return <select className={cn(control, "min-h-11 appearance-auto", className)} {...props} />;
+  return (
+    <span className="relative block">
+      <select className={cn(control, "min-h-11 cursor-pointer appearance-none pr-10", className)} {...props} />
+      <ChevronDown aria-hidden className="pointer-events-none absolute top-1/2 right-3 size-5 -translate-y-1/2 text-tinta-suave" />
+    </span>
+  );
 }

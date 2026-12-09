@@ -19,15 +19,16 @@ public interface OfertaRepository extends JpaRepository<Oferta, UUID>, JpaSpecif
 
     /**
      * Próximas salidas publicadas ordenadas para una persona. Puntaje:
-     * 10 si es de un anfitrión que sigue (así salen siempre arriba), 3 por cada categoría de la salida que le gusta,
-     * 2 si el lugar está en su región y 1 si es pronto (antes de {@code pronto}).
-     * A igual puntaje, la más cercana en fecha. Las listas nunca van vacías.
+     * primero todas las de anfitriones que sigue; luego, dentro de cada grupo, 3 por cada categoría de la salida que le
+     * gusta, 2 si el lugar está en su región y 1 si es pronto (antes de {@code pronto}). A igual puntaje, la más cercana
+     * en fecha. Seguir va aparte y no como puntos: una salida ajena que coincide mucho con sus gustos nunca debe pasar a
+     * una de alguien que sigue. Las listas nunca van vacías.
      */
     @Query(value = """
             select o.* from oferta o
             where o.estado = 'PUBLICADA' and o.inicio > :ahora
-            order by case when o.anfitrion_id in (:seguidos) then 10 else 0 end
-                     + 3 * (select count(*) from oferta_categoria oc where oc.oferta_id = o.id and oc.categoria in (:intereses))
+            order by case when o.anfitrion_id in (:seguidos) then 0 else 1 end,
+                     3 * (select count(*) from oferta_categoria oc where oc.oferta_id = o.id and oc.categoria in (:intereses))
                      + case when o.lugar_id in (:lugaresCerca) then 2 else 0 end
                      + case when o.inicio < :pronto then 1 else 0 end desc,
                      o.inicio, o.id""",

@@ -1,17 +1,23 @@
 "use client";
 
+import { useMemo, type ReactNode } from "react";
 import { useRouter } from "next/navigation";
 import { Controller, useForm, useWatch } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { toast } from "sonner";
 import { z } from "zod";
 import { useComun, useRuta } from "@/components/app/contexto";
+import { ElegirFechaHora } from "@/components/app/elegir-fecha-hora";
 import { ElegirIdiomas } from "@/components/app/elegir-idiomas";
 import { Boton } from "@/components/ui/boton";
-import { AreaTexto, Campo, Entrada, Selector, ariaCampo } from "@/components/ui/campo";
+import { AreaTexto, Campo, Entrada, ariaCampo } from "@/components/ui/campo";
+import { Desplegable, type OpcionDesplegable } from "@/components/ui/desplegable";
+import { ElegirNumero } from "@/components/ui/elegir-numero";
 import { SelectorCategorias } from "@/features/categorias/selector-categorias";
+import { opcionesDeLugar } from "@/features/lugares/opciones-lugar";
 import { useLugar, useLugaresDelMapa } from "@/features/lugares/use-lugares";
 import type { Diccionario } from "@/i18n/diccionarios";
+import { cn } from "@/lib/utils";
 import type { Esquemas } from "@/lib/api/cliente";
 import { duracion, interpolar, localAUtc, utcALocal } from "@/lib/formato";
 import { mostrarErrorDeEnvio } from "@/lib/formularios";
@@ -68,6 +74,12 @@ export function FormularioOferta({ oferta, textos }: { oferta?: Esquemas["Oferta
   const lugar = useLugar(slug);
   const zona = slug ? lugar.data?.zonaHoraria : undefined;
 
+  const opcionesLugar = useMemo(() => opcionesDeLugar(lugares.data, { clave: "slug" }), [lugares.data]);
+  const opcionesDuracion: OpcionDesplegable[] = DURACIONES.map((d) => ({
+    valor: String(d),
+    etiqueta: d >= 1440 ? interpolar(d === 1440 ? textos.unDia : textos.dias, { n: d / 1440 }) : duracion(d),
+  }));
+
   const enviar = form.handleSubmit((v) => {
     if (!lugar.data) return;
     const body: Esquemas["GuardarOfertaRequest"] = {
@@ -96,72 +108,147 @@ export function FormularioOferta({ oferta, textos }: { oferta?: Esquemas["Oferta
   });
 
   return (
-    <form onSubmit={enviar} noValidate className="flex flex-col gap-6">
-      <Campo id="lugar" etiqueta={textos.lugar} error={errors.lugarSlug?.message} ayuda={textos.lugarAyuda}>
-        <Selector {...ariaCampo("lugar", errors.lugarSlug?.message)} {...form.register("lugarSlug")} disabled={Boolean(oferta)}>
-          <option value="">{textos.eligeLugar}</option>
-          {(lugares.data ?? []).map((l) => (
-            <option key={l.id} value={l.slug}>
-              {l.nombre} · {l.ciudad}
-            </option>
-          ))}
-        </Selector>
-      </Campo>
-      <Campo id="titulo" etiqueta={textos.titulo} error={errors.titulo?.message} ayuda={textos.tituloAyuda}>
-        <Entrada maxLength={120} {...ariaCampo("titulo", errors.titulo?.message)} {...form.register("titulo")} />
-      </Campo>
-      <Campo id="descripcion" etiqueta={textos.descripcion} error={errors.descripcion?.message} ayuda={textos.descripcionAyuda}>
-        <AreaTexto maxLength={5000} className="min-h-40" {...ariaCampo("descripcion", errors.descripcion?.message)} {...form.register("descripcion")} />
-      </Campo>
-      <div className="grid gap-6 sm:grid-cols-2">
-        <Campo id="inicio" etiqueta={textos.inicio} error={errors.inicio?.message} ayuda={zona ? interpolar(textos.inicioAyuda, { zona }) : textos.inicioSinLugar}>
-          <Entrada type="datetime-local" disabled={!zona} {...ariaCampo("inicio", errors.inicio?.message)} {...form.register("inicio")} />
-        </Campo>
-        <Campo id="duracion" etiqueta={textos.duracion} error={errors.duracionMin?.message}>
-          <Selector {...ariaCampo("duracion", errors.duracionMin?.message)} {...form.register("duracionMin")}>
-            {DURACIONES.map((d) => (
-              <option key={d} value={d}>
-                {d >= 1440 ? interpolar(d === 1440 ? textos.unDia : textos.dias, { n: d / 1440 }) : duracion(d)}
-              </option>
-            ))}
-          </Selector>
-        </Campo>
-        <Campo id="cupos" etiqueta={textos.cupos} error={errors.cuposTotales?.message} ayuda={textos.cuposAyuda}>
-          <Entrada type="number" inputMode="numeric" min={1} max={50} {...ariaCampo("cupos", errors.cuposTotales?.message)} {...form.register("cuposTotales")} />
-        </Campo>
-        <Campo id="precio" etiqueta={textos.precio} error={errors.precioPen?.message} ayuda={textos.precioAyuda}>
-          <Entrada type="number" inputMode="decimal" min={0} step="0.5" {...ariaCampo("precio", errors.precioPen?.message)} {...form.register("precioPen")} />
-        </Campo>
-      </div>
-      <Campo id="punto" etiqueta={textos.puntoEncuentro} error={errors.puntoEncuentro?.message} ayuda={textos.puntoEncuentroAyuda}>
-        <Entrada maxLength={300} {...ariaCampo("punto", errors.puntoEncuentro?.message)} {...form.register("puntoEncuentro")} />
-      </Campo>
-      <Controller
-        control={form.control}
-        name="idiomas"
-        render={({ field, fieldState }) => <ElegirIdiomas leyenda={textos.idiomas} valor={field.value} alCambiar={field.onChange} error={fieldState.error?.message} />}
-      />
-      <Controller
-        control={form.control}
-        name="categorias"
-        render={({ field, fieldState }) => (
-          <fieldset>
-            <legend className="text-sm font-medium">{textos.categorias}</legend>
-            <p id="categorias-ayuda" className="mt-1 mb-3 text-sm text-tinta-suave">
-              {textos.categoriasAyuda}
-            </p>
-            <SelectorCategorias valor={field.value} alCambiar={field.onChange} maximo={3} etiqueta={textos.categorias} descritoPor="categorias-ayuda" />
-            {fieldState.error?.message && (
-              <p role="alert" className="mt-2 text-sm text-error">
-                {fieldState.error.message}
-              </p>
+    <form onSubmit={enviar} noValidate className="flex flex-col gap-12">
+      <Seccion titulo={textos.secciones.plan}>
+        <Campo id="lugar" etiqueta={textos.lugar} error={errors.lugarSlug?.message} ayuda={textos.lugarAyuda}>
+          <Controller
+            control={form.control}
+            name="lugarSlug"
+            render={({ field }) => (
+              <Desplegable
+                {...ariaCampo("lugar", errors.lugarSlug?.message)}
+                valor={field.value}
+                alCambiar={field.onChange}
+                opciones={opcionesLugar}
+                placeholder={textos.eligeLugar}
+                etiqueta={textos.lugar}
+                buscar={textos.buscarLugar}
+                sinResultados={textos.sinLugares}
+                disabled={Boolean(oferta)}
+                anchoPanel="w-[28rem]"
+              />
             )}
-          </fieldset>
-        )}
-      />
+          />
+        </Campo>
+        <Campo id="titulo" etiqueta={textos.titulo} error={errors.titulo?.message} ayuda={textos.tituloAyuda}>
+          <Entrada maxLength={120} {...ariaCampo("titulo", errors.titulo?.message)} {...form.register("titulo")} />
+        </Campo>
+        <Campo id="descripcion" etiqueta={textos.descripcion} error={errors.descripcion?.message} ayuda={textos.descripcionAyuda}>
+          <AreaTexto maxLength={5000} className="min-h-40" {...ariaCampo("descripcion", errors.descripcion?.message)} {...form.register("descripcion")} />
+        </Campo>
+        <Controller
+          control={form.control}
+          name="categorias"
+          render={({ field, fieldState }) => (
+            <fieldset>
+              <legend className="text-sm font-medium">{textos.categorias}</legend>
+              <p id="categorias-ayuda" className="mt-1 mb-3 text-sm text-tinta-suave">
+                {textos.categoriasAyuda}
+              </p>
+              <SelectorCategorias valor={field.value} alCambiar={field.onChange} maximo={3} etiqueta={textos.categorias} descritoPor="categorias-ayuda" />
+              {fieldState.error?.message && (
+                <p role="alert" className="mt-2 text-sm text-error">
+                  {fieldState.error.message}
+                </p>
+              )}
+            </fieldset>
+          )}
+        />
+      </Seccion>
+
+      <Seccion titulo={textos.secciones.cuando}>
+        <div className="grid gap-6 sm:grid-cols-[1fr_14rem]">
+          <Campo id="inicio" etiqueta={textos.inicio} error={errors.inicio?.message} ayuda={zona ? interpolar(textos.inicioAyuda, { zona }) : textos.inicioSinLugar}>
+            <Controller
+              control={form.control}
+              name="inicio"
+              render={({ field }) => (
+                <ElegirFechaHora
+                  {...ariaCampo("inicio", errors.inicio?.message)}
+                  valor={field.value}
+                  alCambiar={field.onChange}
+                  disabled={!zona}
+                  textos={{ placeholder: textos.eligeFecha, hora: textos.hora, mesAnterior: textos.mesAnterior, mesSiguiente: textos.mesSiguiente }}
+                />
+              )}
+            />
+          </Campo>
+          <Campo id="duracion" etiqueta={textos.duracion} error={errors.duracionMin?.message}>
+            <Controller
+              control={form.control}
+              name="duracionMin"
+              render={({ field }) => (
+                <Desplegable {...ariaCampo("duracion", errors.duracionMin?.message)} valor={field.value} alCambiar={field.onChange} opciones={opcionesDuracion} placeholder={textos.duracion} etiqueta={textos.duracion} anchoPanel="w-56" />
+              )}
+            />
+          </Campo>
+        </div>
+        <Campo id="punto" etiqueta={textos.puntoEncuentro} error={errors.puntoEncuentro?.message} ayuda={textos.puntoEncuentroAyuda}>
+          <Entrada maxLength={300} {...ariaCampo("punto", errors.puntoEncuentro?.message)} {...form.register("puntoEncuentro")} />
+        </Campo>
+      </Seccion>
+
+      <Seccion titulo={textos.secciones.grupo}>
+        <div className="grid gap-6 sm:grid-cols-2">
+          <Campo id="cupos" etiqueta={textos.cupos} error={errors.cuposTotales?.message} ayuda={textos.cuposAyuda}>
+            <Controller
+              control={form.control}
+              name="cuposTotales"
+              render={({ field }) => (
+                <ElegirNumero {...ariaCampo("cupos", errors.cuposTotales?.message)} valor={field.value} alCambiar={field.onChange} min={1} max={50} menos={textos.menosCupos} mas={textos.masCupos} />
+              )}
+            />
+          </Campo>
+          <Campo id="precio" etiqueta={textos.precio} error={errors.precioPen?.message} ayuda={textos.precioAyuda}>
+            <Controller
+              control={form.control}
+              name="precioPen"
+              render={({ field }) => {
+                const gratis = Number(field.value) === 0;
+                return (
+                  <div className="flex items-center gap-2">
+                    <div className="relative flex-1">
+                      <span aria-hidden className="pointer-events-none absolute top-1/2 left-3.5 -translate-y-1/2 font-semibold text-tinta-suave">
+                        S/
+                      </span>
+                      <Entrada type="number" inputMode="decimal" min={0} step="0.5" className="pl-10 [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none" {...ariaCampo("precio", errors.precioPen?.message)} {...field} />
+                    </div>
+                    <button
+                      type="button"
+                      aria-pressed={gratis}
+                      onClick={() => field.onChange("0")}
+                      className={cn(
+                        "inline-flex min-h-11 shrink-0 items-center rounded-full px-4 text-sm font-bold transition-colors focus-visible:outline-2 focus-visible:outline-lago-500",
+                        gratis ? "bg-violeta-500 text-white dark:bg-inti-400 dark:text-chicha-950" : "bg-superficie hover:bg-chicha-100 dark:hover:bg-white/10",
+                      )}
+                    >
+                      {textos.gratis}
+                    </button>
+                  </div>
+                );
+              }}
+            />
+          </Campo>
+        </div>
+        <Controller
+          control={form.control}
+          name="idiomas"
+          render={({ field, fieldState }) => <ElegirIdiomas leyenda={textos.idiomas} valor={field.value} alCambiar={field.onChange} error={fieldState.error?.message} />}
+        />
+      </Seccion>
+
       <Boton type="submit" tamano="lg" className="self-start" cargando={guardar.isPending} disabled={Boolean(slug) && !lugar.data}>
         {oferta ? comun.guardarCambios : textos.crear}
       </Boton>
     </form>
+  );
+}
+
+function Seccion({ titulo, children }: { titulo: string; children: ReactNode }) {
+  return (
+    <section className="flex flex-col gap-6">
+      <h2 className="text-xl font-bold tracking-tight">{titulo}</h2>
+      {children}
+    </section>
   );
 }

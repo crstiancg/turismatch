@@ -20,3 +20,9 @@ export const REGIONES = [
 
 export type Region = (typeof REGIONES)[number];
 export type ClaveRegion = Region["clave"];
+
+/** El color de tejido de una región por su slug (el de la portada), o `null` si la portada no la presenta. */
+export function colorDeRegion(slug: string | null | undefined): { fondo: string; tinta: string } | null {
+  const r = REGIONES.find((x) => x.slug === slug);
+  return r ? { fondo: r.fondo, tinta: r.tinta } : null;
+}

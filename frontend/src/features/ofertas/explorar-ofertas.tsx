@@ -1,70 +1,88 @@
 "use client";
 
-import { LocateFixed } from "lucide-react";
+import { useMemo } from "react";
 import { useComun, useRuta } from "@/components/app/contexto";
 import { Boton } from "@/components/ui/boton";
-import { Campo, Entrada, Selector } from "@/components/ui/campo";
 import { ErrorCarga, Vacio } from "@/components/ui/estados";
 import { Paginacion } from "@/components/ui/paginacion";
 import { Rejilla, RejillaCargando } from "@/components/ui/rejilla";
-import { useLugaresDelMapa } from "@/features/lugares/use-lugares";
 import type { Diccionario } from "@/i18n/diccionarios";
 import { mensajeDeError } from "@/lib/api/errores";
+import { desdeClave, rangoDelDia, rangoFinde, type Rango } from "@/lib/dias";
+import { interpolar } from "@/lib/formato";
 import { useFiltrosUrl } from "@/lib/use-filtros-url";
 import { useUbicacion } from "@/lib/use-ubicacion";
+import { FiltrosSalidas, type Filtros } from "./filtros-salidas";
 import { TarjetaOferta } from "./tarjeta-oferta";
 import { useBuscarOfertas } from "./use-ofertas";
 
 type Textos = Diccionario["ofertas"];
 
-/** "2026-12-20" (input date, hora del navegador) → instante ISO al inicio o al final de ese día. */
-const inicioDelDia = (fecha: string | null) => (fecha ? new Date(`${fecha}T00:00:00`).toISOString() : undefined);
-const finDelDia = (fecha: string | null) => (fecha ? new Date(`${fecha}T23:59:59`).toISOString() : undefined);
+/** "finde" o un día "AAAA-MM-DD" → el rango de fechas para el backend; nada → sin filtro. */
+function rangoDe(cuando: string | null): Rango | undefined {
+  if (cuando === "finde") return rangoFinde(new Date());
+  const dia = cuando ? desdeClave(cuando) : null;
+  return dia ? rangoDelDia(dia) : undefined;
+}
 
+/**
+ * Buscar salidas como en una red social: sin formulario, tres botones (cuándo, dónde, qué) que abren su panel, y
+ * los resultados debajo. Los filtros van en la URL (`?cuando=&region=&categoria=`); la
+ * ubicación de "Cerca de mí" no (se pide cada vez, nunca se guarda).
+ */
 export function ExplorarOfertas({ textos }: { textos: Textos }) {
   const comun = useComun();
   const ruta = useRuta();
   const filtros = useFiltrosUrl();
-  const lugares = useLugaresDelMapa();
   const { ubicacion, estado, pedir, olvidar } = useUbicacion();
-  const lugar = filtros.leer("lugar") ?? "";
-  const desde = filtros.leer("desde");
-  const hasta = filtros.leer("hasta");
+  const t = textos.explorar;
+  const cuando = filtros.leer("cuando");
+  const region = filtros.leer("region");
+  const categoria = filtros.leer("categoria") ?? undefined;
   const pagina = Number(filtros.leer("pagina") ?? 0) || 0;
+  const rango = useMemo(() => rangoDe(cuando), [cuando]);
 
   const busqueda = useBuscarOfertas({
-    lugar: lugar || undefined,
-    desde: inicioDelDia(desde),
-    hasta: finDelDia(hasta),
+    region: region ?? undefined,
+    categoria,
+    desde: rango?.desde,
+    hasta: rango?.hasta,
     cerca: ubicacion ?? undefined,
     pagina,
   });
 
-  const hayFiltros = Boolean(lugar || desde || hasta || ubicacion);
+  const hayFiltros = Boolean(cuando || region || categoria || ubicacion);
+  const limpiar = () => {
+    olvidar();
+    filtros.cambiar({ cuando: null, region: null, categoria: null, pagina: null });
+  };
+  // "Cerca de mí" y una región se excluyen: elegir uno quita el otro.
+  const alPedirCerca = () => {
+    if (ubicacion) return olvidar();
+    filtros.cambiar({ region: null, pagina: null });
+    pedir();
+  };
+  const alElegirRegion = (slug: string | null) => {
+    olvidar();
+    filtros.cambiar({ region: slug, pagina: null });
+  };
+  const total = busqueda.data?.totalElements ?? 0;
+  const f: Filtros = {
+    cuando,
+    region,
+    categoria,
+    cerca: ubicacion !== null,
+    buscandoUbicacion: estado === "buscando",
+    elegirCuando: (c) => filtros.cambiar({ cuando: c, pagina: null }),
+    elegirRegion: alElegirRegion,
+    elegirCategoria: (c) => filtros.cambiar({ categoria: c ?? null, pagina: null }),
+    alternarCerca: alPedirCerca,
+  };
 
   return (
     <>
-      <div className="mb-10 grid gap-3 border-b border-linea pb-8 sm:grid-cols-2 lg:grid-cols-[2fr_1fr_1fr_auto] lg:items-end">
-        <Campo id="filtro-lugar" etiqueta={textos.explorar.lugar}>
-          <Selector id="filtro-lugar" value={lugar} onChange={(e) => filtros.cambiar({ lugar: e.target.value, pagina: null })}>
-            <option value="">{textos.explorar.todosLosLugares}</option>
-            {(lugares.data ?? []).map((l) => (
-              <option key={l.id} value={l.slug}>
-                {l.nombre}
-              </option>
-            ))}
-          </Selector>
-        </Campo>
-        <Campo id="filtro-desde" etiqueta={textos.explorar.desde}>
-          <Entrada id="filtro-desde" type="date" value={desde ?? ""} onChange={(e) => filtros.cambiar({ desde: e.target.value, pagina: null })} />
-        </Campo>
-        <Campo id="filtro-hasta" etiqueta={textos.explorar.hasta}>
-          <Entrada id="filtro-hasta" type="date" value={hasta ?? ""} min={desde ?? undefined} onChange={(e) => filtros.cambiar({ hasta: e.target.value, pagina: null })} />
-        </Campo>
-        <Boton variante={ubicacion ? "primario" : "secundario"} cargando={estado === "buscando"} onClick={ubicacion ? olvidar : pedir} aria-pressed={ubicacion !== null}>
-          <LocateFixed aria-hidden className="size-4" />
-          {textos.explorar.cercaDeMi}
-        </Boton>
+      <div className="mb-8">
+        <FiltrosSalidas f={f} textos={t} alLimpiar={hayFiltros ? limpiar : undefined} />
       </div>
 
       {busqueda.isPending ? (
@@ -73,18 +91,21 @@ export function ExplorarOfertas({ textos }: { textos: Textos }) {
         <ErrorCarga mensaje={mensajeDeError(busqueda.error, comun.errorGenerico)} reintentar={() => busqueda.refetch()} textoReintentar={comun.reintentar} />
       ) : busqueda.data.content.length === 0 ? (
         <Vacio
-          titulo={hayFiltros ? textos.explorar.sinResultados : textos.explorar.sinOfertas}
-          texto={hayFiltros ? textos.explorar.sinResultadosAyuda : textos.explorar.sinOfertasAyuda}
+          titulo={hayFiltros ? t.sinResultados : t.sinOfertas}
+          texto={hayFiltros ? t.sinResultadosAyuda : t.sinOfertasAyuda}
           accion={
             hayFiltros && (
-              <Boton variante="secundario" onClick={() => { olvidar(); filtros.cambiar({ lugar: null, desde: null, hasta: null, pagina: null }); }}>
-                {textos.explorar.limpiar}
+              <Boton variante="secundario" onClick={limpiar}>
+                {t.limpiar}
               </Boton>
             )
           }
         />
       ) : (
         <div aria-busy={busqueda.isFetching}>
+          <p aria-live="polite" className="mb-5 text-lg font-bold tracking-tight">
+            {total === 1 ? t.unResultado : interpolar(t.resultados, { n: total })}
+          </p>
           <Rejilla>
             {busqueda.data.content.map((o) => (
               <TarjetaOferta key={o.id} oferta={o} href={ruta(`/ofertas/${o.id}`)} textos={textos.tarjeta} />

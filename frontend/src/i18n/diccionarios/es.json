@@ -42,16 +42,6 @@
       "verPerfil": "Ver más de {nombre}",
       "fotoDe": "Foto de {nombre}",
       "fotoDeEn": "Foto de {nombre} en {lugar}"
-    },
-    "pestanas": {
-      "etiqueta": "Qué ver en el inicio",
-      "paraTi": "Para ti",
-      "siguiendo": "Siguiendo"
-    },
-    "siguiendo": {
-      "vacio": "Aquí verás a quienes sigues",
-      "vacioAyuda": "Sigue a anfitriones y sus salidas y fotos te saldrán primero.",
-      "buscar": "Buscar anfitriones"
     }
   },
   "comun": {
@@ -303,16 +293,25 @@
     "explorar": {
       "titulo": "Explorar",
       "subtitulo": "Salidas próximas: súmate solo, con un amigo o con tu grupo.",
-      "lugar": "Lugar",
-      "todosLosLugares": "Todos los lugares",
-      "desde": "Desde",
-      "hasta": "Hasta",
       "cercaDeMi": "Cerca de mí",
       "sinOfertas": "Aún no hay salidas programadas",
       "sinOfertasAyuda": "Mientras tanto, mira los lugares y quién suele ir.",
       "sinResultados": "No hay salidas con esos filtros",
-      "sinResultadosAyuda": "Prueba con otras fechas u otro lugar.",
-      "limpiar": "Quitar filtros"
+      "sinResultadosAyuda": "Prueba con otro día, otra región u otra categoría.",
+      "limpiar": "Quitar filtros",
+      "cuando": "Cuándo",
+      "donde": "Dónde",
+      "que": "Qué",
+      "esteFinde": "Este finde",
+      "hoy": "Hoy",
+      "resultados": "{n} salidas",
+      "unResultado": "1 salida",
+      "manana": "Mañana",
+      "cualquierDia": "Cualquier día",
+      "otroDia": "Elige un día",
+      "todoElPeru": "Todo el Perú",
+      "regiones": "Regiones",
+      "todoTipo": "De todo"
     },
     "detalle": {
       "cuando": "Cuándo",
@@ -399,7 +398,7 @@
       "dias": "{n} días",
       "cupos": "Cupos",
       "cuposAyuda": "Cuántas personas pueden sumarse (máximo 50).",
-      "precio": "Costo por persona (S/)",
+      "precio": "Costo por persona",
       "precioAyuda": "Lo que cuesta ir: pasaje, entradas, comida. 0 si es gratis. Se coordina contigo.",
       "puntoEncuentro": "Punto de encuentro",
       "puntoEncuentroAyuda": "Un lugar fácil de encontrar: «Puerto de Puno, muelle 3».",
@@ -419,6 +418,20 @@
         "puntoEncuentro": "Indica el punto de encuentro.",
         "idiomas": "Elige al menos un idioma.",
         "categorias": "Elige de 1 a 3 categorías."
+      },
+      "buscarLugar": "Busca un lugar o una región",
+      "sinLugares": "No hay lugares con ese nombre.",
+      "eligeFecha": "Elige el día y la hora",
+      "hora": "Hora",
+      "mesAnterior": "Mes anterior",
+      "mesSiguiente": "Mes siguiente",
+      "menosCupos": "Un cupo menos",
+      "masCupos": "Un cupo más",
+      "gratis": "Gratis",
+      "secciones": {
+        "plan": "El plan",
+        "cuando": "Cuándo y dónde se juntan",
+        "grupo": "El grupo"
       }
     },
     "mias": {
@@ -437,7 +450,6 @@
       "finalizada": "Ya pasó",
       "reservados": "{n} de {total} cupos reservados",
       "publicar": "Publicar",
-      "publicada": "Salida publicada. Ya aparece en Explorar.",
       "cancelar": "Cancelar salida",
       "cancelarTitulo": "¿Cancelar esta salida?",
       "cancelarAviso": "Dejará de mostrarse a los demás.",
@@ -454,7 +466,15 @@
       "agregarFoto": "Agregar foto",
       "quitarFoto": "Quitar foto",
       "fotoMuyGrande": "La foto no puede pesar más de 8 MB.",
-      "editar": "Datos de la salida"
+      "editar": "Datos de la salida",
+      "festejo": {
+        "titulo": "¡Tu salida ya está publicada!",
+        "texto": "Ya aparece en Explorar y en el inicio de la gente a la que le gusta esto. Compártela para que se sumen más rápido.",
+        "compartir": "Compartir salida",
+        "ver": "Ver cómo la ven los demás",
+        "enlaceCopiado": "Enlace copiado. Pégalo en WhatsApp o donde quieras.",
+        "cerrar": "Cerrar"
+      }
     }
   },
   "anfitriones": {
@@ -562,7 +582,9 @@
         "ficha": "Tu ficha",
         "privado": "Solo la ve nuestro equipo",
         "edad": "{n} años",
-        "sinDato": "—"
+        "sinDato": "—",
+        "buscarRegion": "Busca tu región",
+        "sinRegiones": "No encontramos esa región."
       },
       "salidas": {
         "titulo": "¿Qué salidas armas?",
@@ -736,7 +758,9 @@
       "maximo": "Puedes subir hasta {max} fotos por publicación.",
       "noEsFoto": "{nombre} no es una foto JPG, PNG o WebP.",
       "muyPesada": "{nombre} pesa más de 8 MB.",
-      "demasiadoPeso": "Las fotos pesan demasiado juntas. Quita alguna o compártelas en dos publicaciones."
+      "demasiadoPeso": "Las fotos pesan demasiado juntas. Quita alguna o compártelas en dos publicaciones.",
+      "buscarLugar": "Busca un lugar o una región",
+      "sinLugares": "No hay lugares con ese nombre."
     }
   },
   "solicitudes": {
@@ -1532,7 +1556,9 @@
       "pais": "Tu país",
       "eligePais": "Elige tu país",
       "faltaRegion": "Elige tu región.",
-      "faltaPais": "Elige tu país."
+      "faltaPais": "Elige tu país.",
+      "buscarPais": "Busca tu país",
+      "sinPaises": "No encontramos ese país."
     },
     "gustos": {
       "titulo": "¿Qué te gusta hacer?",

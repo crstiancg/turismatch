@@ -177,6 +177,7 @@ function VisorCelular({ lista, abierta, esPropio, hayMas, cargarMas, alCerrar, a
             textos={textos}
             textosReportes={textosReportes}
             textosCarrusel={textosCarrusel(comun)}
+            prioridad={p.id === abierta.id}
             alEliminar={() => alEliminar(p.id)}
           />
         ))}
@@ -198,6 +199,7 @@ function PublicacionApilada({
   textos,
   textosReportes,
   textosCarrusel,
+  prioridad,
   alEliminar,
 }: {
   publicacion: Publicacion;
@@ -205,6 +207,8 @@ function PublicacionApilada({
   textos: TextosPublicaciones;
   textosReportes: Diccionario["reportes"];
   textosCarrusel: TextosCarrusel;
+  /** La que se abrió: su foto se pide antes que las demás (Chrome carga por adelantado las de alrededor). */
+  prioridad: boolean;
   alEliminar: () => void;
 }) {
   const [proporcion, alCargar] = useProporcion(publicacion.fotos[0]?.url);
@@ -218,7 +222,7 @@ function PublicacionApilada({
         alEliminar={alEliminar}
         foto={
           <div className="relative w-full bg-superficie transition-[aspect-ratio] duration-500 ease-salida" style={{ aspectRatio: proporcion }}>
-            <CarruselFotos fotos={publicacion.fotos} alt={textoAlternativo(publicacion, textos)} sizes="100vw" ajuste="cover" textos={textosCarrusel} alCargarPrimera={alCargar} />
+            <CarruselFotos fotos={publicacion.fotos} alt={textoAlternativo(publicacion, textos)} sizes="100vw" ajuste="cover" textos={textosCarrusel} prioridad={prioridad} alCargarPrimera={alCargar} />
           </div>
         }
       />

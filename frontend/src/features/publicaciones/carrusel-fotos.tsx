@@ -69,7 +69,10 @@ export function CarruselFotos({
               fill
               sizes={sizes}
               unoptimized={sinOptimizar}
-              priority={prioridad && i === 0}
+              // Aparece tras un toque, no en la primera carga: basta pedirla ya y antes que las demás (`priority` está
+              // obsoleto en Next 16 y su `<link rel="preload">` no sirve a esas alturas).
+              loading={prioridad && i === 0 ? "eager" : undefined}
+              fetchPriority={prioridad && i === 0 ? "high" : undefined}
               className={ajuste === "contain" ? "object-contain" : "object-cover"}
               onLoad={i === 0 ? alCargarPrimera : undefined}
             />

@@ -56,3 +56,5 @@ Las de `deploy/demo/.env.example`. Viven solo en Dokploy. Las contraseñas gener
 ## Fotos (2026-12-09, [[ADR-0020 Fotos rápidas]])
 - El backend da las fotos como `/fotos/...` (`S3_URL_PUBLICA: /fotos`). El navegador las pide a `/_next/image`; Next las lee del bucket por la red interna (`ARCHIVOS_URL_INTERNA=http://turismomach-minio:9000/fotos`, build arg del servicio web).
 - El caché de fotos optimizadas está en el volumen `cache-imagenes` (`/app/.next/cache`).
+- Red (medido el 2026-12-09): el servidor está a ~143 ms del Perú y la ruta se traba con tráfico. La misma foto de 362 KB baja en ~1,3 s o en 8–33 s según el momento, aunque el servidor responda en ~0,3 s. Ningún ajuste del código lo arregla: hace falta un CDN con nodo cercano (Cloudflare, con dominio propio) o un servidor en Sudamérica. Detalle en la bitácora del 2026-12-09.
+- Salud del servidor y contenedores (solo lectura): `GET /api/docker.getServerHealth` y `GET /api/docker.getContainersByAppNameMatch?appName=turismomach-demo-axwvnn`.

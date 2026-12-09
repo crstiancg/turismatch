@@ -78,3 +78,4 @@ Que cada anfitrión tenga su propio perfil de fotos, como en Instagram: anuncios
 - 2026-12-09: el inicio sin pestañas usa solo `/para-ti`; `/siguiendo` queda sin uso en el frontend
 - 2026-12-09: El lugar al publicar y al editar una publicación se elige con `Desplegable` (fotos, buscador, por región) en vez del `<select>` nativo.
 - 2026-12-09: Abrir el visor (`?p=`) ya no hace el fundido de página entera (se veía encimado en el celular): `TransicionPagina` solo anima cuando cambia la ruta.
+- 2026-12-09: En el celular (< 1024 px) no hay fundido entre páginas: quedaba congelado a medias con las dos páginas encimadas. `TransicionPagina` usa `default="none"` ahí; el fundido queda solo en escritorio.

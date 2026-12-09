@@ -1,6 +1,7 @@
 "use client";
 
 import { ViewTransition, type ReactNode } from "react";
+import { useMedia } from "@/lib/use-media";
 
 /** La página donde terminó la última transición (para saber si la siguiente cambia de página o no). */
 let caminoAnterior: string | null = null;
@@ -10,11 +11,16 @@ let caminoAnterior: string | null = null;
  * búsqueda de la URL (abrir una publicación con `?p=`, tocar un filtro), el cambio es instantáneo: si no, la página
  * de antes y la de ahora se mezclaban en pleno fundido, cada una con su propio scroll (en el celular se veía todo
  * encimado al abrir una publicación desde un perfil).
+ *
+ * En el celular no hay fundido: el teléfono se traba armando la página nueva y sus fotos, y el fundido quedaba
+ * congelado a medias casi un segundo, con las dos páginas encimadas. Ahí, como en las apps sociales, el cambio es
+ * directo. Se usa `default="none"` (y no se quita el componente) para no volver a montar la página al cruzar el ancho.
  */
 export function TransicionPagina({ children }: { children: ReactNode }) {
+  const conFundido = useMedia("(min-width: 1024px)");
   return (
     <ViewTransition
-      default="pagina"
+      default={conFundido ? "pagina" : "none"}
       onUpdate={() => {
         const camino = window.location.pathname;
         const mismaPagina = caminoAnterior === camino;

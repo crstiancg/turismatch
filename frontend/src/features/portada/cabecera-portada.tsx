@@ -3,19 +3,17 @@
 import Link from "next/link";
 import { useRuta } from "@/components/app/contexto";
 import { Marca } from "@/components/app/marca";
-import { BotonTema } from "@/components/app/selector-tema";
 import type { Diccionario } from "@/i18n/diccionarios";
 import { useSesion } from "@/lib/sesion/almacen";
 import { cn } from "@/lib/utils";
 import { ANCHO } from "./partes";
 
 type Textos = Diccionario["portada"]["cabecera"];
-type TextosTema = Pick<Diccionario["nav"], "tema" | "temaSistema" | "temaClaro" | "temaOscuro" | "cambiarTema">;
 
 const BOTON = "inline-flex min-h-10 items-center rounded-full px-4 text-sm font-semibold transition-[background-color,scale] duration-200 ease-resorte active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-inti-400";
 
-/** Barra fija en el morado de la marca (igual en claro y oscuro): la marca, las secciones y las dos puertas. */
-export function CabeceraPortada({ textos, textosTema }: { textos: Textos; textosTema: TextosTema }) {
+/** Barra fija en el morado de la marca: la marca, las secciones y las dos puertas. Sin cambio de tema: la portada va siempre en oscuro. */
+export function CabeceraPortada({ textos }: { textos: Textos }) {
   const ruta = useRuta();
   const autenticado = useSesion((s) => s.estado === "autenticado");
   const secciones = [
@@ -43,7 +41,6 @@ export function CabeceraPortada({ textos, textosTema }: { textos: Textos; textos
             ))}
           </ul>
         </nav>
-        <BotonTema textos={textosTema} className="hidden text-white hover:bg-white/10 focus-visible:outline-inti-400 sm:inline-flex" />
         {autenticado ? (
           <Link href={ruta("/inicio")} className={cn(BOTON, "bg-inti-500 text-chicha-950 hover:bg-inti-400")}>
             {textos.irAlInicio}

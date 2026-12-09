@@ -5,15 +5,16 @@ import { cn } from "@/lib/utils";
 type Textos = Diccionario["portada"]["cintas"];
 
 /**
- * Dos cintas cruzadas que corren en sentidos opuestos, montadas sobre el borde del morado: lugares (amarillo) y cosas
- * que hacer (blanco: no se confunde con el color de ninguna región). Decorativas: los mismos lugares se presentan con texto en la sección de regiones.
+ * Dos cintas cruzadas que corren en sentidos opuestos, montadas sobre el borde del morado: lugares (morado casi negro
+ * con letras amarillas, como la cabecera) y cosas que hacer (blanco). Ninguna de las dos se confunde con el color de
+ * alguna región, que cambia debajo de ellas. Decorativas: los mismos lugares se presentan con texto en la sección de regiones.
  */
 // En el celular la pantalla es angosta y casi no se cruzan: van una encima de la otra para que se vean las dos.
 export function Cintas({ textos }: { textos: Textos }) {
   return (
     <div aria-hidden className="relative z-10 -my-20 h-40 overflow-x-clip sm:-my-24 sm:h-48">
       <Cinta palabras={textos.vivencias} className="top-1/2 -translate-y-[95%] rotate-[2.5deg] bg-white text-chicha-950 sm:-translate-y-1/2" animacion="animate-cinta-inversa" />
-      <Cinta palabras={textos.lugares} className="top-1/2 -translate-y-[5%] -rotate-[3deg] bg-inti-500 text-chicha-950 sm:-translate-y-1/2" animacion="animate-cinta" />
+      <Cinta palabras={textos.lugares} className="top-1/2 -translate-y-[5%] -rotate-[3deg] bg-chicha-950 text-inti-400 sm:-translate-y-1/2" animacion="animate-cinta" />
     </div>
   );
 }

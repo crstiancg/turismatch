@@ -10,21 +10,21 @@ import { REGIONES } from "./regiones";
 type Textos = Diccionario["portada"]["cierre"];
 
 /**
- * El último empujón, sobre la cochinilla: "¿Vamos?" enorme, las dos puertas otra vez y una fila de fotos de todas las
+ * El último empujón, sobre el azul de la marca: "¿Vamos?" enorme, las dos puertas otra vez y una fila de fotos de todas las
  * regiones que corre de lado, de borde a borde.
  */
 export function Cierre({ textos, textosAcciones }: { textos: Textos; textosAcciones: { unete: string; explorar: string; irAlInicio: string } }) {
   const fotos = REGIONES.map((r) => FOTOS[r.fotos[0]]);
   return (
-    <section aria-labelledby="cierre-titulo" className="relative overflow-hidden bg-acento-500 pt-20 text-white sm:pt-28">
+    <section aria-labelledby="cierre-titulo" className="relative overflow-hidden bg-lago-500 pt-20 text-white sm:pt-28">
       <Chakana className="pointer-events-none absolute -top-16 -right-16 size-72 animate-girar text-white/10 sm:size-[28rem] dark:text-white/10" />
       <div data-revelar className={cn(ANCHO, "relative flex flex-col gap-10")}>
-        <h2 id="cierre-titulo" className="pb-[0.1em] text-[clamp(5rem,22vw,15rem)] leading-[0.8] font-black tracking-[-0.06em] font-stretch-[125%]">
+        <h2 id="cierre-titulo" className="pb-[0.1em] text-[clamp(3.5rem,18vw,15rem)] leading-[0.8] font-black tracking-[-0.06em] font-stretch-[125%]">
           {textos.titulo}
         </h2>
         <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
           <p className="max-w-xl text-xl text-pretty text-white/85 sm:text-2xl">{textos.texto}</p>
-          <AccionesPortada textos={textosAcciones} tono="acento" className="shrink-0" />
+          <AccionesPortada textos={textosAcciones} tono="lago" className="shrink-0" />
         </div>
       </div>
       <div aria-hidden className="mt-16 overflow-hidden pb-10 sm:mt-20">

@@ -23,6 +23,15 @@ type TextoRegion = Textos["lista"][keyof Textos["lista"]];
 const DURACION_MS = 7000;
 
 /**
+ * Tamaño del nombre de la región: el de siempre (hasta 8.5rem) para los nombres cortos y más chico para los largos
+ * («Amazonas», «Arequipa»), para que entre en su columna sin montarse sobre el mapa ni meterse bajo las fotos.
+ * Cada letra ocupa como mucho 0.72 em con esta fuente y este ancho; `cqi` es el ancho de la columna del nombre.
+ */
+function tamanoNombre(nombre: string) {
+  return `min(clamp(3.6rem, 13vw, 8.5rem), calc(100cqi / ${(nombre.length * 0.72).toFixed(2)}))`;
+}
+
+/**
  * El momento más vivo de la portada: un selector de regiones donde toda la sección se tiñe del color de la elegida,
  * su nombre entra en grande, las fotos cambian y el punto del mapa late. Avanza solo, como las historias, hasta que la
  * persona elige una; se detiene al pasar el puntero o el foco, y con el botón de pausa (WCAG 2.2.2).
@@ -120,9 +129,9 @@ function DetalleRegion({ region, texto, textos }: { region: Region; texto: Texto
   return (
     <div className="relative flex flex-col gap-7">
       <div className="flex items-end justify-between gap-4">
-        <div className="flex min-w-0 flex-col gap-3">
+        <div className="@container flex min-w-0 flex-1 flex-col gap-3">
           <p className="animate-subir text-lg font-semibold opacity-85 sm:text-xl">{texto.lema}</p>
-          <h3 className="animate-subir text-[clamp(3.6rem,13vw,8.5rem)] leading-[0.82] font-black tracking-[-0.055em] font-stretch-[125%] [animation-delay:60ms]">
+          <h3 style={{ fontSize: tamanoNombre(texto.nombre) }} className="animate-subir leading-[0.82] font-black whitespace-nowrap tracking-[-0.055em] font-stretch-[125%] [animation-delay:60ms]">
             {texto.nombre}
           </h3>
         </div>

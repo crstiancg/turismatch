@@ -12,14 +12,14 @@ type Textos = { unete: string; explorar: string; irAlInicio: string };
 const BASE =
   "inline-flex min-h-14 w-full items-center justify-center rounded-full px-8 text-base font-semibold transition-[background-color,color,scale,box-shadow] duration-200 ease-resorte active:scale-[0.96] focus-visible:outline-2 focus-visible:outline-offset-4 sm:w-auto";
 
-/** Sobre qué color va: el morado de la marca (amarillo + borde blanco) o la cochinilla del cierre (blanco + borde blanco). */
+/** Sobre qué color va: el morado de la marca (amarillo + borde blanco) o el azul del cierre (amarillo + borde blanco). */
 const TONOS = {
   chicha: {
     principal: "bg-inti-500 text-chicha-950 hover:bg-inti-400 hover:shadow-[0_0_0_6px_rgb(255_178_36/0.25)] focus-visible:outline-inti-400",
     secundario: "text-white ring-2 ring-white/25 ring-inset hover:bg-white/10 focus-visible:outline-white",
   },
-  acento: {
-    principal: "bg-white text-acento-600 hover:bg-chicha-50 hover:shadow-[0_0_0_6px_rgb(255_255_255/0.25)] focus-visible:outline-white",
+  lago: {
+    principal: "bg-inti-500 text-chicha-950 hover:bg-inti-400 hover:shadow-[0_0_0_6px_rgb(255_178_36/0.3)] focus-visible:outline-inti-400",
     secundario: "text-white ring-2 ring-white/35 ring-inset hover:bg-white/10 focus-visible:outline-white",
   },
 } as const;

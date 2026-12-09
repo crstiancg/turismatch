@@ -21,7 +21,7 @@ export async function generateMetadata(): Promise<Metadata> {
  * Portada: qué es turismomach, para quien llega por primera vez. Fuera del marco de la app (sin barra ni pestañas).
  * Quien ya la conoce no la ve: el proxy lo lleva directo al inicio (`/inicio`). Ver `lib/portada.ts`.
  * Ritmo de fondos: morado de la marca → cintas → región (cambia de color) → teñido → neutro → teñido → amarillo →
- * neutro → cochinilla → morado oscuro.
+ * neutro → azul → morado oscuro.
  */
 export default async function Portada() {
   const t = await obtenerDiccionario();
@@ -30,7 +30,7 @@ export default async function Portada() {
   const acciones = { unete: p.presentacion.unete, explorar: p.presentacion.explorar, irAlInicio: p.cabecera.irAlInicio };
   return (
     <div data-portada className="flex min-h-dvh flex-col bg-fondo text-tinta">
-      <CabeceraPortada textos={p.cabecera} textosTema={t.nav} />
+      <CabeceraPortada textos={p.cabecera} />
       <main id="contenido" className="flex flex-1 flex-col">
         <Presentacion textos={p.presentacion} regiones={p.regiones.lista} textosAcciones={acciones} />
         <Cintas textos={p.cintas} />
@@ -42,7 +42,7 @@ export default async function Portada() {
         <Preguntas textos={p.preguntas} />
         <Cierre textos={p.cierre} textosAcciones={acciones} />
       </main>
-      <PiePortada idioma={idioma} textos={p.pie} textosTema={t.nav} />
+      <PiePortada idioma={idioma} textos={p.pie} />
     </div>
   );
 }

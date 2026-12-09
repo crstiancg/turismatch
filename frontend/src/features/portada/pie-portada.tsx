@@ -1,6 +1,5 @@
 import Link from "next/link";
 import { Marca } from "@/components/app/marca";
-import { BotonTema } from "@/components/app/selector-tema";
 import { IDIOMAS, type Idioma } from "@/i18n/config";
 import type { Diccionario } from "@/i18n/diccionarios";
 import { PARAMETRO_PORTADA } from "@/lib/portada";
@@ -9,12 +8,11 @@ import { FOTOS } from "./fotos";
 import { ANCHO, Creditos } from "./partes";
 
 type Textos = Diccionario["portada"]["pie"];
-type TextosTema = Pick<Diccionario["nav"], "tema" | "temaSistema" | "temaClaro" | "temaOscuro" | "cambiarTema">;
 
 const enlace = "text-sm text-white/65 transition-colors hover:text-white";
 
-/** El pie, en el morado más oscuro de la marca: enlaces, idioma, tema y los créditos de todas las fotos. */
-export function PiePortada({ idioma, textos, textosTema }: { idioma: Idioma; textos: Textos; textosTema: TextosTema }) {
+/** El pie, en el morado más oscuro de la marca: enlaces, idioma y los créditos de todas las fotos. */
+export function PiePortada({ idioma, textos }: { idioma: Idioma; textos: Textos }) {
   const ruta = (camino: string) => `/${idioma}${camino}`;
   const otro = IDIOMAS.find((i) => i !== idioma) ?? idioma;
   const columnas = [
@@ -72,7 +70,6 @@ export function PiePortada({ idioma, textos, textosTema }: { idioma: Idioma; tex
           >
             {textos.otroIdioma}
           </a>
-          <BotonTema textos={textosTema} className="text-white hover:bg-white/10 focus-visible:outline-inti-400" />
         </div>
       </div>
     </footer>

@@ -25,7 +25,7 @@ export function Presentacion({
   regiones: TextosRegiones;
   textosAcciones: { unete: string; explorar: string; irAlInicio: string };
 }) {
-  const palabras = REGIONES.map((r) => ({ texto: regiones[r.clave].enTitular, clase: cn(r.fondo, r.tinta) }));
+  const palabras = REGIONES.map((r) => ({ texto: regiones[r.clave].enTitular, clase: cn(r.fondo, r.tinta, "text-shadow-none") }));
   const nombres = Object.fromEntries(REGIONES.map((r) => [r.clave, regiones[r.clave].nombre])) as Record<ClaveRegion, string>;
 
   return (

@@ -33,7 +33,9 @@
   /*
    * Identidad: los tintes de los tejidos andinos. Empezó en la portada (2026-12-08).
    * - chicha: el morado del maíz y de la chicha morada. Fondo de marca (en lugar del negro) y su tinta oscura.
-   * - acento (cochinilla), inti, lago, selva, naranja, turquesa y nube: un color por región del Perú, en bloques.
+   * - violeta, inti, lago, selva, naranja, turquesa, chicha y musgo: un color por región del Perú, en bloques.
+   * - violeta: el morado de la marca encendido (Cusco). Sale de paletas con morado oscuro + violeta eléctrico.
+   * - musgo: el verde lima del musgo de los bosques de neblina (Amazonas). nube: celeste de apoyo.
    */
   --color-chicha-50: #f7f2fc;
   --color-chicha-100: #eee3f9;
@@ -52,6 +54,8 @@
   --color-naranja-500: #ff6b1a;
   --color-turquesa-400: #33d1c0;
   --color-nube-300: #8ecdf5;
+  --color-musgo-400: #b4e33d;
+  --color-violeta-500: #8a3ffc;
 
   /* Curvas: "resorte" para lo que responde a un toque, "salida" para lo que aparece. */
   --ease-resorte: cubic-bezier(0.34, 1.56, 0.64, 1);
@@ -149,26 +153,27 @@
   color-scheme: light;
 }
 
-/* La portada en oscuro: los neutros pasan al morado de la marca. Con el negro de la app, sus secciones se veían apagadas. */
-@media (prefers-color-scheme: dark) {
-  :root:not([data-tema="claro"]) [data-portada] {
-    --fondo: #140829;
-    --superficie: #24113f;
-    --linea: #34204f;
-    --tinta-suave: #b9a8cf;
-    --fondo-marca: #1f0d38;
-  }
-}
-:root[data-tema="oscuro"] [data-portada] {
+/*
+ * La portada va siempre en oscuro, sin modo claro (decisión del usuario, 2026-12-09), y con los neutros en el morado
+ * de la marca: con el negro de la app sus secciones se veían apagadas. Mientras está en pantalla manda sobre el tema
+ * elegido; al entrar a la app vuelve el del usuario. Va en :root para que el fondo, las barras de desplazamiento y lo
+ * que se abra fuera de la portada (diálogos) también queden oscuros.
+ */
+:root:has([data-portada]) {
+  color-scheme: dark;
   --fondo: #140829;
   --superficie: #24113f;
-  --linea: #34204f;
+  --tinta: #fafafa;
   --tinta-suave: #b9a8cf;
+  --linea: #34204f;
   --fondo-marca: #1f0d38;
 }
 
-/* `dark:` de Tailwind obedece al tema elegido y, si no hay elección, al sistema. */
+/* `dark:` de Tailwind obedece al tema elegido y, si no hay elección, al sistema. En la portada, siempre. */
 @custom-variant dark {
+  &:where(:root:has([data-portada]), :root:has([data-portada]) *) {
+    @slot;
+  }
   &:where([data-tema="oscuro"], [data-tema="oscuro"] *) {
     @slot;
   }

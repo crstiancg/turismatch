@@ -126,7 +126,7 @@
     },
     "registro": {
       "titulo": "Únete a turismomach",
-      "subtitulo": "Súmate a salidas por todo el Perú, conversa con quien las arma y no vayas solo.",
+      "subtitulo": "Súmate a salidas por todo el Perú, conoce a quien las arma y no vayas solo.",
       "boton": "Crear cuenta",
       "yaTienes": "¿Ya tienes cuenta?",
       "ingresar": "Ingresar"
@@ -152,7 +152,7 @@
     }
   },
   "perfil": {
-    "titulo": "Tu cuenta",
+    "titulo": "Tu perfil",
     "tuPerfil": "Tu perfil",
     "nombre": "Nombre",
     "bio": "Sobre ti",
@@ -174,7 +174,41 @@
     "cerrarSesion": "Cerrar sesión",
     "gustos": "Tus gustos",
     "gustosAyuda": "Con esto armamos tu inicio y te conectamos con gente como tú.",
-    "cambiarGustos": "Cambiar mis gustos"
+    "cambiarGustos": "Cambiar mis gustos",
+    "editarTitulo": "Editar perfil",
+    "ajustesTitulo": "Configuración",
+    "editar": "Editar perfil",
+    "ajustes": "Configuración",
+    "perfilAnfitrion": "Mi perfil de anfitrión",
+    "cifras": "Tus cifras",
+    "salida": "salida",
+    "salidas": "salidas",
+    "proxima": "próxima",
+    "proximas": "próximas",
+    "resena": "reseña",
+    "resenas": "reseñas",
+    "habla": "Habla",
+    "desde": "En turismomach desde {fecha}",
+    "sinBio": "Cuéntale a la gente quién eres: lo ven los anfitriones cuando pides sumarte.",
+    "agregarBio": "Escribir mi presentación",
+    "pestanas": {
+      "etiqueta": "Tus salidas",
+      "proximas": "Próximas",
+      "fuiste": "Fuiste"
+    },
+    "pendiente": "Pendiente",
+    "vacioProximas": "Aún no tienes salidas en camino",
+    "vacioProximasAyuda": "Explora y súmate a una: es la forma de no ir solo.",
+    "explorar": "Explorar salidas",
+    "vacioFuiste": "Aquí aparecerán las salidas a las que vayas",
+    "vacioFuisteAyuda": "Cada salida a la que vas queda en tu perfil, como un recuerdo.",
+    "serAnfitrion": {
+      "titulo": "¿Tú también armas salidas?",
+      "texto": "Hazte anfitrión y suma gente a tus planes.",
+      "boton": "Ser anfitrión"
+    },
+    "correo": "Tu correo",
+    "mas": "más"
   },
   "lugares": {
     "titulo": "Lugares",
@@ -1105,7 +1139,7 @@
   "portada": {
     "meta": {
       "titulo": "turismomach: encuentra con quién ir",
-      "descripcion": "La red social para no ir solo: súmate a salidas de gente verificada a lugares de todo el Perú, solo, con un amigo o en grupo. Únete gratis o mira sin cuenta."
+      "descripcion": "La red social para no ir solo: súmate a salidas de gente verificada a lugares de todo el Perú, solo, con un amigo o en grupo. Únete gratis."
     },
     "cabecera": {
       "secciones": "Secciones",
@@ -1122,7 +1156,7 @@
       "tituloCompleto": "¿Quién va este finde? Encuentra con quién ir.",
       "antes": "¿Quién va",
       "despues": "este finde?",
-      "texto": "turismomach es la red social para no ir solo. Alguien arma una salida al lago, a un mirador o a una fiesta, y tú te sumas solo, con un amigo o con tu grupo. Conversan antes y se encuentran allá.",
+      "texto": "turismomach es la red social para no ir solo. Alguien arma una salida al lago, a un mirador o a una fiesta, y tú te sumas solo, con un amigo o con tu grupo. Se encuentran allá y vuelves con más amigos.",
       "unete": "Únete gratis",
       "explorar": "Ya tengo cuenta",
       "anfitriones": "{n} anfitriones verificados",
@@ -1132,7 +1166,7 @@
       "fichas": [
         "Solo, con amigos o en grupo",
         "Gente verificada",
-        "Conversa antes de ir"
+        "Lugares de todo el Perú"
       ]
     },
     "cintas": {
@@ -1294,8 +1328,8 @@
           "texto": "Mira quién la arma, sus fotos y lo que cuentan otros. Te sumas solo o con tus amigos, y te responde."
         },
         {
-          "titulo": "Conversen y vayan",
-          "texto": "Si te acepta, se abre un chat para acordar el punto de encuentro. A la vuelta, cuentas cómo te fue."
+          "titulo": "Te aceptan y van",
+          "texto": "Cuando te acepta, te avisamos con la hora y el punto de encuentro. A la vuelta, cuentas cómo te fue."
         }
       ],
       "telefono": {
@@ -1303,14 +1337,10 @@
         "cerca": "Para descubrir",
         "quieroIr": "Quiero ir",
         "cupos": "{n} cupos libres",
-        "mensajes": [
-          "¡Hola! Ya estás en el grupo del sábado. Vamos cinco.",
-          "¡Genial! ¿Dónde nos encontramos?",
-          "En la plaza, a las 7:30 a. m. Trae abrigo y bloqueador.",
-          "¡Ahí estaré! Voy con una amiga."
-        ],
-        "escribe": "Escribe un mensaje",
-        "enLinea": "En línea"
+        "aceptado": "{nombre} te aceptó",
+        "vas": "¡Vas!",
+        "encuentro": "Punto de encuentro",
+        "van": "Ya van {n}"
       }
     },
     "gente": {
@@ -1335,7 +1365,7 @@
     },
     "serAnfitrion": {
       "titulo": "¿Siempre tienes un plan? Invita a más gente.",
-      "texto": "¿Vas al lago el domingo, subes a un mirador o no te pierdes la fiesta del pueblo? Publícalo como salida y suma gente: uno, dos o un grupo entero. Subes fotos y conversas con quienes se unen.",
+      "texto": "¿Vas al lago el domingo, subes a un mirador o no te pierdes la fiesta del pueblo? Publícalo como salida y suma gente: uno, dos o un grupo entero. Subes fotos y tú eliges quién se une.",
       "pasos": [
         {
           "titulo": "Crea tu cuenta",
@@ -1386,7 +1416,7 @@
         },
         {
           "pregunta": "¿Necesito una cuenta para mirar?",
-          "respuesta": "No. Puedes ver lugares, salidas y perfiles sin cuenta. La necesitas para sumarte, conversar o dejar una reseña."
+          "respuesta": "Sí, y es gratis. Sin cuenta solo ves esta página y las salidas que alguien te comparte. Con tu cuenta ves los lugares, las salidas y los perfiles, te sumas y dejas reseñas."
         },
         {
           "pregunta": "¿Cómo sé que es alguien de confianza?",

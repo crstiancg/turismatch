@@ -1,7 +1,7 @@
 "use client";
 
 import type { ReactNode } from "react";
-import { ChevronLeft, SendHorizontal } from "lucide-react";
+import { Bell, CalendarDays, MapPin, UsersRound } from "lucide-react";
 import { useIdioma } from "@/components/app/contexto";
 import { Avatar } from "@/components/ui/avatar";
 import { Icono, type NombreIcono } from "@/components/ui/iconos";
@@ -24,7 +24,7 @@ function conFoto(lista: Lugar[] = []): Lugar[] {
 }
 
 /**
- * Un celular dibujado con HTML que muestra la app con datos reales: lugares, la próxima experiencia y un chat.
+ * Un celular dibujado con HTML que muestra la app con datos reales: lugares, la próxima salida y el aviso de que te aceptaron.
  * Es una ilustración (aria-hidden): lo que dice ya está en el texto de cada paso.
  */
 export function Telefono({ id, paso, textos }: { id: string; paso: number; textos: Textos }) {
@@ -33,8 +33,8 @@ export function Telefono({ id, paso, textos }: { id: string; paso: number; texto
   const pantallas = [
     <PantallaLugares key="lugares" lugares={lugares} textos={textos} />,
     <PantallaExperiencia key="experiencia" oferta={oferta} textos={textos} />,
-    // La clave cambia al abrirse: así los mensajes vuelven a llegar uno por uno cada vez que se elige el paso.
-    <PantallaChat key={paso === 2 ? "chat-visible" : "chat"} oferta={oferta} textos={textos} />,
+    // La clave cambia al abrirse: así el aviso y el "¡Vas!" vuelven a aparecer cada vez que se elige el paso.
+    <PantallaVas key={paso === 2 ? "vas-visible" : "vas"} oferta={oferta} textos={textos} />,
   ];
 
   return (
@@ -135,40 +135,51 @@ function PantallaExperiencia({ oferta, textos }: { oferta?: Oferta; textos: Text
   );
 }
 
-function PantallaChat({ oferta, textos }: { oferta?: Oferta; textos: Textos }) {
-  const nombre = oferta?.anfitrion.nombre ?? "";
+/** El aviso de que te aceptaron y la salida en Planes con "¡Vas!", la hora y el punto de encuentro. */
+function PantallaVas({ oferta, textos }: { oferta?: Oferta; textos: Textos }) {
+  const idioma = useIdioma();
+  const van = oferta ? oferta.cuposTotales - oferta.cuposDisponibles : 0;
   return (
-    <div className="flex h-full flex-col">
-      <div className="flex items-center gap-2 border-b border-linea px-3 pt-1 pb-2.5">
-        <ChevronLeft className="size-4" strokeWidth={2.25} />
-        {oferta ? <Avatar nombre={nombre} fotoUrl={oferta.anfitrion.fotoUrl} tamano="xs" className="size-7!" /> : <span className="size-7 rounded-full bg-superficie" />}
-        <span className="flex min-w-0 flex-col">
-          <span className="truncate text-[0.6875rem] font-semibold">{nombre}</span>
-          <span className="text-[0.5625rem] text-exito">{textos.enLinea}</span>
-        </span>
-      </div>
-      <div className="flex flex-1 flex-col justify-end gap-1.5 px-3 pb-3">
-        {oferta && <p className="mb-auto max-w-full self-center truncate pt-3 text-center text-[0.5625rem] font-medium text-tinta-suave">{oferta.titulo}</p>}
-        {textos.mensajes.map((m, i) => (
-          <p
-            key={m}
-            className={cn(
-              "max-w-[82%] animate-aparecer rounded-2xl px-3 py-1.5 text-[0.6875rem] leading-snug",
-              i % 2 === 0 ? "self-start rounded-bl-md bg-superficie" : "self-end rounded-br-md bg-lago-500 text-white",
+    <ConPestanas activa="planes">
+      <div className="flex flex-col gap-2.5 px-3.5 pt-1">
+        <div className="flex animate-aparecer items-center gap-2 rounded-2xl bg-superficie p-2 [animation-delay:150ms]">
+          <span className="flex size-7 shrink-0 items-center justify-center rounded-full bg-acento-500 text-white">
+            <Bell className="size-3.5" strokeWidth={2.25} />
+          </span>
+          <span className="flex min-w-0 flex-col">
+            <span className="truncate text-[0.6875rem] font-semibold">{oferta && interpolar(textos.aceptado, { nombre: oferta.anfitrion.nombre.split(" ")[0] })}</span>
+            <span className="truncate text-[0.5625rem] text-tinta-suave">{oferta?.titulo}</span>
+          </span>
+        </div>
+        <div className="relative mt-1 aspect-[5/6] overflow-hidden rounded-2xl bg-superficie">
+          {oferta && <FotoLugar url={oferta.fotoUrl ?? oferta.lugar.fotoUrl} alt="" sizes="260px" />}
+          <span className="absolute top-2 left-2 -rotate-6 animate-aparecer rounded-xl bg-inti-500 px-2.5 py-1 text-base font-extrabold text-chicha-950 [animation-delay:600ms]">
+            {textos.vas}
+          </span>
+        </div>
+        <p className="line-clamp-2 text-[0.8125rem] leading-tight font-bold tracking-tight">{oferta?.titulo}</p>
+        {oferta && (
+          <ul className="flex animate-aparecer flex-col gap-1.5 text-[0.625rem] [animation-delay:1000ms]">
+            <li className="flex items-center gap-1.5">
+              <CalendarDays className="size-3.5 shrink-0 text-lago-500" strokeWidth={2.25} />
+              <span className="truncate">{fechaHora(oferta.inicio, oferta.lugar.zonaHoraria, idioma)}</span>
+            </li>
+            <li className="flex items-center gap-1.5">
+              <MapPin className="size-3.5 shrink-0 text-lago-500" strokeWidth={2.25} />
+              <span className="truncate">
+                <span className="text-tinta-suave">{textos.encuentro}:</span> {oferta.lugar.nombre}
+              </span>
+            </li>
+            {van > 0 && (
+              <li className="flex items-center gap-1.5">
+                <UsersRound className="size-3.5 shrink-0 text-lago-500" strokeWidth={2.25} />
+                {interpolar(textos.van, { n: van })}
+              </li>
             )}
-            style={{ animationDelay: `${150 + i * 450}ms` }}
-          >
-            {m}
-          </p>
-        ))}
+          </ul>
+        )}
       </div>
-      <div className="mx-3 mb-6 flex h-9 items-center justify-between rounded-full border border-linea pr-1 pl-3.5 text-[0.625rem] text-tinta-suave">
-        {textos.escribe}
-        <span className="flex size-7 items-center justify-center rounded-full bg-lago-500 text-white">
-          <SendHorizontal className="size-3.5" strokeWidth={2.25} />
-        </span>
-      </div>
-    </div>
+    </ConPestanas>
   );
 }
 

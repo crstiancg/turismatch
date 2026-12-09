@@ -2,18 +2,24 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { CalendarDays, CalendarPlus } from "lucide-react";
+import { CalendarDays, CalendarPlus, UsersRound } from "lucide-react";
 import { useComun, useRuta } from "@/components/app/contexto";
 import { botonVariantes } from "@/components/ui/boton";
-import { ErrorCarga, Esqueleto, VacioConIcono } from "@/components/ui/estados";
+import { ErrorCarga, VacioConIcono } from "@/components/ui/estados";
 import { Paginacion } from "@/components/ui/paginacion";
-import { TarjetaOferta } from "@/features/ofertas/tarjeta-oferta";
+import { InsigniaMosaico, MosaicoSalida, RejillaMosaicos } from "@/features/ofertas/mosaico-salida";
 import { useBuscarOfertas } from "@/features/ofertas/use-ofertas";
 import type { Diccionario } from "@/i18n/diccionarios";
 import { mensajeDeError } from "@/lib/api/errores";
+import { interpolar } from "@/lib/formato";
 import { cn } from "@/lib/utils";
 
 type Textos = Diccionario["anfitriones"]["publico"];
+
+/** "3 cupos libres", "Queda 1 cupo" o "Sin cupos". */
+function textoCupos(n: number, t: Diccionario["ofertas"]["tarjeta"]) {
+  return n === 0 ? t.agotada : n === 1 ? t.unCupo : interpolar(t.cupos, { n });
+}
 
 /** Las próximas experiencias publicadas del anfitrión (la misma búsqueda de Explorar, filtrada por él). */
 export function ExperienciasAnfitrion({ anfitrionId, esPropio, textos, textosTarjeta }: { anfitrionId: string; esPropio: boolean; textos: Textos; textosTarjeta: Diccionario["ofertas"]["tarjeta"] }) {
@@ -22,15 +28,7 @@ export function ExperienciasAnfitrion({ anfitrionId, esPropio, textos, textosTar
   const [pagina, setPagina] = useState(0);
   const ofertas = useBuscarOfertas({ anfitrion: anfitrionId, pagina });
 
-  if (ofertas.isPending) {
-    return (
-      <div aria-busy className="grid gap-x-5 gap-y-10 pt-6 sm:grid-cols-2 lg:grid-cols-3">
-        {Array.from({ length: 3 }, (_, i) => (
-          <Esqueleto key={i} className="aspect-[4/3] rounded-3xl" />
-        ))}
-      </div>
-    );
-  }
+  if (ofertas.isPending) return <RejillaMosaicos cargando />;
   if (ofertas.isError) {
     return <ErrorCarga mensaje={mensajeDeError(ofertas.error, comun.errorGenerico)} reintentar={() => ofertas.refetch()} textoReintentar={comun.reintentar} />;
   }
@@ -53,11 +51,25 @@ export function ExperienciasAnfitrion({ anfitrionId, esPropio, textos, textosTar
 
   return (
     <>
-      <div className="grid gap-x-5 gap-y-10 pt-6 sm:grid-cols-2 lg:grid-cols-3">
-        {ofertas.data.content.map((o) => (
-          <TarjetaOferta key={o.id} oferta={o} href={ruta(`/ofertas/${o.id}`)} textos={textosTarjeta} />
-        ))}
-      </div>
+      <RejillaMosaicos>
+        {ofertas.data.content.map((o) => {
+          const cupos = textoCupos(o.cuposDisponibles, textosTarjeta);
+          return (
+            <MosaicoSalida
+              key={o.id}
+              href={ruta(`/ofertas/${o.id}`)}
+              titulo={o.titulo}
+              lugar={o.lugar.nombre}
+              fotoUrl={o.fotoUrl}
+              inicio={o.inicio}
+              zonaHoraria={o.lugar.zonaHoraria}
+              detalle={cupos}
+              apagada={o.cuposDisponibles === 0}
+              insignia={<InsigniaMosaico icono={<UsersRound aria-hidden />} corto={String(o.cuposDisponibles)} largo={cupos} tono={o.cuposDisponibles === 0 ? "acento" : "oscuro"} />}
+            />
+          );
+        })}
+      </RejillaMosaicos>
       <Paginacion pagina={pagina} totalPaginas={ofertas.data.totalPages} alCambiar={setPagina} anterior={comun.anterior} siguiente={comun.siguiente} />
     </>
   );

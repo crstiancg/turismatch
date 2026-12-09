@@ -1686,6 +1686,7 @@ export interface components {
             estado: string;
             /** Format: int32 */
             cuposDisponibles: number;
+            fotoUrl?: string;
         };
         SolicitudVista: {
             /** Format: uuid */

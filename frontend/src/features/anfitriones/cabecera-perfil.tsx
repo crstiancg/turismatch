@@ -124,7 +124,7 @@ function Cifra({ valor, icono, etiqueta, alPulsar }: { valor: number | string | 
 }
 
 /** La presentación en tres líneas, con "más" si no cabe (se mide: depende del ancho y de la letra). */
-function Presentacion({ texto, textoMas }: { texto: string; textoMas: string }) {
+export function Presentacion({ texto, textoMas }: { texto: string; textoMas: string }) {
   const parrafo = useRef<HTMLParagraphElement>(null);
   const [completa, setCompleta] = useState(false);
   const [desborda, setDesborda] = useState(false);

@@ -51,7 +51,7 @@ export function BarraAdmin({ textos }: { textos: Textos }) {
   const activo = (s: Seccion) => (s.exacto ? camino === s.href : camino.startsWith(s.href));
 
   return (
-    <aside className="sticky top-0 hidden h-dvh w-72 shrink-0 flex-col border-r border-linea bg-superficie px-4 py-6 lg:flex">
+    <aside className="sticky top-0 hidden h-dvh w-72 shrink-0 flex-col border-r border-linea bg-fondo px-4 py-6 lg:flex">
       <Link href={ruta("/admin")} className="mb-8 flex items-center gap-2 px-2">
         <Marca />
         <EtiquetaAdmin texto={textos.etiquetaCorta} />
@@ -63,7 +63,7 @@ export function BarraAdmin({ textos }: { textos: Textos }) {
               <Link
                 href={s.href}
                 aria-current={activo(s) ? "page" : undefined}
-                className={cn("flex items-start gap-3 rounded-xl px-3 py-2.5", activo(s) ? "bg-fondo shadow-[0_0_0_1px_var(--linea)]" : "hover:bg-fondo/60")}
+                className={cn("flex items-start gap-3 rounded-xl px-3 py-2.5", activo(s) ? "bg-superficie" : "hover:bg-superficie/60")}
               >
                 <s.Icono aria-hidden className={cn("mt-0.5 size-5 shrink-0", activo(s) ? "text-lago-500 dark:text-lago-400" : "text-tinta-suave")} />
                 <span className="min-w-0 flex-1">
@@ -85,7 +85,7 @@ export function BarraAdmin({ textos }: { textos: Textos }) {
             <span className="min-w-0 truncate text-sm font-medium">{cuenta.nombre}</span>
           </div>
         )}
-        <Link href={ruta("/inicio")} className="flex items-center gap-2 rounded-xl px-3 py-2 text-sm text-tinta-suave hover:bg-fondo/60 hover:text-tinta">
+        <Link href={ruta("/inicio")} className="flex items-center gap-2 rounded-xl px-3 py-2 text-sm text-tinta-suave hover:bg-superficie/60 hover:text-tinta">
           <ArrowLeft aria-hidden className="size-4" />
           {textos.volver}
         </Link>

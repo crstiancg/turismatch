@@ -11,7 +11,7 @@ Lo que un anfitrión verificado propone en un lugar: fecha y hora, duración, cu
 
 ## Dónde está el código
 - Backend: `backend/src/main/java/pe/turismomach/ofertas/`
-  - Raíz (API pública): `OfertasApi`, `OfertaResumen`, evento `OfertaCancelada`
+  - Raíz (API pública): `OfertasApi`, `OfertaResumen` (con `fotoUrl`: la primera foto de la oferta o la del lugar), evento `OfertaCancelada`
   - `api/`: `OfertasController`
   - `application/`: `OfertasService` (catálogo público y gestión del anfitrión), `OfertasApiImpl` (cupos, moderación), `VistaOfertas` (tarjetas en lote)
   - `domain/`: `Oferta` (reglas de fechas, cupos y estados), `OfertaFoto`, `EstadoOferta`
@@ -84,3 +84,5 @@ Anfitrión (`oferta:publicar`; solo las propias):
 - 2026-12-07: filtro `anfitrion` en la búsqueda (pestaña Experiencias del perfil del anfitrión)
 - 2026-12-09: categorías en las salidas (1 a 3), «Para ti» en el inicio y vista previa sin cuenta ([[ADR-0016 Acceso solo con cuenta, bienvenida y categorías]])
 - 2026-12-09: panel de la salida rediseñado: quiénes van con sus caras, contador de personas, mensaje con ideas y estados "Pediste unirte" / "¡Vas!"
+- 2026-12-09: `OfertaResumen` lleva `fotoUrl` (la de la oferta o la del lugar), para la rejilla de salidas del perfil
+- 2026-12-09: `features/ofertas/mosaico-salida.tsx` (`RejillaMosaicos`, `MosaicoSalida`, `InsigniaMosaico`): la salida como foto cuadrada en rejilla de 3, compartida por el perfil de anfitrión y el perfil propio

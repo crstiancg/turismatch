@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { BadgeCheck, Heart, MessageCircle } from "lucide-react";
+import { BadgeCheck, Heart, MapPin } from "lucide-react";
 import type { Diccionario } from "@/i18n/diccionarios";
 import { cn } from "@/lib/utils";
 import { ANCHO, NumeroPaso, TITULO_SECCION } from "./partes";
@@ -73,7 +73,7 @@ export function ComoFunciona({ textos }: { textos: Textos }) {
   );
 }
 
-/** Lo que flota alrededor del celular: un corazón, el visto de verificado y un globo de chat. Decorativo. */
+/** Lo que flota alrededor del celular: un corazón, el visto de verificado y el punto de encuentro. Decorativo. */
 function Stickers({ paso }: { paso: number }) {
   const base = "absolute z-10 flex items-center justify-center rounded-full shadow-[0_18px_40px_-16px_rgb(22_9_38/0.45)] transition-[scale] duration-500 ease-resorte";
   return (
@@ -85,7 +85,7 @@ function Stickers({ paso }: { paso: number }) {
         <BadgeCheck className="size-7" strokeWidth={2.25} />
       </span>
       <span className={cn(base, "bottom-20 -left-12 size-[4.5rem] animate-flotar bg-lago-500 text-white [animation-delay:-4s]", paso === 2 && "scale-115")}>
-        <MessageCircle className="size-8" fill="currentColor" strokeWidth={0} />
+        <MapPin className="size-8" strokeWidth={2.25} />
       </span>
     </div>
   );

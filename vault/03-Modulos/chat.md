@@ -82,3 +82,4 @@ Con sesión (`chat:usar`, solo participantes; una conversación ajena responde 4
 - 2026-12-07: flecha ← en la cabecera del chat para volver a la bandeja, con los no leídos de las demás conversaciones
 - 2026-12-07: con un chat abierto la columna ya no desaparece: se pliega dejando "Mensajes" y el buscador arriba para desplegar la lista
 - 2026-12-09: apagado en el frontend hasta nuevo aviso (`CHAT_ACTIVO`); su columna de la derecha la ocupan los avisos
+- 2026-12-09: la portada y el registro ya no prometen chat ("Conversa antes de ir" y el celular con mensajes pasaron a "¡Vas!" con hora y punto de encuentro); si se reactiva, volver a contarlo ahí

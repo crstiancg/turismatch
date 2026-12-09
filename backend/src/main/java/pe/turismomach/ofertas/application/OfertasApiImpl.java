@@ -4,6 +4,7 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import pe.turismomach.compartido.almacenamiento.AlmacenamientoArchivos;
 import pe.turismomach.compartido.auditoria.Auditoria;
 import pe.turismomach.compartido.exception.AppException;
 import pe.turismomach.lugares.LugarResumen;
@@ -13,6 +14,8 @@ import pe.turismomach.ofertas.OfertaResumen;
 import pe.turismomach.ofertas.OfertasApi;
 import pe.turismomach.ofertas.domain.EstadoOferta;
 import pe.turismomach.ofertas.domain.Oferta;
+import pe.turismomach.ofertas.domain.OfertaFoto;
+import pe.turismomach.ofertas.infrastructure.OfertaFotoRepository;
 import pe.turismomach.ofertas.infrastructure.OfertaRepository;
 
 import java.time.Instant;
@@ -30,6 +33,8 @@ import java.util.stream.Collectors;
 class OfertasApiImpl implements OfertasApi {
 
     private final OfertaRepository ofertas;
+    private final OfertaFotoRepository fotos;
+    private final AlmacenamientoArchivos archivos;
     private final LugaresApi lugares;
     private final Auditoria auditoria;
     private final ApplicationEventPublisher eventos;
@@ -45,11 +50,14 @@ class OfertasApiImpl implements OfertasApi {
     public Map<UUID, OfertaResumen> resumenes(Collection<UUID> ofertaIds) {
         List<Oferta> lista = ofertas.findAllById(Set.copyOf(ofertaIds));
         Map<UUID, LugarResumen> lugaresPorId = lugares.resumenes(lista.stream().map(Oferta::getLugarId).toList());
+        Map<UUID, String> portada = fotos.findByOfertaIdInOrderByOrdenAscCreatedAtAsc(lista.stream().map(Oferta::getId).toList())
+                .stream().collect(Collectors.toMap(OfertaFoto::getOfertaId, f -> archivos.urlPublica(f.getClave()), (a, b) -> a));
         return lista.stream().map(o -> {
             LugarResumen l = lugaresPorId.get(o.getLugarId());
             return new OfertaResumen(o.getId(), o.getTitulo(), o.getAnfitrionId(), o.getLugarId(),
                     l == null ? "" : l.nombre(), l == null ? "America/Lima" : l.zonaHoraria(),
-                    o.getInicio(), o.getDuracionMin(), o.getEstado().name(), o.cuposDisponibles());
+                    o.getInicio(), o.getDuracionMin(), o.getEstado().name(), o.cuposDisponibles(),
+                    portada.getOrDefault(o.getId(), l == null ? null : l.fotoUrl()));
         }).collect(Collectors.toMap(OfertaResumen::id, Function.identity()));
     }
 

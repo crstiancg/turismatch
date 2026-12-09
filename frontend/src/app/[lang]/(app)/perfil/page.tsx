@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Suspense } from "react";
 import { Contenedor } from "@/components/app/contenedor";
 import { Cargando } from "@/components/ui/estados";
-import { MiPerfil } from "@/features/identidad/mi-perfil";
+import { MiPerfil } from "@/features/identidad/perfil/mi-perfil";
 import { obtenerDiccionario } from "@/i18n/diccionarios";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -14,7 +14,7 @@ export default async function Perfil() {
   return (
     <Contenedor>
       <Suspense fallback={<Cargando texto={t.comun.cargando} />}>
-        <MiPerfil textos={t.perfil} validacion={t.acceso.validacion} />
+        <MiPerfil textos={t.perfil} textoVerificado={t.anfitriones.verificado} />
       </Suspense>
     </Contenedor>
   );

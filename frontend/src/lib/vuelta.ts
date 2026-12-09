@@ -11,6 +11,7 @@ const REGLAS: readonly [RegExp, string][] = [
   [/^\/anfitrion\/ofertas\/[^/]+/, "/anfitrion/ofertas"],
   [/^\/anfitrion\/[^/]+/, "/anfitrion"],
   [/^\/avisos\/?$/, "/inicio"],
+  [/^\/perfil\/[^/]+/, "/perfil"],
 ];
 
 export function destinoDeVuelta(camino: string): string | null {

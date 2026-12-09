@@ -88,7 +88,7 @@ export function BarraLateral({ textos }: { textos: Textos }) {
   const { items, cuenta, estado, esAdmin, esAnfitrion } = useItems(textos);
 
   return (
-    <aside className="sticky top-0 hidden h-dvh w-[4.75rem] shrink-0 flex-col border-r border-linea bg-fondo-marca px-3 py-6 lg:flex xl:w-64">
+    <aside className="sticky top-0 hidden h-dvh w-[4.75rem] shrink-0 flex-col border-r border-linea bg-fondo px-3 py-6 lg:flex xl:w-64">
       <Link href={ruta("/inicio")} className="mb-8 flex h-10 items-center px-2.5" aria-label="turismomach">
         <Marca compacta className="xl:hidden" />
         <Marca className="hidden xl:inline-flex" />

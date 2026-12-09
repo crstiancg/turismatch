@@ -63,13 +63,17 @@ Admin (`usuario:gestionar`):
 - `lib/api/cliente.ts`: `api` (openapi-fetch) con `fetchConSesion`. Espera a que la sesión deje de estar "iniciando", agrega el Bearer y, ante un 401, renueva **una sola vez para todas las peticiones a la vez** (`renovarSesion`) y reintenta.
 - `components/providers.tsx` (`CicloDeSesion`): renueva la sesión al cargar la app; al quedar anónimo borra de la caché todo lo que no empieza con `"publico"`. Con sesión guarda la cookie `tm_conoce` (`lib/portada.ts`): ese navegador ya no ve la portada y entra directo al inicio ([[ADR-0011 Portada en la raíz y el inicio en su propia ruta]]).
 - `components/app/protegido.tsx`: sin sesión lleva a `/ingresar?volver=…`; con `rol`, sin ese rol muestra "sin acceso".
-- `features/identidad/`: `esquemas.ts` (zod con las reglas del backend: contraseña de 10 a 72 caracteres, con letra y número), `use-acceso.ts`, `formularios-acceso.tsx`, `use-perfil.ts`, `mi-perfil.tsx`.
+- `features/identidad/`: `esquemas.ts` (zod con las reglas del backend: contraseña de 10 a 72 caracteres, con letra y número), `use-acceso.ts`, `formularios-acceso.tsx`, `use-perfil.ts`.
 - `lib/formularios.ts`: `destinoSeguro(volver)` solo acepta rutas internas (evita redirecciones abiertas); `mostrarErrorDeEnvio` pone los errores por campo del backend en el formulario.
 - **Acceso** ([[ADR-0016 Acceso solo con cuenta, bienvenida y categorías]]): las páginas `/ingresar`, `/registro`, `/recuperar`, `/restablecer?token=` y `/bienvenida` están en el grupo `app/[lang]/(acceso)/`, en oscuro, con `components/app/marco-acceso.tsx` (fotos en movimiento).
 - `CuentaActual.bienvenidaPendiente`: tras entrar, si es `true` va a `/bienvenida?volver=…`; tras registrarse, siempre. La puerta de la app (`components/app/puerta-app.tsx`) hace lo mismo con quien llega directo.
-- `features/identidad/bienvenida/` (con el marco `MarcoPasos`/`TituloPaso` de `components/app/marco-pasos.tsx` y las fichas de `features/categorias/mosaico-categorias.tsx`, compartidos con la solicitud de [[anfitriones]]): 3 pasos (`paso-origen.tsx`, `paso-gustos.tsx`, `paso-listo.tsx`); `use-gustos.ts`; `lib/origen.ts` (25 regiones y países con `Intl.DisplayNames`). Desde el perfil, «Cambiar mis gustos» abre la misma bienvenida con `?volver=/perfil`.
+- `features/identidad/bienvenida/` (con el marco `MarcoPasos`/`TituloPaso` de `components/app/marco-pasos.tsx` y las fichas de `features/categorias/mosaico-categorias.tsx`, compartidos con la solicitud de [[anfitriones]]): 3 pasos (`paso-origen.tsx`, `paso-gustos.tsx`, `paso-listo.tsx`); `use-gustos.ts`; `lib/origen.ts` (25 regiones y países con `Intl.DisplayNames`). Desde «Editar perfil», «Cambiar mis gustos» abre la misma bienvenida con `?volver=/perfil/editar` (con ✕ para salir sin guardar).
 - Cerrar sesión borra `tm_conoce` (`olvidarQueConoce`): ese navegador vuelve a ver la portada.
-- Otras páginas: `/perfil`; admin `/admin/usuarios` (`features/admin/usuarios-admin.tsx`). Ingresar y registrarse respetan `?volver=` (registro: por defecto `/lugares`; ingreso: `/inicio`).
+- Perfil propio, como una red social (`features/identidad/perfil/`):
+  - `/perfil` (`mi-perfil.tsx`, `cabecera-mi-perfil.tsx`): foto con anillo amarillo, nombre (con la marca de verificado si es anfitrión), cifras (salidas a las que fue, próximas y reseñas escritas), presentación con "más", de dónde es, idiomas, gustos y "desde"; botones Editar perfil, Mi perfil de anfitrión (si lo es) y ⚙. A quien no es anfitrión, una línea amarilla para serlo. Debajo, pestañas Próximas · Fuiste con sus salidas en rejilla de fotos (`rejilla-salidas.tsx`, con el `MosaicoSalida` de [[ofertas]]), repartidas por `repartir-salidas.ts` (con test) a partir de la primera página (20) de `GET /api/solicitudes/mias`.
+  - `/perfil/editar` (`editar-perfil.tsx`): foto, nombre, presentación, ciudad, idiomas y gustos.
+  - `/perfil/ajustes` (`ajustes-cuenta.tsx`): correo, contraseña y cerrar sesión.
+- Otras páginas: admin `/admin/usuarios` (`features/admin/usuarios-admin.tsx`). Ingresar y registrarse respetan `?volver=` (registro: por defecto `/lugares`; ingreso: `/inicio`).
 
 ## Notas no obvias
 - `CuentasEnCache.olvidar()` invalida al instante **y otra vez al terminar la transacción**: si una petición concurrente recarga la cuenta antes del commit, se quedaría un minuto con roles o estado viejos (pasaba en los tests: un admin recién nombrado recibía 403).
@@ -95,3 +99,4 @@ Admin (`usuario:gestionar`):
 - 2026-12-07: frontend hecho (typecheck, lint, Vitest y build pasan); falta recorrerlo en el navegador
 - 2026-12-09: gustos (país, región e intereses con [[categorias]]), `bienvenidaPendiente`, páginas de acceso rediseñadas en `(acceso)` y puerta de la app ([[ADR-0016 Acceso solo con cuenta, bienvenida y categorías]])
 - 2026-12-09: ojo para ver la contraseña (`EntradaContrasena`) en todos los formularios con contraseña
+- 2026-12-09: `/perfil` pasa de formulario a perfil tipo red social (cifras, rejilla de salidas Próximas · Fuiste); editar y configuración en `/perfil/editar` y `/perfil/ajustes`

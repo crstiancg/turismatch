@@ -11,6 +11,7 @@ describe("destinoDeVuelta", () => {
     expect(destinoDeVuelta("/es/anfitrion/publicaciones/nueva")).toBe("/es/anfitrion");
     expect(destinoDeVuelta("/es/anfitrion/perfil")).toBe("/es/anfitrion");
     expect(destinoDeVuelta("/es/avisos")).toBe("/es/inicio");
+    expect(destinoDeVuelta("/es/perfil/editar")).toBe("/es/perfil");
   });
 
   it("las secciones principales no tienen vuelta", () => {

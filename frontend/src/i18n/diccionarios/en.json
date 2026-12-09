@@ -126,7 +126,7 @@
     },
     "registro": {
       "titulo": "Join turismomach",
-      "subtitulo": "Join outings all over Peru, chat with whoever organizes them and never go alone.",
+      "subtitulo": "Join outings all over Peru, meet whoever organizes them and never go alone.",
       "boton": "Create account",
       "yaTienes": "Already have an account?",
       "ingresar": "Sign in"
@@ -152,7 +152,7 @@
     }
   },
   "perfil": {
-    "titulo": "Your account",
+    "titulo": "Your profile",
     "tuPerfil": "Your profile",
     "nombre": "Name",
     "bio": "About you",
@@ -174,7 +174,41 @@
     "cerrarSesion": "Sign out",
     "gustos": "Your interests",
     "gustosAyuda": "We use them to build your feed and connect you with people like you.",
-    "cambiarGustos": "Change my interests"
+    "cambiarGustos": "Change my interests",
+    "editarTitulo": "Edit profile",
+    "ajustesTitulo": "Settings",
+    "editar": "Edit profile",
+    "ajustes": "Settings",
+    "perfilAnfitrion": "My host profile",
+    "cifras": "Your numbers",
+    "salida": "outing",
+    "salidas": "outings",
+    "proxima": "upcoming",
+    "proximas": "upcoming",
+    "resena": "review",
+    "resenas": "reviews",
+    "habla": "Speaks",
+    "desde": "On turismomach since {fecha}",
+    "sinBio": "Tell people who you are: hosts see it when you ask to join.",
+    "agregarBio": "Write my intro",
+    "pestanas": {
+      "etiqueta": "Your outings",
+      "proximas": "Upcoming",
+      "fuiste": "You went"
+    },
+    "pendiente": "Pending",
+    "vacioProximas": "No outings coming up yet",
+    "vacioProximasAyuda": "Explore and join one: that's how you don't go alone.",
+    "explorar": "Explore outings",
+    "vacioFuiste": "The outings you go to will show up here",
+    "vacioFuisteAyuda": "Every outing you join stays on your profile, like a keepsake.",
+    "serAnfitrion": {
+      "titulo": "Do you organize outings too?",
+      "texto": "Become a host and bring people along.",
+      "boton": "Become a host"
+    },
+    "correo": "Your email",
+    "mas": "more"
   },
   "lugares": {
     "titulo": "Places",
@@ -1105,7 +1139,7 @@
   "portada": {
     "meta": {
       "titulo": "turismomach: find someone to go with",
-      "descripcion": "The social network so you never go alone: join outings with verified people to places all over Peru, on your own, with a friend or as a group. Join for free or browse without an account."
+      "descripcion": "The social network so you never go alone: join outings with verified people to places all over Peru, on your own, with a friend or as a group. Join for free."
     },
     "cabecera": {
       "secciones": "Sections",
@@ -1122,7 +1156,7 @@
       "tituloCompleto": "Who's going this weekend? Find someone to go with.",
       "antes": "Who's going",
       "despues": "this weekend?",
-      "texto": "turismomach is the social network so you never go alone. Someone plans an outing to the lake, a viewpoint or a festival, and you join on your own, with a friend or with your group. You chat first and meet there.",
+      "texto": "turismomach is the social network so you never go alone. Someone plans an outing to the lake, a viewpoint or a festival, and you join on your own, with a friend or with your group. You meet there and come back with more friends.",
       "unete": "Join for free",
       "explorar": "I have an account",
       "anfitriones": "{n} verified hosts",
@@ -1132,7 +1166,7 @@
       "fichas": [
         "Solo, with friends or as a group",
         "Verified people",
-        "Chat before you go"
+        "Places all over Peru"
       ]
     },
     "cintas": {
@@ -1294,8 +1328,8 @@
           "texto": "See who's planning it, their photos and what others say. Join on your own or with friends, and they reply."
         },
         {
-          "titulo": "Chat and go",
-          "texto": "If they accept you, a chat opens to agree on a meeting point. When you're back, share how it went."
+          "titulo": "Get in and go",
+          "texto": "When they accept you, we let you know the time and the meeting point. When you're back, share how it went."
         }
       ],
       "telefono": {
@@ -1303,14 +1337,10 @@
         "cerca": "To discover",
         "quieroIr": "I want to go",
         "cupos": "{n} spots left",
-        "mensajes": [
-          "Hi! You're in for Saturday. There are five of us.",
-          "Great! Where do we meet?",
-          "At the square, 7:30 a.m. Bring a jacket and sunscreen.",
-          "I'll be there! Bringing a friend."
-        ],
-        "escribe": "Write a message",
-        "enLinea": "Online"
+        "aceptado": "{nombre} accepted you",
+        "vas": "You're in!",
+        "encuentro": "Meeting point",
+        "van": "{n} going"
       }
     },
     "gente": {
@@ -1335,7 +1365,7 @@
     },
     "serAnfitrion": {
       "titulo": "Always got a plan? Invite more people.",
-      "texto": "Heading to the lake on Sunday, hiking up to a viewpoint or never missing the town festival? Post it as an outing and bring people along: one, two or a whole group. Share photos and chat with whoever joins.",
+      "texto": "Heading to the lake on Sunday, hiking up to a viewpoint or never missing the town festival? Post it as an outing and bring people along: one, two or a whole group. Share photos and choose who joins.",
       "pasos": [
         {
           "titulo": "Create your account",
@@ -1386,7 +1416,7 @@
         },
         {
           "pregunta": "Do I need an account to look around?",
-          "respuesta": "No. You can browse places, outings and profiles without one. You need it to join, chat or leave a review."
+          "respuesta": "Yes, and it's free. Without one you only see this page and the outings someone shares with you. With an account you see places, outings and profiles, join and leave reviews."
         },
         {
           "pregunta": "How do I know someone is trustworthy?",

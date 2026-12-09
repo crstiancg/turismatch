@@ -12,7 +12,6 @@ import { Protegido } from "@/components/app/protegido";
 import { Avatar } from "@/components/ui/avatar";
 import { Boton, botonVariantes } from "@/components/ui/boton";
 import { AreaTexto, Campo, Entrada, ariaCampo } from "@/components/ui/campo";
-import { EntradaContrasena } from "@/components/ui/entrada-contrasena";
 import { Cargando, ErrorCarga } from "@/components/ui/estados";
 import { TituloPagina } from "@/components/ui/titulo-pagina";
 import { ChipsCategorias } from "@/features/categorias/chips-categorias";
@@ -20,12 +19,8 @@ import type { Diccionario } from "@/i18n/diccionarios";
 import type { Esquemas } from "@/lib/api/cliente";
 import { mensajeDeError } from "@/lib/api/errores";
 import { mostrarErrorDeEnvio } from "@/lib/formularios";
-import { olvidarQueConoce } from "@/lib/portada";
 import { MAXIMO_IMAGEN_BYTES, TIPOS_IMAGEN, reducirImagen } from "@/lib/imagen";
-import { useSesion } from "@/lib/sesion/almacen";
-import { esquemaCambiarPassword } from "./esquemas";
-import { useSalir } from "./use-acceso";
-import { useCambiarPassword, useFotoPerfil, useGuardarPerfil, useMiPerfil } from "./use-perfil";
+import { useFotoPerfil, useGuardarPerfil, useMiPerfil } from "../use-perfil";
 
 type Textos = Diccionario["perfil"];
 type Validacion = Diccionario["acceso"]["validacion"];
@@ -96,9 +91,9 @@ function FotoPerfil({ perfil, textos }: { perfil: Esquemas["PerfilPublico"]; tex
     subir.mutate(foto, { onError: (e) => toast.error(mensajeDeError(e, comun.errorGenerico)) });
   };
   return (
-    <div className="flex items-center gap-5">
-      <Avatar nombre={perfil.nombre} fotoUrl={perfil.fotoUrl} tamano="lg" />
-      <div className="flex flex-wrap gap-2">
+    <div className="flex flex-col items-center gap-4">
+      <Avatar nombre={perfil.nombre} fotoUrl={perfil.fotoUrl} tamano="perfil" className="ring-2 ring-inti-500 ring-offset-4 ring-offset-fondo" />
+      <div className="flex flex-wrap justify-center gap-2">
         <input ref={archivo} type="file" accept={TIPOS_IMAGEN} className="sr-only" aria-label={textos.cambiarFoto} onChange={(e) => void alElegir(e.target.files?.[0])} />
         <Boton variante="secundario" tamano="sm" cargando={subir.isPending} onClick={() => archivo.current?.click()}>
           {perfil.fotoUrl ? textos.cambiarFoto : textos.subirFoto}
@@ -113,55 +108,22 @@ function FotoPerfil({ perfil, textos }: { perfil: Esquemas["PerfilPublico"]; tex
   );
 }
 
-function CambiarPassword({ textos, validacion }: { textos: Textos; validacion: Validacion }) {
-  const comun = useComun();
-  const cambiar = useCambiarPassword();
-  const form = useForm<z.infer<ReturnType<typeof esquemaCambiarPassword>>>({ resolver: zodResolver(esquemaCambiarPassword(validacion)) });
-  const { errors } = form.formState;
-  const enviar = form.handleSubmit((v) =>
-    cambiar.mutate(v, {
-      onSuccess: () => {
-        toast.success(textos.passwordCambiada);
-        form.reset({ actual: "", nueva: "" });
-      },
-      onError: (e) => mostrarErrorDeEnvio(e, form.setError, ["actual", "nueva"], comun.errorGenerico),
-    }),
-  );
-  return (
-    <form onSubmit={enviar} noValidate className="flex flex-col gap-4">
-      <Campo id="actual" etiqueta={textos.passwordActual} error={errors.actual?.message}>
-        <EntradaContrasena etiquetas={comun.contrasena} autoComplete="current-password" {...ariaCampo("actual", errors.actual?.message)} {...form.register("actual")} />
-      </Campo>
-      <Campo id="nueva" etiqueta={textos.passwordNueva} error={errors.nueva?.message} ayuda={textos.passwordAyuda}>
-        <EntradaContrasena etiquetas={comun.contrasena} autoComplete="new-password" {...ariaCampo("nueva", errors.nueva?.message)} {...form.register("nueva")} />
-      </Campo>
-      <Boton type="submit" variante="secundario" className="self-start" cargando={cambiar.isPending}>
-        {textos.cambiarPassword}
-      </Boton>
-    </form>
-  );
-}
-
 function Contenido({ textos, validacion }: { textos: Textos; validacion: Validacion }) {
   const comun = useComun();
   const ruta = useRuta();
-  const email = useSesion((s) => s.cuenta?.email);
   const perfil = useMiPerfil();
-  const salir = useSalir();
 
   if (perfil.isPending) return <Cargando texto={comun.cargando} />;
   if (perfil.isError) return <ErrorCarga mensaje={mensajeDeError(perfil.error, comun.errorGenerico)} reintentar={() => perfil.refetch()} textoReintentar={comun.reintentar} />;
 
   return (
-    <div className="mx-auto flex max-w-2xl flex-col gap-6">
-      <TituloPagina titulo={textos.titulo} subtitulo={email} />
+    <div className="mx-auto flex max-w-2xl flex-col gap-8">
+      <TituloPagina titulo={textos.editarTitulo} />
+      <FotoPerfil perfil={perfil.data} textos={textos} />
       <section aria-labelledby="perfil-datos" className={seccion}>
-        <h2 id="perfil-datos" className="mb-6 text-lg font-semibold">
+        <h2 id="perfil-datos" className="sr-only">
           {textos.tuPerfil}
         </h2>
-        <div className="mb-6">
-          <FotoPerfil perfil={perfil.data} textos={textos} />
-        </div>
         <DatosPerfil perfil={perfil.data} textos={textos} validacion={validacion} />
       </section>
       <section aria-labelledby="perfil-gustos" className={seccion}>
@@ -170,31 +132,16 @@ function Contenido({ textos, validacion }: { textos: Textos; validacion: Validac
         </h2>
         <p className="mb-4 text-sm text-tinta-suave">{textos.gustosAyuda}</p>
         <ChipsCategorias codigos={perfil.data.intereses} etiqueta={textos.gustos} className="mb-5" />
-        <Link href={`${ruta("/bienvenida")}?volver=${encodeURIComponent(ruta("/perfil"))}`} className={botonVariantes({ variante: "secundario" })}>
+        <Link href={`${ruta("/bienvenida")}?volver=${encodeURIComponent(ruta("/perfil/editar"))}`} className={botonVariantes({ variante: "secundario" })}>
           {textos.cambiarGustos}
         </Link>
       </section>
-      <section aria-labelledby="perfil-seguridad" className={seccion}>
-        <h2 id="perfil-seguridad" className="mb-2 text-lg font-semibold">
-          {textos.seguridad}
-        </h2>
-        <p className="mb-6 text-sm text-tinta-suave">{textos.seguridadAyuda}</p>
-        <CambiarPassword textos={textos} validacion={validacion} />
-      </section>
-      <Boton variante="secundario" className="self-start" cargando={salir.isPending} onClick={() =>
-          salir.mutate(undefined, {
-            // Sin sesión solo queda la portada: se olvida que "ya conoce" y la puerta de la app lleva allá.
-            onSettled: olvidarQueConoce,
-          })
-        }
-      >
-        {textos.cerrarSesion}
-      </Boton>
     </div>
   );
 }
 
-export function MiPerfil(props: { textos: Textos; validacion: Validacion }) {
+/** `/perfil/editar`: foto, datos (nombre, presentación, ciudad, idiomas) y gustos. */
+export function EditarPerfil(props: { textos: Textos; validacion: Validacion }) {
   return (
     <Protegido>
       <Contenido {...props} />

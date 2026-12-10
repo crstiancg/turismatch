@@ -4,6 +4,7 @@ import { cn } from "@/lib/utils";
 import { BotonSerAnfitrion } from "./acciones-portada";
 import { FOTOS } from "./fotos";
 import { ANCHO, CreditoFoto, NumeroPaso, TITULO_SECCION } from "./partes";
+import { enCelular } from "@/lib/tamano-foto";
 
 type Textos = Diccionario["portada"]["serAnfitrion"];
 
@@ -26,7 +27,7 @@ export function ParaAnfitriones({ textos, credito }: { textos: Textos; credito: 
       <div className={cn(ANCHO, "grid items-center gap-16 lg:grid-cols-2 lg:gap-20")}>
         <figure data-revelar className="relative mx-auto w-full max-w-md lg:max-w-none">
           <div className="relative aspect-[4/5] overflow-hidden bg-chicha-950/10 [clip-path:polygon(12%_0,88%_0,100%_100%,0_100%)]">
-            <Image data-paralaje src={FOTOS.punoAmantani.imagen} alt={textos.foto} fill placeholder="blur" sizes="(min-width: 1024px) 560px, 90vw" className="object-cover" />
+            <Image data-paralaje src={FOTOS.punoAmantani.imagen} alt={textos.foto} fill placeholder="blur" sizes={`(min-width: 1024px) 560px, ${enCelular(90)}`} className="object-cover" />
           </div>
           {textos.etiquetas.map((e, i) => (
             <span

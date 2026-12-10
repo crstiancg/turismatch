@@ -6,6 +6,7 @@ import { FOTOS, type ClaveFoto } from "@/features/portada/fotos";
 import { Creditos } from "@/features/portada/partes";
 import { idiomaActual, obtenerDiccionario } from "@/i18n/diccionarios";
 import { cn } from "@/lib/utils";
+import { enCelular } from "@/lib/tamano-foto";
 
 /** Las fotos del panel: lugares reales de todo el Perú (las mismas de la portada, con su crédito abajo). */
 const COLUMNAS: { fotos: ClaveFoto[]; animacion: string }[] = [
@@ -34,7 +35,7 @@ export async function MarcoAcceso({ titulo, subtitulo, children }: { titulo: str
               {/* La lista dos veces: la animación sube media altura y vuelve a empezar sin que se note el corte. */}
               {[...c.fotos, ...c.fotos].map((f, j) => (
                 <div key={j} className={cn("relative mb-4 overflow-hidden rounded-[1.75rem] bg-chicha-700", FORMAS[j % FORMAS.length])}>
-                  <Image src={FOTOS[f].imagen} alt="" placeholder="blur" sizes="(min-width: 1280px) 15vw, 22vw" className="size-full object-cover" />
+                  <Image src={FOTOS[f].imagen} alt="" placeholder="blur" sizes={`(min-width: 1280px) 15vw, ${enCelular(22)}`} className="size-full object-cover" />
                 </div>
               ))}
             </div>

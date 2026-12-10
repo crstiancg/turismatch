@@ -25,6 +25,7 @@ import { cn } from "@/lib/utils";
 import { BotonSeguir } from "./boton-seguir";
 import { MarcaVerificado } from "./insignia-verificado";
 import { useBuscarAnfitriones, usePortadas } from "./use-anfitriones";
+import { enCelular } from "@/lib/tamano-foto";
 
 type Textos = Diccionario["anfitriones"];
 type Tarjeta = Esquemas["AnfitrionTarjeta"];
@@ -199,7 +200,7 @@ function FilaAnfitrion({ anfitrion: a, portadas, cargandoFotos, retraso, textos 
           {fotos.map((f, i) => (
             <li key={f.publicacionId} className={cn(i === 3 && "hidden lg:block")}>
               <Link href={`${perfil}?p=${f.publicacionId}`} className="group/foto relative block aspect-[4/5] overflow-hidden bg-superficie focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-lago-500 sm:rounded-2xl">
-                <FotoSuave src={f.fotoUrl} alt={interpolar(t.fotoDe, { nombre: a.nombre })} fill sizes="(min-width: 1024px) 220px, 33vw" className="object-cover transition-transform duration-500 ease-salida group-hover/foto:scale-[1.06]" />
+                <FotoSuave src={f.fotoUrl} alt={interpolar(t.fotoDe, { nombre: a.nombre })} fill sizes={`(min-width: 1024px) 220px, ${enCelular(33)}`} className="object-cover transition-transform duration-500 ease-salida group-hover/foto:scale-[1.06]" />
               </Link>
             </li>
           ))}

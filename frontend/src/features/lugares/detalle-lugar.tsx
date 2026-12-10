@@ -19,6 +19,7 @@ import { ErrorApi, mensajeDeError } from "@/lib/api/errores";
 import { interpolar } from "@/lib/formato";
 import { useParametro } from "@/lib/use-parametro";
 import { useLugar } from "./use-lugares";
+import { enCelular } from "@/lib/tamano-foto";
 
 type Textos = Diccionario["lugares"];
 
@@ -45,7 +46,7 @@ function Portada({ lugar, textos, anfitriones }: { lugar: Esquemas["LugarDetalle
       <div className="-mx-4 sm:mx-0">
         <CarruselFotos
           fotos={fotos}
-          sizes="(min-width: 1152px) 1152px, 100vw"
+          sizes={`(min-width: 1152px) 1152px, ${enCelular(100)}`}
           className="aspect-[4/3] sm:aspect-[16/9] sm:rounded-3xl lg:aspect-[2/1]"
           textos={{ anterior: comun.fotoAnterior, siguiente: comun.fotoSiguiente, posicion: (n, total) => interpolar(comun.fotoPosicion, { n, total }) }}
           vacio={

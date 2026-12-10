@@ -18,6 +18,7 @@ import { cambiarParametro, conParametro } from "@/lib/url";
 import { cn } from "@/lib/utils";
 import { usePublicacion, usePublicacionesDe, type Publicacion } from "./use-publicaciones";
 import { textoAlternativo, VisorPublicaciones, type TextosPublicaciones } from "./visor-publicacion";
+import { enCelular } from "@/lib/tamano-foto";
 
 type Props = {
   anfitrion: { id: string; nombre: string };
@@ -192,7 +193,7 @@ function Mosaico({ publicacion: p, href, alAbrir, textos, prioridad }: { publica
             src={portada.url}
             alt={varias ? `${textoAlternativo(p, textos)} (${interpolar(textos.variasFotos, { n: p.fotos.length })})` : textoAlternativo(p, textos)}
             fill
-            sizes="(min-width: 960px) 300px, 33vw"
+            sizes={`(min-width: 960px) 300px, ${enCelular(33)}`}
             priority={prioridad}
             className="object-cover transition-[scale] duration-700 ease-salida group-hover:scale-[1.04]"
             onLoad={(e) => recordarProporcion(portada.url, e)}

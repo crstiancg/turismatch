@@ -8,6 +8,7 @@ import type { Diccionario } from "@/i18n/diccionarios";
 import type { Esquemas } from "@/lib/api/cliente";
 import { duracion, fechaHora, interpolar } from "@/lib/formato";
 import { cn } from "@/lib/utils";
+import { enCelular } from "@/lib/tamano-foto";
 
 type Salida = Esquemas["OfertaTarjeta"];
 type Textos = Diccionario["ofertas"]["tarjeta"];
@@ -45,7 +46,7 @@ export function SalidaDestacada({ salida, href, textos }: { salida: Salida; href
       className="group flex h-full flex-col gap-5 rounded-[2rem] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-inti-400"
     >
       <div className="relative aspect-[4/3] overflow-hidden rounded-[2rem] bg-superficie lg:aspect-auto lg:min-h-0 lg:flex-1 [&_img]:transition-transform [&_img]:duration-700 [&_img]:ease-salida [&_img]:group-hover:scale-[1.04]">
-        <FotoLugar url={salida.fotoUrl ?? salida.lugar.fotoUrl} alt={salida.titulo} sizes="(min-width: 1024px) 55vw, 100vw" />
+        <FotoLugar url={salida.fotoUrl ?? salida.lugar.fotoUrl} alt={salida.titulo} sizes={`(min-width: 1024px) 55vw, ${enCelular(100)}`} />
         <span className="absolute top-5 left-5 -rotate-3 rounded-2xl bg-inti-500 px-4 py-2 text-lg font-extrabold tracking-tight text-chicha-950 shadow-[0_6px_0_rgb(22_9_38/0.35)] transition-transform duration-300 ease-resorte group-hover:rotate-0 sm:text-xl">
           {fechaHora(salida.inicio, salida.lugar.zonaHoraria, idioma)}
         </span>
@@ -73,7 +74,7 @@ export function SalidaFila({ salida, href, textos }: { salida: Salida; href: str
       className="group flex h-full gap-5 rounded-[2rem] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-inti-400"
     >
       <div className="relative min-h-48 w-[40%] shrink-0 overflow-hidden rounded-[1.75rem] bg-superficie sm:w-[44%] [&_img]:transition-transform [&_img]:duration-700 [&_img]:ease-salida [&_img]:group-hover:scale-[1.06]">
-        <FotoLugar url={salida.fotoUrl ?? salida.lugar.fotoUrl} alt={salida.titulo} sizes="(min-width: 1024px) 18vw, 40vw" />
+        <FotoLugar url={salida.fotoUrl ?? salida.lugar.fotoUrl} alt={salida.titulo} sizes={`(min-width: 1024px) 18vw, ${enCelular(40)}`} />
       </div>
       <div className="flex min-w-0 flex-1 flex-col justify-center gap-2 py-2">
         <p className="text-sm font-bold text-inti-400 sm:text-base">{fechaHora(salida.inicio, salida.lugar.zonaHoraria, idioma)}</p>

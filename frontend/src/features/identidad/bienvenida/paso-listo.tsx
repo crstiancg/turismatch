@@ -10,6 +10,7 @@ import type { Diccionario } from "@/i18n/diccionarios";
 import { fecha, interpolar } from "@/lib/formato";
 import { TituloPaso } from "@/components/app/marco-pasos";
 import { Icono } from "@/components/ui/iconos";
+import { enCelular } from "@/lib/tamano-foto";
 
 type Textos = Diccionario["bienvenida"];
 
@@ -32,7 +33,7 @@ export function PasoListo({ nombre, intereses, alEntrar, textos }: { nombre: str
         {salidas.map((o, i) => (
           <li key={o.id} style={{ animationDelay: `${200 + i * 90}ms` }} className="flex animate-subir flex-col gap-3">
             <div className="relative aspect-[4/5] overflow-hidden rounded-[1.75rem] bg-superficie">
-              {o.fotoUrl && <FotoSuave src={o.fotoUrl} alt="" fill sizes="(min-width: 640px) 30vw, 100vw" className="object-cover" />}
+              {o.fotoUrl && <FotoSuave src={o.fotoUrl} alt="" fill sizes={`(min-width: 640px) 30vw, ${enCelular(100)}`} className="object-cover" />}
               <span className="absolute top-3 left-3 inline-flex -rotate-3 items-center gap-1.5 rounded-xl bg-inti-500 px-2.5 py-1 text-sm font-extrabold text-chicha-950">
                 <Icono nombre="fecha" aria-hidden className="size-4" />
                 {fecha(o.inicio, idioma)}

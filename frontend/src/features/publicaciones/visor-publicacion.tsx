@@ -20,6 +20,7 @@ import { compartirEnlace } from "@/lib/compartir";
 import { fecha, interpolar, relativo } from "@/lib/formato";
 import { useMedia } from "@/lib/use-media";
 import { useProporcion } from "@/lib/proporcion";
+import { enCelular } from "@/lib/tamano-foto";
 import { cn } from "@/lib/utils";
 import { CarruselFotos, type TextosCarrusel } from "./carrusel-fotos";
 import { MAXIMO_TEXTO, useEditarPublicacion, useEliminarPublicacion, type Publicacion } from "./use-publicaciones";
@@ -222,7 +223,7 @@ function PublicacionApilada({
         alEliminar={alEliminar}
         foto={
           <div className="relative w-full bg-superficie transition-[aspect-ratio] duration-500 ease-salida" style={{ aspectRatio: proporcion }}>
-            <CarruselFotos fotos={publicacion.fotos} alt={textoAlternativo(publicacion, textos)} sizes="100vw" ajuste="cover" textos={textosCarrusel} prioridad={prioridad} alCargarPrimera={alCargar} />
+            <CarruselFotos fotos={publicacion.fotos} alt={textoAlternativo(publicacion, textos)} sizes={enCelular(100)} ajuste="cover" textos={textosCarrusel} prioridad={prioridad} alCargarPrimera={alCargar} />
           </div>
         }
       />

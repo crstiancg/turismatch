@@ -12,6 +12,7 @@ import { interpolar, relativo } from "@/lib/formato";
 import { useProporcion } from "@/lib/proporcion";
 import { cn } from "@/lib/utils";
 import { Verificado } from "./publicacion";
+import { enCelular } from "@/lib/tamano-foto";
 
 type Textos = Diccionario["feed"]["fotoAnfitrion"];
 
@@ -64,7 +65,7 @@ export function FotoAnfitrion({ publicacion: p, textos: t, textoVerificado }: { 
         <CarruselFotos
           fotos={p.fotos}
           alt={alternativo(p, t)}
-          sizes="(min-width: 640px) 608px, 100vw"
+          sizes={`(min-width: 640px) 608px, ${enCelular(100)}`}
           ajuste="cover"
           textos={{ anterior: comun.fotoAnterior, siguiente: comun.fotoSiguiente, fotoDe: comun.fotoPosicion }}
           alCargarPrimera={alCargar}

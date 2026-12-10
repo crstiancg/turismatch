@@ -12,6 +12,7 @@ import type { Diccionario } from "@/i18n/diccionarios";
 import type { Esquemas } from "@/lib/api/cliente";
 import { fechaHora } from "@/lib/formato";
 import { cn } from "@/lib/utils";
+import { enCelular } from "@/lib/tamano-foto";
 
 type Textos = Diccionario["ofertas"]["detalle"];
 
@@ -49,7 +50,7 @@ export function VistaPreviaSalida({ oferta: o, textos }: { oferta: Esquemas["Ofe
           </div>
           <div className="relative aspect-[4/5] overflow-hidden rounded-[2rem] bg-superficie lg:max-h-[calc(100dvh-10rem)]">
             {foto ? (
-              <FotoSuave src={foto} alt="" fill sizes="(min-width: 1024px) 34rem, (min-width: 640px) 36rem, 100vw" className="object-cover" />
+              <FotoSuave src={foto} alt="" fill sizes={`(min-width: 1024px) 34rem, (min-width: 640px) 36rem, ${enCelular(100)}`} className="object-cover" />
             ) : (
               <Icono nombre="altitud" className="absolute inset-0 m-auto size-12 text-tinta-suave" strokeWidth={1.25} />
             )}

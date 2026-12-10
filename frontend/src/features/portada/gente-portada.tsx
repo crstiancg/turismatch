@@ -14,6 +14,7 @@ import { cn } from "@/lib/utils";
 import { useEnlaceApp, useEnlaceSerAnfitrion } from "./acciones-portada";
 import { COLORES_PERSONA } from "./colores";
 import { ANCHO, Seccion } from "./partes";
+import { enCelular } from "@/lib/tamano-foto";
 
 type Textos = Diccionario["portada"]["gente"];
 type Anfitrion = Esquemas["AnfitrionTarjeta"];
@@ -71,7 +72,7 @@ function Persona({ anfitrion: a, color, textos }: { anfitrion: Anfitrion; color:
           )}
         >
           {a.fotoUrl ? (
-            <Image src={a.fotoUrl} alt="" fill sizes="(min-width: 1024px) 300px, 50vw" className="object-cover transition-[scale] duration-700 ease-salida group-hover:scale-105" />
+            <Image src={a.fotoUrl} alt="" fill sizes={`(min-width: 1024px) 300px, ${enCelular(50)}`} className="object-cover transition-[scale] duration-700 ease-salida group-hover:scale-105" />
           ) : (
             <span aria-hidden className="absolute inset-0 flex flex-col items-center justify-center gap-3">
               <span className="text-[clamp(3.5rem,12vw,6rem)] leading-none font-black tracking-[-0.06em] font-stretch-[125%]">{iniciales(a.nombre)}</span>

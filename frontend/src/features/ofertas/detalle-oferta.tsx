@@ -23,6 +23,7 @@ import { useParametro } from "@/lib/use-parametro";
 import { PanelUnirse } from "./panel-unirse";
 import { useOferta } from "./use-ofertas";
 import { VistaPreviaSalida } from "./vista-previa-salida";
+import { enCelular } from "@/lib/tamano-foto";
 
 type Textos = Diccionario["ofertas"];
 
@@ -207,7 +208,7 @@ export function DetalleOferta({
           <div className="-mx-4 sm:mx-0">
             <CarruselFotos
               fotos={fotos}
-              sizes="(min-width: 1024px) 720px, 100vw"
+              sizes={`(min-width: 1024px) 720px, ${enCelular(100)}`}
               className="aspect-[4/3] sm:aspect-[3/2] sm:rounded-3xl"
               textos={{
                 anterior: comun.fotoAnterior,

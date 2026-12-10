@@ -11,6 +11,7 @@ import type { Diccionario } from "@/i18n/diccionarios";
 import type { Esquemas } from "@/lib/api/cliente";
 import { duracion, fechaHora, interpolar, relativo } from "@/lib/formato";
 import { useProporcion } from "@/lib/proporcion";
+import { enCelular } from "@/lib/tamano-foto";
 
 export type TextosPublicacion = Diccionario["feed"]["publicacion"];
 
@@ -72,7 +73,7 @@ export function Publicacion({
         style={{ aspectRatio: proporcion }}
         className="relative block overflow-hidden bg-superficie transition-[aspect-ratio] duration-500 ease-salida sm:rounded-[1.75rem] [&_img]:group-hover/pub:scale-[1.035] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-lago-500"
       >
-        <FotoLugar url={foto} alt={oferta.titulo} sizes="(min-width: 640px) 608px, 100vw" prioridad={prioridad} alCargar={alCargarFoto} />
+        <FotoLugar url={foto} alt={oferta.titulo} sizes={`(min-width: 640px) 608px, ${enCelular(100)}`} prioridad={prioridad} alCargar={alCargarFoto} />
         {/* Cuándo es, como el sticker amarillo de la portada: se lee sobre cielo o lago sin oscurecer la foto. */}
         <span className="absolute top-3.5 left-3.5 inline-flex -rotate-2 items-center gap-1.5 rounded-xl bg-inti-500 py-1.5 pr-3 pl-2.5 text-xs font-extrabold text-chicha-950 shadow-[0_4px_0_rgb(22_9_38/0.3)] transition-transform duration-300 ease-resorte group-hover/pub:rotate-0 sm:text-sm">
           <span aria-hidden className="relative flex size-2">

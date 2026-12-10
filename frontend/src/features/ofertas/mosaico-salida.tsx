@@ -7,6 +7,7 @@ import { Esqueleto } from "@/components/ui/estados";
 import { FotoSuave } from "@/components/ui/foto-suave";
 import { locale } from "@/lib/formato";
 import { cn } from "@/lib/utils";
+import { enCelular } from "@/lib/tamano-foto";
 
 /**
  * Salidas en rejilla de fotos, como las publicaciones de un perfil (mismas medidas: 3 columnas, cuadradas, pegadas y
@@ -66,7 +67,7 @@ export function MosaicoSalida({
             src={fotoUrl}
             alt=""
             fill
-            sizes="(min-width: 1024px) 18rem, 33vw"
+            sizes={`(min-width: 1024px) 18rem, ${enCelular(33)}`}
             className={cn("object-cover transition-[scale] duration-500 ease-salida group-hover:scale-105", apagada && "grayscale-[0.6]")}
           />
         )}

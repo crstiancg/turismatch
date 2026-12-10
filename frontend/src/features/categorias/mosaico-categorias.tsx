@@ -8,6 +8,7 @@ import { cn } from "@/lib/utils";
 import { COLORES_CATEGORIA } from "./colores";
 import { IconoCategoria } from "./icono-categoria";
 import { detalleCategoria, nombreCategoria, useCategorias, type Categoria } from "./use-categorias";
+import { enCelular } from "@/lib/tamano-foto";
 
 /**
  * Las categorías como fichas grandes con su foto, para elegir varias (bienvenida, ser anfitrión). Con `maximo`, al
@@ -72,7 +73,7 @@ function Ficha({ categoria: c, elegida, apagada, alPulsar, textoElegida }: { cat
       )}
     >
       {c.fotoUrl ? (
-        <FotoSuave src={c.fotoUrl} alt="" fill sizes="(min-width: 1024px) 18rem, (min-width: 640px) 30vw, 45vw" className="object-cover transition-[scale] duration-500 ease-salida group-hover:scale-105" />
+        <FotoSuave src={c.fotoUrl} alt="" fill sizes={`(min-width: 1024px) 18rem, (min-width: 640px) 30vw, ${enCelular(45)}`} className="object-cover transition-[scale] duration-500 ease-salida group-hover:scale-105" />
       ) : (
         <span aria-hidden className={cn("absolute inset-x-4 top-4 text-[clamp(1.5rem,4vw,2.25rem)] leading-[0.95] font-black tracking-[-0.04em] text-balance", color.tinta)}>
           {nombre}

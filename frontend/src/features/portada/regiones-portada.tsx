@@ -14,6 +14,7 @@ import { FOTOS } from "./fotos";
 import { MapaPeru } from "./mapa-peru";
 import { ANCHO, Creditos, TITULO_SECCION } from "./partes";
 import { REGIONES, type Region } from "./regiones";
+import { enCelular } from "@/lib/tamano-foto";
 
 type Textos = Diccionario["portada"]["regiones"];
 type TextoRegion = Textos["lista"][keyof Textos["lista"]];
@@ -188,14 +189,14 @@ function CollageRegion({ region, etiquetaFotos }: { region: Region; etiquetaFoto
     <figure className="flex flex-col gap-4">
       <div className="relative aspect-[4/5] sm:aspect-[5/4] lg:aspect-[11/12]">
         <div className="absolute inset-y-0 left-0 w-[82%] animate-subir overflow-hidden bg-black/10 [clip-path:polygon(10%_0,90%_0,100%_100%,0_100%)]">
-          <Image src={principal.imagen} alt="" fill placeholder="blur" sizes="(min-width: 1024px) 520px, 82vw" className="object-cover" />
+          <Image src={principal.imagen} alt="" fill placeholder="blur" sizes={`(min-width: 1024px) 520px, ${enCelular(82)}`} className="object-cover" />
         </div>
         <div className={cn("absolute right-0 bottom-[6%] aspect-square w-[44%] animate-subir overflow-hidden rounded-full ring-[10px] [animation-delay:150ms]", region.anillo)}>
-          <Image src={redonda.imagen} alt="" fill placeholder="blur" sizes="(min-width: 1024px) 280px, 44vw" className="object-cover" />
+          <Image src={redonda.imagen} alt="" fill placeholder="blur" sizes={`(min-width: 1024px) 280px, ${enCelular(44)}`} className="object-cover" />
         </div>
         {tercera && (
           <div className={cn("absolute top-[4%] right-[3%] aspect-[3/4] w-[30%] rotate-6 animate-subir overflow-hidden rounded-[1.5rem] ring-[8px] [animation-delay:300ms]", region.anillo)}>
-            <Image src={tercera.imagen} alt="" fill placeholder="blur" sizes="(min-width: 1024px) 200px, 30vw" className="object-cover" />
+            <Image src={tercera.imagen} alt="" fill placeholder="blur" sizes={`(min-width: 1024px) 200px, ${enCelular(30)}`} className="object-cover" />
           </div>
         )}
       </div>

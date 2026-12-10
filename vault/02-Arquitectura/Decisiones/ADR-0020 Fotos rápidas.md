@@ -21,5 +21,6 @@ fecha: 2026-12-09
 - La primera vez que se pide cada tamaño en AVIF, el servidor tarda un poco más en codificarla (luego queda en el volumen).
 - `ARCHIVOS_URL_REMOTA` queda para cuando las fotos estén en otro dominio (una CDN).
 - Lo que no se arregla con código: la latencia del servidor. Lo siguiente con más impacto sería poner una CDN delante (p. ej. Cloudflare con un dominio propio), que guarda las fotos cerca del Perú.
+- Ampliación (2026-12-10): en los celulares de 2,5× o más, las fotos se piden a 2× como máximo (`enCelular(vw)` en `lib/tamano-foto.ts`, con `min-resolution` dentro de `sizes`). Un celular de 3× bajaba 4 veces lo que la PC (fotos de 1 200 px); ahora pide 828 px, igual que uno de 2×.
 - Pendiente posible: un color dominante o una miniatura de pocos bytes guardada al subir cada foto, para mostrarla al instante en vez del brillo.
 - No se pudo probar la optimización con el servidor standalone en Windows (ahí `sharp` no carga y entrega la original); en Linux (la demo) sí funciona, y en desarrollo se verificó AVIF.

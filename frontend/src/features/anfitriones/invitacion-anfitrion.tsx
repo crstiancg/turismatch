@@ -9,6 +9,7 @@ import { NumeroPaso } from "@/features/portada/partes";
 import type { Diccionario } from "@/i18n/diccionarios";
 import { cn } from "@/lib/utils";
 import { useMiSolicitudVerificacion } from "./use-anfitriones";
+import { enCelular } from "@/lib/tamano-foto";
 
 type Textos = Diccionario["anfitriones"]["serAnfitrion"];
 
@@ -26,7 +27,7 @@ export function InvitacionAnfitrion({ textos }: { textos: Textos }) {
     <section aria-labelledby="ser-anfitrion-titulo" className="overflow-hidden rounded-[2rem] bg-inti-500 text-chicha-950">
       <div className="grid items-center gap-8 p-5 sm:p-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,0.85fr)] lg:gap-14 lg:p-14">
         <figure className="relative mx-auto aspect-[4/3] w-full max-w-md overflow-hidden bg-chicha-950/10 [clip-path:polygon(12%_0,88%_0,100%_100%,0_100%)] lg:order-last lg:aspect-[4/5] lg:max-w-none">
-          <Image src={FOTOS.punoAmantani.imagen} alt={textos.foto} fill placeholder="blur" sizes="(min-width: 1024px) 480px, 90vw" className="object-cover" />
+          <Image src={FOTOS.punoAmantani.imagen} alt={textos.foto} fill placeholder="blur" sizes={`(min-width: 1024px) 480px, ${enCelular(90)}`} className="object-cover" />
         </figure>
         <div className="flex flex-col items-start gap-6">
           {aviso && <span className="-rotate-2 rounded-full bg-chicha-950 px-4 py-1.5 text-sm font-bold text-inti-400">{aviso}</span>}
